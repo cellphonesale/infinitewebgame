@@ -308,6 +308,14 @@
           <p>The toilets are trains now. They always were.</p>
         </div>
       </div>
+      <div class="pair customs-pair" data-room="customs" data-grow="23" data-name="a customs house, for ham" hidden>
+        <button id="customs-open" class="portrait" type="button"><svg viewBox="0 0 90 70" aria-hidden="true"><g stroke="#2a1f3d" stroke-width="2.5" stroke-linejoin="round"><path fill="#e58a8f" d="M8 36Q12 12 44 14q34 3 32 26T44 62Q8 60 8 36z"/><circle cx="56" cy="38" r="11" fill="#fff6e6"/><circle cx="56" cy="38" r="4" fill="#e9dcc0"/><path fill="none" stroke-dasharray="5 4" d="M36 8v58"/></g></svg><span>Declare ham</span></button>
+        <div class="ministry">
+          <h2>SPLITS CUSTOMS HOUSE</h2>
+          <p id="customs-door" class="ledger"></p>
+          <p>Officer: Bingus. Halves only. Own ham, touch no other ham.</p>
+        </div>
+      </div>
       <p id="growing" class="growing"></p>
       <div class="pair quiet-pair" data-room="quiet">
         <button id="quiet-door" class="portrait" type="button">
@@ -383,6 +391,7 @@
       <div id="booth-pass" class="slip" hidden><p>One browser is waiting for its passport.</p><button id="pass-open" class="plain" type="button">Go to the booth</button></div>
       <div id="lectern" class="slip lectern" hidden><b>FORM 1732</b><p>THE OFFICE HAS JUST BEEN RESET. PLEASE DO NOT</p><div class="wheels"><select id="order-verb" aria-label="Verb"></select><select id="order-noun" aria-label="Noun"></select></div><button id="order-sign" class="plain" type="button">Finish the sentence</button><p id="violation" class="violation" hidden></p><p id="orders-mood" class="mood" hidden>WE ARE NOT ANGRY. THE HORSE IS.</p><ul id="orders"></ul></div>
       <div id="hair-tally" class="slip" hidden><b id="hair-says" class="hair-says"></b><button id="hair-go" class="plain" type="button" hidden>Attend the hearing</button><p id="hair-frame" class="framed" hidden></p></div>
+      <div id="update-chip" class="slip" hidden><div id="town-row" class="town-row"></div><p id="town-says"></p><button id="update-open" class="grey" type="button">Update 1859 is ready</button></div>
       <p id="jar" class="slip" hidden><span id="jar-says"></span></p>
       <div id="hearing" class="slip" hidden><p id="hearing-says"></p><button id="rule" class="plain" type="button"></button></div>
       <p id="lodger" class="slip" hidden><span id="lodger-says"></span></p>
@@ -451,6 +460,22 @@
     <p id="station-says" class="station-says">ALL TOILETS ARE RUNNING. PLEASE STAND CLEAR OF THE SEATS.</p>
     <ul id="departures" class="departures"></ul>
     <p id="station-sums"></p>
+  </dialog>
+  <dialog id="customs" aria-labelledby="customs-name">
+    <div class="lobby-top"><h2 id="customs-name">SPLITS CUSTOMS HOUSE</h2><button id="customs-leave" class="plain" type="button">Leave</button></div>
+    <div class="inspect"><div class="bingus big" aria-hidden="true"><i></i><i></i><b></b><span>HALVES</span></div><button id="ham" class="ham" type="button" aria-label="Chop the ham"><svg viewBox="0 0 90 70" aria-hidden="true"><g stroke="#2a1f3d" stroke-width="2.5" stroke-linejoin="round"><path fill="#e58a8f" d="M8 36Q12 12 44 14q34 3 32 26T44 62Q8 60 8 36z"/><circle cx="56" cy="38" r="11" fill="#fff6e6"/><circle cx="56" cy="38" r="4" fill="#e9dcc0"/></g></svg></button></div>
+    <p id="ham-weight" class="ham-weight"></p>
+    <p id="customs-says" class="customs-says"></p>
+    <p id="still" class="still" aria-hidden="true"></p>
+    <button id="customs-again" class="go" type="button" hidden>Present another ham</button>
+    <p id="customs-total" class="ham-sign"></p>
+    <ul id="ham-shelf" class="ham-shelf"></ul>
+  </dialog>
+  <dialog id="update" aria-labelledby="update-name">
+    <div class="update-bar"><h2 id="update-name">Update 1859</h2><button id="update-close" class="grey" type="button" aria-label="Close the update">X</button></div>
+    <p id="update-says" class="update-says"></p>
+    <div id="update-ask" class="update-ask"><button id="install" class="grey" type="button">Install at 2:31 AM Friday</button><div id="laters" class="laters"></div></div>
+    <div id="update-bar" hidden><div class="bar"><div id="bar-fill" class="bar-fill"></div></div><p id="bar-left"></p></div>
   </dialog>
   <dialog id="quiet" aria-labelledby="quiet-title">
     <h2 id="quiet-title">The quiet room</h2>
@@ -525,6 +550,8 @@
   <script type="module" src="reset.js"></script>
   <script type="module" src="horsehair.js"></script>
   <script type="module" src="toiletcentral.js"></script>
+  <script type="module" src="customs.js"></script>
+  <script type="module" src="update1859.js"></script>
   <script type="module" src="main.js"></script>
 </body>
 </html>

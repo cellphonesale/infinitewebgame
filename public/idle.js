@@ -17,7 +17,8 @@ export function setupIdle({ store, say }) {
   };
   addEventListener('click', touch, true); addEventListener('keydown', touch, true);
   setInterval(() => {
-    if (document.querySelector('dialog[open]')) { last = Date.now(); return; }
+    if (document.querySelector('dialog[open]:not(#update)')) {   // the update opens by itself, which is not you doing something
+       last = Date.now(); return; }
     const due = payslips(Date.now() - last);
     if (document.hidden || due <= printed) return;
     printed = due; slip.hidden = false; $('sack-stamp').hidden = true;
