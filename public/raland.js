@@ -57,6 +57,7 @@ export function setupRaland({ store, say, burp }) {
     $('print-all').textContent = s.pocket >= PRINT ? `FEED EVERYTHING: ${short(s.pocket / PRINT)} 发票` : 'FEED EVERYTHING';
     $('settle').textContent = s.waiting.length ? `Feed ${s.waiting[0]}: pay a towel invoice (${s.waiting.length} waiting)` : 'No towel invoices'; $('settle').disabled = !s.waiting.length || s.pocket < BigInt(s.waiting[0]);
   };
+  globalThis.addEventListener('storage', e => { if (e.key === 'coming.raland' && e.newValue) { s = readOffice(e.newValue); show(); mailbox(); } });
   const mailbox = () => {
     const fresh = s.inbox.filter(m => !m.opened).length; $('inbox-says').textContent = s.inbox.length ? `Inbox: ${fresh} unopened` : 'Inbox: empty. Print an invoice.';
     $('emails').replaceChildren(...s.inbox.map(({ id, opened }) => {

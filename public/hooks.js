@@ -7,5 +7,7 @@ export const hum = (now = Date.now()) => fade(level, Math.max(0, (now - at) / 10
 export function send(id) { const now = Date.now(); level = louder(hum(now), id === last); at = now; last = id; dispatchEvent(new CustomEvent('idle', { detail: id })); }
 // Takes some of the hum away, and says how much there was to take.
 export function drain(n) { const now = Date.now(), h = hum(now), took = Math.min(n, h); level = h - took; at = now; return took; }
+// Two tabs of the same town. When the other one saves, this one reads, so an old tab never writes an old town back.
+export const shared = (key, read) => globalThis.addEventListener?.('storage', e => { if (e.key === `coming.${key}` && e.newValue !== null) read(e.newValue); });
 // What the hum is worth, from ×1 in silence to ×2 at full volume.
 export const lift = (h = hum()) => 1 + h / 100;

@@ -1,7 +1,8 @@
 import { rnd, pick, combine, critter } from './endless.js';
 import { ODD, isOdd, oddEmail, RULE, FOUND, KEPT, surface, reply, unsubscribe, dispute, shut, reopen, readOdds, thread, picture } from './oddmail.js';
-import { send } from './hooks.js';
+import { send, shared } from './hooks.js';
 import { garble } from './pokes.js';
+import { jobAt } from './jobs.js';
 // The Raland post office. An email arrives, you catch the Raland it wants, feed it to the machine, and keep the invoice.
 // It shares the wallet of Raland Invoice Office 3905. Every catch here is a catch there.
 export const COLOURS = [['green', '绿色', 95], ['pink', '粉色', 330], ['blue', '蓝色', 205], ['yellow', '黄色', 48], ['purple', '紫色', 272]], WEARS = [['a hat', '戴帽子的', 'M22 14h36M30 14V2h20v12'], ['a bow tie', '打领结的', 'M32 52l-10-6v12zM32 52l10-6v12z'], ['glasses', '戴眼镜的', 'M16 30a9 9 0 1 0 18 0 9 9 0 1 0-18 0M42 30a9 9 0 1 0 18 0 9 9 0 1 0-18 0M34 30h8'], ['a flower', '戴花的', 'M58 14a5 5 0 1 0 0-10 5 5 0 1 0 0 10M58 14v8M50 9h16']];
@@ -92,13 +93,20 @@ export function setupMailroom({ store, say, burp, office, tabs, filed, goTo }) {
   function desk() {
     const i = s.album.findIndex(p => p.no === picked), p = s.album[i]; if (!p) return; const li = part('li', '', 'mr-open'), key = (words, tap) => { const b = part('button', words); b.type = 'button'; b.onclick = tap; return b; }, keys = part('div', '', 'mr-keys'), who = from(p), back = words => { answer = words; say(words); show(); };
     const sue = () => { const ask = { case: { kind: 'invoice', no: p.no, who: who.slice(0, 50) }, taken: false }; dispatchEvent(new CustomEvent('docket', { detail: ask })); if (!ask.taken) return back('The court’s list is full. Bang the gavel for somebody first.'); if (p.sued !== 'open') { s = suePaper(s, p.no); store.set('mailroom', JSON.stringify(s)); return back('It is on the court’s list. You will need the gavel.'); } document.querySelector('#tabbar [data-tab="home"]').click(); goTo('debate'); };
-    keys.append(key('Stamp it', () => { s = stampPaper(s, p.no); store.set('mailroom', JSON.stringify(s)); burp(2); back(`THUNK. ${stampText(p.no, (p.st ?? 0) + 1)}.`); }));
+    keys.append(key('Stamp it', () => { s = stampPaper(s, p.no); store.set('mailroom', JSON.stringify(s)); burp(2); send('stamped'); back(`THUNK. ${stampText(p.no, (p.st ?? 0) + 1)}.`); }));
     if (!p.sued || p.sued === 'open') keys.append(key(p.sued ? 'Go to court' : 'Take it to court', sue));
     if (!p.you) keys.append(p.wrong ? key('Who is this from?', () => back(`${who}. The real one is ${email(p.mail).from}. They have met, and were polite.`)) : p.copied ? key('See the copy', () => { const c = s.album.find(x => x.wrong && x.mail === p.mail); if (!c) return back('The copy has fallen off the wall. It was lighter.'); picked = c.no; back(`This is the copy. It is from ${from(c)}.`); }) : key('Feed it to the goose', () => { const was = s.kept; s = copyPaper(s, p.no); store.set('mailroom', JSON.stringify(s)); $('goose-says').textContent = `HONK. COPY OF INVOICE ${p.no}. Nearly.`; if (s.kept > was) dispatchEvent(new CustomEvent('goosed', { detail: { no: p.no } })); picked = s.kept > was ? s.kept : picked; back(`HONK. Invoice ${s.kept} is a copy. It is slightly wrong.`); }));
     if (!p.you) keys.append(key('Write back', () => { const k = ++secs * 7 + p.no; back(`${who}: “${pick(WANT, k, 95)[0]}”`); })); else keys.append(key('Compliment it', () => back(pick(['It blushed. It was drawn blushing.', 'It says you look like it.', 'It would like to be larger.'], ++secs, 96))));
     li.append(part('b', `发票 ${p.no}`, '', 'zh-Hans'), part('p', answer || `From ${who}. ${label(p)}.`), keys); $('mr-album').children[i].after(li);
   }
   addEventListener('ruled', e => { const { no, yes } = e.detail, was = s; s = rulePaper(s, no, yes); if (s === was || s.album.find(p => p.no === no)?.sued === was.album.find(p => p.no === no)?.sued) return; put(s); if (yes) office.earn(2n, `THE COURT → YOU: invoice ${no} was made up. 2 Ralands.`); else office.fine(20, `THE COURT → YOU: invoice ${no} is owed twice. 2 Ralands.`); });
+  shared('mailroom', raw => { s = tidy(readRoom(raw)); show(); });
+  // What a wire makes this place do. It answers with words either way, so a wire into an empty room still says something.
+  addEventListener('wirehit', e => {
+    const what = jobAt(e.detail.el), keep = next => { s = next; store.set('mailroom', JSON.stringify(s)); show(); };
+    if (what === 'wall') { const p = s.album[0]; if (!p) { e.detail.words = 'The wall is empty. It stamped itself.'; return; } keep(stampPaper(s, p.no)); const q = s.album.find(x => !x.sued), ask = q && { case: { kind: 'invoice', no: q.no, who: from(q).slice(0, 50) }, taken: false }; if (ask) { dispatchEvent(new CustomEvent('docket', { detail: ask })); if (ask.taken) keep(suePaper(s, q.no)); } e.detail.words = ask?.taken ? `Invoice ${p.no} stamped. Invoice ${q.no} is off to court.` : `Invoice ${p.no} stamped.`; send('stamped'); }
+    if (what === 'goose') { const p = s.album.find(x => !x.copied && !x.wrong && !x.you); if (!p) { e.detail.words = s.album.length ? 'HONK. Every invoice has been copied.' : 'HONK. There is nothing on the glass.'; return; } keep(copyPaper(s, p.no)); dispatchEvent(new CustomEvent('goosed', { detail: { no: p.no } })); e.detail.words = `HONK. Invoice ${p.no}, nearly.`; }
+  });
   $('mr-stamp').onclick = () => { if (held === null) return tell('There is nobody to stamp.'); s = { ...s, stamped: true }; burp(2); tell('THUNK. 1:18 has been notified.'); put(s); }; $('mr-flip').onclick = () => { s = { ...s, flipped: !s.flipped }; tell(s.flipped ? 'Upside down. He prefers it.' : 'The right way up.'); put(s); };
   $('mr-go').onclick = () => {
     const M = s.machine, now = Date.now();

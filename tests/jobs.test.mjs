@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as W from '../public/wires.js';
+import { jobAt } from '../public/jobs.js';
+import { FACES } from '../public/aftermath.js';
+const NEW = ['stamped', 'goosed', 'neigh', 'uncorked', 'ruling'];
+test('each of the five has its own clock and its own face, and a landmark has a trigger', () => { assert.equal(new Set(NEW.map(id => W.SOURCES[id].every)).size, 5); for (const id of [...NEW, 'landmark']) { assert.ok(W.SOURCES[id].late); assert.match(FACES[id], /^<svg/); assert.ok(W.goodSource(id)); } assert.ok(!W.SOURCES.landmark.every); });
+test('a wire knows which workplace it has hit', () => { const el = sel => ({ closest: s => (s.split(', ').includes(sel) ? {} : null) }); assert.deepEqual(['#tab-raland', '.goose-pair', '[data-goes="debate"]', '.casino-pair', '[data-goes="burpline"]', '.egg-pair'].map(s => jobAt(el(s))), ['wall', 'goose', 'court', 'horses', 'burps', '']); });
+test('invoice to goose to court to invoice goes round once and stops', () => { const next = { stamped: 'goosed', goosed: 'ruling', ruling: 'stamped' }; let id = 'stamped', chain = { hops: 0, trail: [] }, ran = 0; while (W.again(chain, id)) { ran++; chain = { hops: chain.hops + 1, trail: [...chain.trail, id] }; id = next[id]; } assert.equal(ran, 3); });
+test('pins on the five survive a reload with their wires', () => { let s = W.empty(); for (const id of NEW) s = W.wire(W.pin(s, id, id), id, '#x', 'x'); assert.deepEqual(W.readWires(JSON.stringify(s)), s); assert.equal(W.pin(s, 'landmark', 'x'), s); });

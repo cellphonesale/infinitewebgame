@@ -26,5 +26,5 @@ export function setupBurpLine({ store, say, burp, office }) {
   // A wire can dial for her, one key at a time. It earns nobody a Raland, and it waits while you are on the phone.
   let auto = readCalls(store.get('burpauto')) % NUMBER.length;
   const nudge = who => { if (room.open || call) return ''; auto++; if (auto < NUMBER.length) { store.set('burpauto', auto); burp(2); return `${who} has dialled ${NUMBER.slice(0, auto)}.`; } auto = 0; store.set('burpauto', 0); calls++; store.set('burpline', calls); dispatchEvent(new CustomEvent('burped')); burp(5); card(); office.post(`555-BURP → ${who}: 1 burp, dialled by wire. Signed, Bingo Soup-Wife, ext. 3814.`); return 'done'; };
-  const check = () => { $('bl-due').hidden = !due(new Date()); }; setInterval(check, 20000); check(); show(); return { calls: () => calls, nudge, dialled: () => NUMBER.slice(0, auto) };
+  const check = () => { $('bl-due').hidden = !due(new Date()); }; setInterval(check, 20000); check(); show(); const give = () => { calls++; store.set('burpline', calls); card(); dispatchEvent(new CustomEvent('burped')); }; return { calls: () => calls, give, nudge, dialled: () => NUMBER.slice(0, auto) };
 }

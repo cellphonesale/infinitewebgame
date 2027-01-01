@@ -1,5 +1,5 @@
 import { combine, pick, rnd } from './endless.js';
-import { hum, drain, send } from './hooks.js';
+import { hum, drain, send, shared } from './hooks.js';
 import { goodName, readWorld, POCKETS } from './globeworld.js';
 import { readMarket } from './market.js';
 import { ART, LEDGES } from './town.js';
@@ -95,5 +95,6 @@ export function setupSpat({ store, say, mark, windows, company, office, goTo, na
   const second = { vend(quiet) { if (!s.vend.have) return tell('You have no Tuesdays. It is not even Monday.'); s.vend.have--; company.gift(300); quiet || send('vend'); tell('You opened the Tuesday. Your company worked five minutes of it at once.'); }, light() { if (s.light.found === null) return tell('Turn the lamp first.'); const w = readWorld(store.get('world')), g = secret(s.light.found).good; if (w.pockets.length >= POCKETS) return tell('Your pockets are full. Sell something at the bazaar.'); store.set('world', JSON.stringify({ ...w, pockets: [...w.pockets, g] })); s.light.found = null; send('light'); tell(`You reached in and got one ${goodName(g)}. The bazaar will want it.`); } };
   $('sp-do').onclick = () => { act[now](); save(); draw(); }; $('sp-two').onclick = () => { second[now]?.(); save(); draw(); }; $('sp-leave').onclick = () => box.close(); $('sp-place').onclick = () => { const to = PLACE[now][1]; box.close(); if (to) { document.querySelector('#tabbar [data-tab="home"]').click(); return goTo(to); } document.querySelector('#tabbar [data-tab="raland"]').click(); $('sp-claims').scrollIntoView({ block: 'center' }); }; box.addEventListener('close', () => { clearInterval(timer); now = null; });
   function open(id) { now = id; $('sp-title').textContent = PEOPLE[id].name; $('sp-place').textContent = PLACE[id][0]; $('sp-art').innerHTML = PEOPLE[id].art; tell(id === 'gutter' && s.gutter.ran ? (s.gutter.last === 'won' ? `“I won the Horse Race. I am now a horse, legally.” Won ${s.gutter.won} of ${s.gutter.ran}.` : `“I was winning until I fell over. ${s.gutter.last} saw everything.” Won ${s.gutter.won} of ${s.gutter.ran}.`) : s[id].n ? pick(['You again. Good.', 'It has been exactly long enough.', 'They kept your chair warm, then sat in it.', 'Nothing has changed, except everything.'], s[id].n, 404) : PEOPLE[id].hello); draw(); if (!box.open) box.showModal(); clearInterval(timer); timer = setInterval(draw, 250); }
-  arrive(false); marks(); return { has: id => here(met(s, swallowed())).includes(id) };
+  arrive(false); marks(); shared('spat', raw => { const was = s.fork.order.join(); s = readSpat(raw); if (s.fork.order.join() !== was && !loose()) lay(); arrive(false); marks(); draw(); });
+  return { has: id => here(met(s, swallowed())).includes(id) };
 }
