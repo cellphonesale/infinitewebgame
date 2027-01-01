@@ -21,5 +21,6 @@ test('Friday is Friday, and piles of socks stay small', () => {
   assert.equal(isFriday(new Date(2027, 0, 1)), true);
   assert.equal(isFriday(new Date(2027, 0, 2)), false);
   assert.equal(drape(0), '');
-  assert.equal(drape(9).match(/<svg/g).length, 3);
+  assert.equal(drape(2).match(/<svg/g).length, 2);
+  assert.match(drape(9), /^<svg.*<b>9<\/b>$/);
 });

@@ -23,7 +23,7 @@ export function loseSock(ledger, furniture) {
 }
 
 const SOCK = '<svg viewBox="0 0 20 24" aria-hidden="true"><path d="M8 2h8v14q0 6-7 6H5q-4-1-3-5l6-3z" fill="#fff6e6" stroke="#2a1f3d" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 6h8" stroke="#a93a26" stroke-width="3"/></svg>';
-export const drape = n => (n ? SOCK.repeat(Math.min(n, 3)) + (n > 3 ? `<b>${n}</b>` : '') : '');
+export const drape = n => (n > 2 ? `${SOCK}<b>${n}</b>` : SOCK.repeat(n || 0));
 
 export function setupSocks({ store, say, furniture }) {
   const $ = id => document.getElementById(id);

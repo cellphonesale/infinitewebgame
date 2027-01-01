@@ -4,6 +4,13 @@ import { savedTwigs, isAlarmTime } from './branch.js';
 import { savedCountries, countryName, newStare, stare } from './globe.js';
 import { setupHorse } from './horse.js';
 import { setupSocks } from './socks.js';
+import { setupStairs } from './stair.js';
+import { setupDucks } from './ducks.js';
+import { setupPlaza } from './plaza.js';
+import { setupSignIn } from './signin.js';
+import { setupNobody } from './nobody.js';
+import { setupAlarm } from './alarm.js';
+import { setupUnwell } from './unwell.js';
 
 const $ = id => document.getElementById(id);
 const MAX = 5;
@@ -73,7 +80,14 @@ function tendBranch() {
 
 // --- the shelf ---------------------------------------------------------
 const say = text => { $('live').textContent = text; };
-const horse = setupHorse({ store, say });
+setupHorse({ store, say });
+setupStairs({ store, say });
+setupDucks({ say });
+setupPlaza({ store, say });
+setupSignIn({ store, say });
+setupAlarm({ store, say });
+const unwell = setupUnwell({ store, say, pictures: THINGS.map(t => t.svg) });
+const formOpen = () => !!document.querySelector('dialog[open]');   // the clock waits while you fill things in
 const socks = setupSocks({ store, say, furniture: () => items.filter(i => !i.guest) });
 
 // --- the globe ---------------------------------------------------------
@@ -92,6 +106,7 @@ function globeSays(text, ms) {
   $('globe-says').hidden = false;
   captionEnds = ms ? performance.now() + ms : Infinity;
 }
+const nobody = setupNobody({ store, say, caption: globeSays });
 function setCountries(change) {
   countries = Math.max(0, savedCountries(store.get('countries') ?? countries) + change);
   store.set('countries', countries);
@@ -100,7 +115,7 @@ function tendGlobe() {
   const now = performance.now(), dt = Math.min(100, now - spun);
   spun = now;
   if (captionEnds && now > captionEnds) { captionEnds = 0; $('globe-says').hidden = true; $('globe').classList.remove('blink'); }
-  if ($('card').open || horse.busy() || document.hidden) {          // called away: nobody wins, nobody loses
+  if (formOpen() || document.hidden) {          // called away: nobody wins, nobody loses
     if (contest.state === 'staring') { captionEnds = 1; $('globe').classList.remove('staring'); }
     contest.state = 'away';
     return;
@@ -127,7 +142,7 @@ function tendGlobe() {
     globeSays(`You twitched. ${lost ? `${lost} is confiscated.` : 'You had no country to lose.'}${countries ? '' : " Nobody's Globe."}`, 5000);
     $('live').textContent = $('globe-says').textContent;
   }
-  if (away > r * 4 && !stillness.matches) { spin = (spin + dt * 0.02) % GLOBE_WRAP; turnGlobe(); }
+  if (away > r * 4 && !stillness.matches) { spin = (spin + dt * (nobody.proven() ? -0.02 : 0.02) + GLOBE_WRAP) % GLOBE_WRAP; turnGlobe(); }
 }
 const track = e => { pointer = { x: e.clientX, y: e.clientY }; tendGlobe(); };
 const untrack = () => { pointer = null; tendGlobe(); };
@@ -151,7 +166,7 @@ function startRound() {
   at = Object.fromEntries(items.map(i => [i.id, null]));
   got = 0; picked = null; elapsed = 0; wander = 12;
   limit = 40 + rules.length * 12;
-  $('title').textContent = titleFor(round);
+  unwell.title(titleFor(round));
   $('walker').innerHTML = guestShapes(guest, true);
   $('telegrams').replaceChildren();
   $('tray').replaceChildren(...items.map(i => {
@@ -185,7 +200,7 @@ const cells = Array.from({ length: 9 }, (_, c) => {
   const b = document.createElement('button');
   b.type = 'button'; b.className = 'cell';
   b.onclick = () => tapCell(c);
-  $('room').append(b);
+  $('crowd').before(b);   // the crowd stands behind the furniture, after the buttons
   return b;
 });
 const inCell = c => items.find(i => at[i.id] === c);
@@ -270,7 +285,7 @@ setInterval(() => {
   last = now;
   tendBranch();
   tendGlobe();
-  if (!running || document.hidden || horse.busy() || $('calm').checked) return;
+  if (!running || document.hidden || formOpen() || $('calm').checked) return;
   elapsed += dt;
   // The last telegram lands a little after halfway, leaving time to act on it.
   while (got < rules.length && elapsed > limit * 0.6 * (got - 1) / (rules.length - 2 || 1)) { nextTelegram(); draw(); }

@@ -96,5 +96,4 @@ export function setupHorse({ store, say }) {
     out = false;
   }
   plaque();
-  return { busy: () => dialog.open };
 }

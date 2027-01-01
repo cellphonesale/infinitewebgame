@@ -9,6 +9,8 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <canvas id="wallpaper" aria-hidden="true"></canvas>
+  <svg class="sr" aria-hidden="true"><filter id="melt"><feTurbulence type="turbulence" baseFrequency=".006 .014" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="34" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
   <main id="game">
     <section class="house">
       <header>
@@ -27,11 +29,13 @@
         </svg>
         <p id="where" class="where"></p>
         <div id="globe" class="globe" role="img"></div>
+        <button id="clipboard" class="clipboard" type="button"><span id="affidavits"></span></button>
         <p id="globe-says" class="says globe-says" hidden></p>
         <button id="branch" class="branch" type="button"></button>
         <p id="branch-says" class="says branch-says" hidden></p>
       </div>
-      <div id="room" class="room" role="group" aria-label="The parlour, seen from the door"></div>
+      <div id="room" class="room" role="group" aria-label="The parlour, seen from the door"><canvas id="crowd" class="crowd" aria-hidden="true"></canvas></div>
+      <p id="upstairs" class="upstairs" hidden>This parlour is officially UPSTAIRS</p>
       <p id="door" class="door-note">The door is on this side</p>
       <div class="hall">
         <h2>The hall</h2>
@@ -49,7 +53,9 @@
         <label><input type="checkbox" id="calm"> It can take its time (no clock)</label>
         <label><input type="checkbox" id="sound"> Sound</label>
       </div>
-      <div class="shelf">
+    </section>
+    <section class="shelf" aria-label="Fixtures of the parlour">
+      <div class="pair">
         <button id="portrait" class="portrait" type="button" aria-label="Portrait of a door. Accepts one horse.">
           <svg viewBox="0 0 48 60" aria-hidden="true"><g stroke="#2a1f3d" stroke-width="2" stroke-linejoin="round"><path fill="#f4b942" d="M2 2h44v56H2z"/><path fill="#a9d3d0" d="M8 8h32v44H8z"/><path fill="#8a5a3c" d="M15 16h18v36H15z"/><circle cx="29" cy="35" r="1.3" fill="#2a1f3d"/></g></svg>
           <span>Accepts one (1) horse</span>
@@ -63,8 +69,64 @@
           <p id="stamp" class="stamp">FORM 130-F: NOT YOUR SOCK</p>
         </div>
       </div>
+      <div class="pair">
+        <button id="stairs" class="portrait" type="button">
+          <span id="stairs-art" class="stairs-art"></span>
+          <span>Recall a stair</span>
+        </button>
+        <div class="ministry">
+          <h2>Stairwell audit</h2>
+          <p id="stairs-count" class="ledger"></p>
+          <p id="stairs-says"></p>
+        </div>
+      </div>
+      <div class="pair">
+        <button id="bell" class="portrait" type="button">
+          <svg viewBox="0 0 90 60" aria-hidden="true"><g stroke="#2a1f3d" stroke-width="2" stroke-linejoin="round"><path fill="#d9a93c" d="M12 46a33 30 0 0166 0z"/><path fill="#2a1f3d" d="M6 46h78v7H6z"/><path fill="#d9a93c" d="M41 8h8v8h-8z"/></g></svg>
+          <span>Ring for gravity</span>
+        </button>
+        <div class="ministry">
+          <svg class="ducks" viewBox="0 0 120 36" aria-hidden="true"><g id="duck" stroke="#2a1f3d" stroke-width="1.8" stroke-linejoin="round"><path fill="#fff6e6" d="M4 20q10 4 14-4 0-10 7-10t7 8q0 4-3 6 2 12-11 12T4 20z"/><path fill="#e0762f" d="M31 11l8 2-7 4z"/><circle cx="26" cy="11" r="1" fill="#2a1f3d"/></g><use href="#duck" x="40"/><use href="#duck" x="80"/></svg>
+          <h2>Office of Gravity (three ducks)</h2>
+          <p class="promotion">Night Manager: Gerald</p>
+          <p id="duck-ledger" class="duck-ledger"></p>
+        </div>
+      </div>
+      <div class="pair">
+        <button id="buzzer" class="portrait" type="button">
+          <svg viewBox="0 0 60 60" aria-hidden="true"><g stroke="#2a1f3d" stroke-width="2"><path fill="#d9a93c" d="M8 4h44v52H8z"/><circle cx="30" cy="26" r="13" fill="#fff6e6"/><circle cx="30" cy="26" r="7" fill="#a93a26"/><path d="M18 47h24"/></g></svg>
+          <span>Buzz a lawyer</span>
+        </button>
+        <div class="ministry">
+          <h2>Future Consel Plaza</h2>
+          <p id="invoice" class="ledger"></p>
+          <p id="plaza-says"></p>
+          <div class="actions"><button id="apologise" class="plain" type="button" hidden>Apologise early</button><button id="deny" class="plain" type="button" hidden>Deny in advance</button><button id="pay" class="plain" type="button" hidden>Pay the invoice</button></div>
+        </div>
+      </div>
+      <div class="pair">
+        <button id="sign-out" class="portrait sign-out" type="button">SIGN OUT</button>
+        <div class="ministry">
+          <h2>Dept. of Still Being Signed In</h2>
+          <p id="visitor" class="plaque"></p>
+          <p id="signin-says"></p>
+        </div>
+      </div>
+      <div class="pair">
+        <button id="snooze" class="portrait" type="button">
+          <svg viewBox="0 0 70 74" aria-hidden="true"><g stroke="#2a1f3d" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path fill="#a93a26" d="M8 20a11 11 0 0118-12zM62 20A11 11 0 0044 8z"/><path d="M18 62l-7 9M52 62l7 9"/><circle cx="35" cy="40" r="27" fill="#d9a93c"/><circle cx="35" cy="40" r="20" fill="#fff6e6"/><path fill="none" d="M35 40l5.7 -7.0M35 40l14.3 4.6"/></g></svg>
+          <span>SNOOZE</span>
+        </button>
+        <div class="ministry">
+          <h2>The 1:18 alarm</h2>
+          <p id="owed" class="plaque"></p>
+          <p id="alarm-says"></p>
+        </div>
+      </div>
     </section>
   </main>
+  <p id="bulletin" class="bulletin" aria-hidden="true" hidden></p>
+  <div class="nurse"><button id="episode" type="button">Have an episode</button><button id="sedate" type="button">Sedate the page</button></div>
   <p id="live" class="sr" role="status"></p>
   <dialog id="card" aria-labelledby="card-title"><div id="card-body"></div></dialog>
   <dialog id="stable" aria-labelledby="stable-title"><div class="stable">
@@ -74,8 +136,21 @@
     <button id="release" class="go" type="button">This is a horse</button>
     <div class="actions"><button id="draw-it" class="plain" type="button">Draw it for me</button><button id="rub-out" class="plain" type="button">Rub it out</button><button id="keep" class="plain" type="button">No horse</button></div>
   </div></dialog>
+  <dialog id="pond" aria-labelledby="pond-title"><form id="form-3695" class="stable">
+    <h2 id="pond-title">Form 3695: Application to Move Gravity</h2>
+    <fieldset><legend>Motion</legend><label><input type="radio" name="motion" value="float" checked> Float</label><label><input type="radio" name="motion" value="sink"> Sink</label></fieldset>
+    <fieldset><legend>Sweet-talk exactly two ducks</legend>
+        <label>Gerald <select name="Gerald"><option value="">Leave alone</option><option value="crumb">Offer a crumb</option><option value="compliment">Pay a compliment</option><option value="hat">Give a hat</option></select></label>
+        <label>Pamela <select name="Pamela"><option value="">Leave alone</option><option value="crumb">Offer a crumb</option><option value="compliment">Pay a compliment</option><option value="hat">Give a hat</option></select></label>
+        <label>Vice-Gerald <select name="Vice-Gerald"><option value="">Leave alone</option><option value="crumb">Offer a crumb</option><option value="compliment">Pay a compliment</option><option value="hat">Give a hat</option></select></label>
+    </fieldset>
+    <button id="file-3695" class="go" type="submit"></button>
+    <button id="withdraw" class="plain go" type="button">Withdraw quietly</button>
+  </form></dialog>
   <noscript>Something is coming, but it needs JavaScript.</noscript>
   <script type="module" src="socks.js"></script>
+  <script type="module" src="nobody.js"></script>
+  <script type="module" src="alarm.js"></script>
   <script type="module" src="main.js"></script>
 </body>
 </html>
