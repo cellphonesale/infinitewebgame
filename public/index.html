@@ -64,7 +64,7 @@
           <p id="winks" class="winks"></p>
           <div id="copies" class="copies"></div>
           <p>It changes after every visitor, when you pull the lever, or when you press M.</p>
-          <p>Bingus lives here, at 0 North 0 East. <button id="utah-out" class="plain" type="button"></button></p>
+          <p>Bingus lives here, at 0 North 0 East. <span id="utah-state"></span> <button id="utah-out" class="plain" type="button"></button></p>
           <button id="map-home" class="plain" type="button" hidden>Put the map back</button>
         </div>
       </div>
@@ -74,6 +74,7 @@
           <h2>THE LUNCHBOX</h2>
           <p id="lunch-weight" class="ledger"></p>
           <p id="lunch-list"></p>
+          <button id="repack-here" class="plain" type="button" hidden>PLEASE DO NOT REPACK</button>
           <p id="lid" class="stamp" hidden>SNIFF ME!</p>
         </div>
       </div>
@@ -115,6 +116,7 @@
         <div class="ministry">
           <h2>TAKE A NUMBER, HE’S BUSY</h2>
           <p id="tax-serving" class="ledger">NOW SERVING: soon</p>
+          <button id="tax-go" class="plain" type="button" hidden>Take me to them</button>
           <p id="busy-says">Every building has a ticket. He has one too. Nobody has called it.</p>
         </div>
       </div>
@@ -124,7 +126,11 @@
           <h2>RALAND INVOICE OFFICE 3905</h2>
           <p id="pocket" class="ledger"></p>
           <div class="drift"><button id="drifter" class="drifter" type="button" aria-label="Catch a drifting Raland"><svg viewBox="0 0 80 64" aria-hidden="true"><g stroke="#2a1f3d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path fill="#9fd37a" d="M6 52Q2 20 34 14q36-4 40 26 2 14-8 16H14z"/><path fill="none" d="M22 34q6 5 12 0M46 34q6 5 12 0M34 44q6 4 12 0"/><path fill="#fff" d="M50 46h22v14H50z"/><path fill="none" stroke-width="2" d="M50 46l11 8 11-8"/></g></svg></button></div>
-          <div class="office"><div id="machine" class="machine"><b>INVOICE MACHINE</b><p id="fapiao" class="fapiao"></p><button id="print" class="plain" type="button">Feed 3: print a 发票</button><button id="print-all" class="plain feast" type="button"></button><button id="settle" class="plain" type="button"></button></div>
+          <div id="washing" class="washing" hidden></div>
+          <p id="washing-says"></p>
+          <p id="solvency" class="solvency" hidden><b>CERTIFICATE OF FOOT SOLVENCY</b>The bearer owns eight left socks and owes nobody a right one. Signed, the Toad.</p>
+          <div class="office"><div><div id="machine" class="machine"><b>INVOICE MACHINE</b><p id="fapiao" class="fapiao"></p><button id="print" class="plain" type="button">Feed 3: print a 发票</button><button id="print-all" class="plain feast" type="button"></button><button id="settle" class="plain" type="button"></button></div>
+          <div class="bathbill"><b id="bath-no"></b><p id="bath-says"></p><div class="basin"><i id="bath-puddle"></i></div><button id="bath-hold" class="bath-hold" type="button"></button><ul id="bath-summit" class="delegates" hidden></ul><p id="bath-stamp" class="stamp" hidden>DAMP BUT ACCEPTED</p></div></div>
           <div><b id="inbox-says"></b>
           <ul id="emails" class="emails"></ul>
           <b>Junk mail</b>
@@ -697,6 +703,8 @@
   <script type="module" src="podiumdrain.js"></script>
   <script type="module" src="puddleweighin.js"></script>
   <script type="module" src="districts.js"></script>
+  <script type="module" src="shredder238.js"></script>
+  <script type="module" src="bathbill.js"></script>
   <script type="module" src="main.js"></script>
 </body>
 </html>

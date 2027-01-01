@@ -1,3 +1,4 @@
+import { arrange } from './districts.js';
 // The entire map can become something else. Each world has its own ground, its own geography and its own physics.
 export const WORLDS = [
   { id: 'guts', name: 'THE GUTS', says: 'THE MAP IS MEAT AGAIN. EVERYTHING IS NORMAL.' },
@@ -17,8 +18,6 @@ export function nextWorld(now, seen, rnd = Math.random) {
   const id = pool[Math.floor(rnd() * pool.length)].id;
   return { id, seen: fresh.length ? [...seen, id] : [now, id] };
 }
-// The fixtures swap places, but the same world always has the same streets.
-export const street = (i, world) => (world === 0 ? 0 : 1 + (i * 7 + world * 5) % 31);
 
 const HEAD = `precision highp float;
 uniform vec2 size, eye; uniform float t, mood, watch, tunnel, depth; uniform vec3 poke[5];
@@ -65,11 +64,10 @@ export const GROUND = {
 export function setupWorld({ store, say, paintAs, quiet }) {
   const $ = id => document.getElementById(id), root = document.documentElement, banner = $('map-says');
   let now = readWorld(store.get('world')), seen = [now], changes = 0, hush;
-  const fixtures = [...document.querySelectorAll('.shelf > .pair:not(.quiet-pair):not(.map-pair):not(.lunch-pair):not(.dome-pair):not(.goose-pair):not(.toaster-pair)')];
   const show = () => {
     const w = WORLDS.findIndex(x => x.id === now), world = WORLDS[w];
     root.dataset.world = now; paintAs(now);
-    fixtures.forEach((f, i) => { f.style.order = street(i, w); });
+    arrange(w).forEach(rooms => rooms.forEach((r, i) => { document.querySelector(`.shelf > [data-room="${r}"]`).style.order = i; }));
     $('map-name').textContent = `You are in: ${world.name}`; $('map-home').hidden = now === 'guts';
     // Anything watching the game can read the map from here, or listen for "mapchange".
     root.dataset.mapName = world.name; root.dataset.mapChanges = changes;

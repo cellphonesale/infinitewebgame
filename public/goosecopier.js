@@ -31,7 +31,7 @@ export function setupGooseCopier({ store, say, burp, calm }) {
       s = refill(); $('goose-says').textContent = 'THE OFFICE HAS JUST BEEN RESET. PLEASE DO NOT'; $('toner').textContent = `Toner: ${SHEETS.toLocaleString('en')} sheets.`; burp(8); say($('goose-says').textContent);
       if (calm()) show(); else { tray.classList.add('flap'); flying = setTimeout(show, 1600); }
     }
-    store.set('copier', JSON.stringify(s));
+    store.set('copier', JSON.stringify(s)); return r.empty ? 'The goose ran out of toner.' : `Goose: ${label(room, s.copies[room])}.`;
   });
   show();
 }

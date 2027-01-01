@@ -17,7 +17,7 @@ export function setupLunchbox({ store, say, burp, calm }) {
     const open = breached(s.in);
     $('lunch-weight').textContent = `${total(s.in)} of ${BREACH} grams. Breaches: ${s.breaches}.`;
     $('lunch-list').textContent = s.in.length ? `Packed: ${s.in.slice(-4).map(r => `${NAMES[r]} SANDWICH`).join(', ')}.` : 'Empty. Visit a room and it packs you a sandwich.';
-    $('form355').hidden = !open; $('lunch-pair').classList.toggle('breach', open);
+    $('form355').hidden = $('repack-here').hidden = !open; $('lunch-pair').classList.toggle('breach', open);
   };
   const avalanche = () => {
     if (calm()) return;
@@ -27,8 +27,10 @@ export function setupLunchbox({ store, say, burp, calm }) {
     if (breached(s.in)) return;   // nothing more fits until the form is dealt with
     s = { ...s, in: [...s.in, room] }; save(); show();
     if (breached(s.in)) { burp(7); avalanche(); say('Breach! The lunchbox has burst. Form 355: please do not repack.'); }
+    return breached(s.in) ? 'THE LUNCHBOX BURST.' : `Lunchbox ${total(s.in)} of ${BREACH} g.`;
   });
   $('repack').onclick = () => { s = { in: [], breaches: s.breaches + 1 }; save(); show(); say(`The box is empty. Breaches: ${s.breaches}.`); };
+  $('repack-here').onclick = () => $('repack').click();
   const lid = () => { $('lid').hidden = !sniff(new Date()); }; lid(); setInterval(lid, 5000);
   show();
 }

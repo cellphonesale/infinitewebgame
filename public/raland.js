@@ -84,5 +84,5 @@ export function setupRaland({ store, say, burp }) {
   new IntersectionObserver(e => { near = e.at(-1).isIntersecting; }).observe(card);
   setInterval(() => { if (!near || document.hidden || document.querySelector('dialog[open]') || ++seconds < MAIL_S) return; seconds = 0; put(mail(s), letter(s.mails + 1)); }, 1000);
   show(); mailbox();
-  return { bill: (price, text) => put(bill(s, price), text), fine: (tenths, text) => put(fine(s, tenths), text), watch: f => { watchers.push(f); f(s); } };
+  return { post: text => put(s, text), newest: () => (s.printed ? short(FIRST + s.printed - 1n) : null), pay: n => { if (s.pocket < n) return false; put({ ...s, pocket: s.pocket - n }); return true; }, bill: (price, text) => put(bill(s, price), text), fine: (tenths, text) => put(fine(s, tenths), text), watch: f => { watchers.push(f); f(s); } };
 }

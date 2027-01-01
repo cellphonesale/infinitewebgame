@@ -30,6 +30,7 @@ export function setupSecession({ store, say, burp }) {
   onVisit(room => {
     const was = republics(s).length; s = mail(s, room); store.set('partition', JSON.stringify(s)); show();
     if (republics(s).length > was) { burp(5); say(`${republic(NAMES[room])} has left the country. We are not a pair.`); }
+    return `Left socks mailed here: ${s.post[room]} of ${SOCKS}.`;
   });
   $('reunify').onclick = () => { s = reunify(s); store.set('partition', JSON.stringify(s)); burp(9); show(); say(`Reunified. ${SHOUT} burps were shouted.`); };
   show();

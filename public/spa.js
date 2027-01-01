@@ -1,4 +1,4 @@
-import { NAMES } from './visits.js';
+import { NAMES, note } from './visits.js';
 import { TOWEL } from './raland.js';
 // The Didn't-Retry Spa, Ordinance 923. Click once. Leave it. It knows what it needs.
 export const LEAVE_MS = 9230, BATH_MS = 90000, FINE = 923, SELF_AT = 923;
@@ -20,11 +20,11 @@ export function setupSpa({ say, office }) {
     const room = e.target.closest?.('.shelf [data-room]')?.dataset.room; if (!Object.hasOwn(NAMES, room ?? '')) return;
     const r = poke(rooms, room, Date.now()); rooms = r.rooms; if (!r.retry) return;
     const el = at(room); unwrap(el); el.classList.add('dripping'); setTimeout(() => el.classList.remove('dripping'), 2500);
-    office.fine(FINE, `SPA → YOU: ${NAMES[room]} was bathing. THAT IS A RETRY. Fine: 92.3 Ralands.`); show(`THAT'S A RETRY! ${NAMES[room]} stormed out, dripping.`); say(`That is a retry. ${NAMES[room]} stormed out, dripping.`);
+    note(room, 'THAT’S A RETRY! Fined 92.3 Ralands.', true); office.fine(FINE, `SPA → YOU: ${NAMES[room]} was bathing. THAT IS A RETRY. Fine: 92.3 Ralands.`); show(`THAT'S A RETRY! ${NAMES[room]} stormed out, dripping.`); say(`That is a retry. ${NAMES[room]} stormed out, dripping.`);
   });
   setInterval(() => {
     const r = soak(rooms, Date.now()); rooms = r.rooms; r.left.forEach(x => unwrap(at(x)));
-    for (const x of r.arrived) { const price = towel(new Date()); wrap(at(x)); office.bill(price, `SPA → YOU: one towel for ${NAMES[x]}. Please pay ${price} Ralands.`); show(`${NAMES[x]} has checked in. Do not click it. Do not retry.`); }
+    for (const x of r.arrived) { const price = towel(new Date()); wrap(at(x)); note(x, `Checked into the Spa. Towel bill: ${price} Ralands.`, true); office.bill(price, `SPA → YOU: one towel for ${NAMES[x]}. Please pay ${price} Ralands.`); show(`${NAMES[x]} has checked in. Do not click it. Do not retry.`); }
     if (r.left.length) show(`${NAMES[r.left.at(-1)]} has left, refreshed.`);
   }, 500);
   office.watch(s => { $('spa-count').textContent = `Towel invoices collected: ${s.settled} of ${SELF_AT}.`; if (s.settled >= SELF_AT) { wrap(card); $('spa-says').textContent = 'The Spa has checked into ITSELF. Nobody is at the desk.'; } });

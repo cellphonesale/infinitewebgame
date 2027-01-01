@@ -24,7 +24,7 @@ export function setupSnooze({ store, say, burp, calm }) {
       burp(12); awake = `AWAKE! That was THE ${r.woke}th BURP. Snooze Court sat at 2:17. ${NAMES[room]} must wear the nightcap.`; say(awake); setTimeout(() => { awake = null; show(); }, 9000);
       if (!calm()) { document.body.classList.add('hop'); setTimeout(() => document.body.classList.remove('hop'), 1400); }
     }
-    show();
+    show(); return r.woke !== null ? 'YOU WOKE THE MAP.' : `Map: ${s.winks.toLocaleString('en')} winks left.`;
   });
   show();
 }

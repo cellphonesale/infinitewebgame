@@ -25,7 +25,7 @@ export function setupToaster({ store, say, burp, calm }) {
     }));
     $('toast-says').textContent = all.length ? `Slices: ${all.length}. Complaints filed: ${s.filed.length}.` : 'Empty. Visit a room and it becomes bread.';
   };
-  onVisit(room => { const was = s.filed.length; s = toast(s, room); store.set('toast', JSON.stringify(s)); show(); if (s.filed.length > was) say(`${NAMES[room]} has complained to the Night Shift Complaint Office. I am crunch.`); });
+  onVisit(room => { const was = s.filed.length; s = toast(s, room); store.set('toast', JSON.stringify(s)); show(); if (s.filed.length > was) say(`${NAMES[room]} has complained to the Night Shift Complaint Office. I am crunch.`); return `Toast shade ${s.slices[room]} of ${BURNT}.`; });
   $('pop').onclick = () => {
     const any = rack.childElementCount; burp(4); clearTimeout(landing);
     $('toast-says').textContent = any ? 'POP! Every slice has landed. Totally unharmed.' : 'POP! Nothing came out. It was proud anyway.'; say($('toast-says').textContent);

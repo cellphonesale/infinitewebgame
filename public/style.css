@@ -752,3 +752,19 @@ html .shelf.shelf > :is(.growing, .quiet-pair, .raland-pair, .districts) { grid-
 @media (max-width: 760px) { .districts { flex-wrap: nowrap; overflow-x: auto; } .browsing .house .room { position: relative; } }
 @media (max-width: 760px) { .browsing .house .door-note { position: relative; top: auto; } .districts { display: grid; grid-template-columns: repeat(3, 1fr); overflow: visible; gap: 5px; padding: 5px; } .districts button { padding: 4px; font-size: .95rem; } }
 @media (min-width: 1000px) { html .shelf.shelf > .pair.raland-pair:not(.quiet-pair):nth-child(n) { rotate: none; } }
+
+.districts button { position: relative; } .badge { position: absolute; right: -5px; top: -9px; z-index: 1; padding: 1px 5px; white-space: nowrap; background: #fff; color: #b3161c; border: 2px solid #b3161c; border-radius: 7px; font: 700 .75rem/1.2 system-ui, sans-serif; }
+.visit-note { margin: 8px 0 0; padding: 6px 9px; background: #fff; color: #17121f; border: 2px dashed #17121f; font: 700 .88rem/1.3 system-ui, sans-serif; } #repack-here, #tax-go { min-height: 44px; }
+.shelf > .pair { scroll-margin-top: 130px; } html[data-world="paper"] .districts { margin-bottom: 26px; }
+.washing { display: flex; flex-wrap: wrap; gap: 4px 8px; margin: 8px 0; padding: 0 6px; background: linear-gradient(#17121f, #17121f) 0 4px / 100% 3px no-repeat; } .washing[hidden] { display: none; } .peg-sock { width: 48px; height: 66px; padding: 0; background: none; border: 0; cursor: pointer; transform-origin: 50% 0; animation: wave 2s ease-in-out infinite alternate; } .peg-sock:nth-child(even) { animation-delay: -1.1s; } .peg-sock svg { width: 48px; height: 64px; display: block; }
+.solvency { padding: 14px; text-align: center; background: #fffdf6; color: #17121f; border: 10px ridge #b8862b; } .solvency b { display: block; font: 400 1.3rem/1.1 Impact, "Arial Black", sans-serif; }
+.sedated .peg-sock { animation: none; } @media (prefers-reduced-motion: reduce) { .peg-sock { animation: none; } }
+@media (max-width: 760px) {
+  .shelf > .pair { scroll-margin-top: 165px; }
+  html .shelf.shelf > .pair:not(.quiet-pair):nth-child(n) { animation-name: sway-small; } html .shelf.shelf > .pair:not(.quiet-pair):nth-child(odd) { rotate: -.35deg; } html .shelf.shelf > .pair:not(.quiet-pair):nth-child(even) { rotate: .35deg; } html .shelf.shelf > .pair.raland-pair:not(.quiet-pair):nth-child(n) { rotate: none; animation: none; }
+}
+@keyframes sway-small { from { transform: translateY(8px) rotate(-.5deg); } to { transform: translateY(-8px) rotate(.5deg); } }
+
+.bathbill { padding: 10px; margin-bottom: 10px; background: #e2f4fa; color: #17121f; border: 3px solid #2f6f86; border-radius: 8px; } .bath-hold { width: 100%; min-height: 52px; margin-top: 8px; padding: 8px; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: pointer; font: 700 1rem system-ui, sans-serif; color: #17121f; border: 3px solid #17121f; border-radius: 10px; background: linear-gradient(90deg, #7cc8e6 var(--held, 0%), #fff var(--held, 0%)); } .bath-hold:disabled { opacity: .6; } .bath-hold:focus-visible { outline: 4px solid #3b5ba8; }
+.basin { height: 18px; } .basin i { display: block; height: 18px; margin: 0 auto; background: #4f9fc4; border-radius: 50%; transition: width .6s; } .delegates { margin: 8px 0 0; padding: 0; list-style: none; } .delegates li { margin-top: 4px; padding: 6px 8px; background: #fff; border: 2px solid #17121f; border-radius: 12px 12px 12px 2px; font-weight: 700; }
+@media (max-width: 760px) { html[data-world="bowl"] { --swing: .06px; } }

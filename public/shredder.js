@@ -9,7 +9,7 @@ export function serve(s, room) { const { [room]: gone, ...ticket } = s.ticket; r
 export const isFoot = (s, room) => (s.socks[room] ?? 0) >= MOST;
 const SOCK = c => `<svg viewBox="0 0 70 90" aria-hidden="true"><g stroke="#2a1f3d" stroke-width="3" stroke-linejoin="round"><path fill="${c}" d="M14 4h32v44l18 18q8 18-12 20-16 0-38-24z"/><path fill="#fff6e6" d="M12 4h36v12H12z"/><path fill="none" stroke="#fff6e6" stroke-width="6" d="M16 28h29M16 42h30"/></g></svg>`;
 const COLOURS = ['#d3222a', '#3b5ba8', '#4c9a52', '#8a4fb0', '#e07b1f', '#d96a8a', '#2b8f8f'];
-export function setupShredder({ say, calm }) {
+export function setupShredder({ say, calm, goTo }) {
   const $ = id => document.getElementById(id), at = r => document.querySelector(`.shelf [data-room="${r}"]`);
   let s = line(), last = Date.now(), waited = 0, busy = false;
   const tag = room => {
@@ -19,7 +19,7 @@ export function setupShredder({ say, calm }) {
   const queue = () => { for (const r of Object.keys(NAMES)) if (at(r) && !at(r).hidden) { s = join(s, r); tag(r); } };
   const go = () => {
     queue(); const room = first(s); if (!room) { $('tax-serving').textContent = 'NOW SERVING: nobody'; $('busy-says').textContent = 'Everyone is a foot.'; return; }
-    const el = at(room), no = s.ticket[room]; busy = true; $('tax-serving').textContent = `NOW SERVING ${no}`; $('busy-says').textContent = `${NAMES[room]} is being shredded. He has never been served himself.`;
+    const el = at(room), no = s.ticket[room]; busy = true; $('tax-go').hidden = false; $('tax-go').onclick = () => goTo(room); $('tax-serving').textContent = `NOW SERVING ${no}`; $('busy-says').textContent = `${NAMES[room]} is being shredded. He has never been served himself.`;
     const ribbons = document.createElement('div'); ribbons.className = 'ribbons'; el.classList.add('hopping'); el.append(ribbons);
     setTimeout(() => {
       ribbons.remove(); el.classList.remove('hopping'); s = serve(s, room); tag(room); busy = false; const n = s.socks[room], d = document.createElement('div');

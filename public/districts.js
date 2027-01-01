@@ -1,12 +1,14 @@
 // Rooms that have something to do with each other live in the same district, and you look at one district at a time.
+// A group is never split up, in any world. Worlds only change which group comes first.
 export const DISTRICTS = [
-  { id: 'map', name: 'THE MAP', rooms: ['map', 'lunch', 'goose', 'toaster', 'dome', 'nobody'] },
-  { id: 'invoices', name: 'INVOICES', rooms: ['raland', 'spa', 'busy', 'deposit', 'customs', 'bazaar'] },
-  { id: 'games', name: 'GAMES', rooms: ['casino', 'repo', 'arcade', 'puddles'] },
-  { id: 'pipes', name: 'PIPES & BURPS', rooms: ['drain', 'ubend', 'station', 'hole', 'meter', 'waitroom'] },
-  { id: 'court', name: 'COURT', rooms: ['alarm', 'booth', 'debate', 'warning', 'plaza', 'ducks', 'night'] },
-  { id: 'lost', name: 'LOST STUFF', rooms: ['ministry', 'lostproperty', 'museum', 'utah', 'signin', 'bulge', 'stairs'] },
-];
+  { id: 'map', name: 'THE MAP', groups: [['map', 'goose'], ['lunch', 'toaster'], ['nobody', 'dome']] },
+  { id: 'invoices', name: 'INVOICES', groups: [['raland', 'spa'], ['deposit', 'customs'], ['bazaar']] },
+  { id: 'games', name: 'GAMES', groups: [['casino', 'repo'], ['arcade', 'puddles']] },
+  { id: 'pipes', name: 'PIPES', groups: [['ubend', 'station', 'drain'], ['meter', 'waitroom'], ['hole']] },
+  { id: 'court', name: 'COURT', groups: [['alarm', 'booth', 'debate'], ['warning', 'plaza'], ['ducks', 'night']] },
+  { id: 'lost', name: 'LOST STUFF', groups: [['ministry', 'busy'], ['lostproperty', 'museum'], ['signin', 'bulge'], ['utah', 'stairs']] },
+].map(d => ({ ...d, rooms: d.groups.flat() }));
+export const arrange = world => DISTRICTS.map(d => { const fixed = d.id === 'map' ? 1 : 0, rest = d.groups.slice(fixed), by = world % rest.length; return [...d.groups.slice(0, fixed), ...rest.slice(by), ...rest.slice(0, by)].flat(); });
 export const districtOf = room => DISTRICTS.findIndex(d => d.rooms.includes(room));
 export const readDistrict = raw => (DISTRICTS.some(d => d.id === raw) ? raw : 'map');
 export function setupDistricts({ store }) {
@@ -18,7 +20,7 @@ export function setupDistricts({ store }) {
   const show = () => {
     DISTRICTS.forEach((d, i) => {
       const n = grown(d).length; if (settled && n > counts[i] && d.id !== now) fresh.add(d.id); counts[i] = n;
-      tabs[i].hidden = !n; tabs[i].textContent = `${d.name} ${n}${fresh.has(d.id) ? ' NEW!' : ''}`; tabs[i].setAttribute('aria-pressed', d.id === now); tabs[i].classList.toggle('new', fresh.has(d.id));
+      tabs[i].hidden = !n; tabs[i].replaceChildren(`${d.name} ${n}`, ...(fresh.has(d.id) ? [Object.assign(document.createElement('i'), { className: 'badge', textContent: 'NEW!' })] : [])); tabs[i].setAttribute('aria-pressed', d.id === now); tabs[i].classList.toggle('new', fresh.has(d.id));
       d.rooms.forEach(r => at(r).classList.toggle('elsewhere', d.id !== now));
     });
   };
@@ -32,5 +34,5 @@ export function setupDistricts({ store }) {
   const browse = () => document.body.classList.toggle('browsing', shelf.getBoundingClientRect().top < innerHeight * 0.5);
   addEventListener('scroll', browse, { passive: true, capture: true }); addEventListener('resize', browse);
   show(); browse();
-  return { goTo: room => { const i = districtOf(room); if (i < 0) return; go(DISTRICTS[i].id); const el = at(room); el.scrollIntoView({ block: 'center' }); el.classList.add('here'); setTimeout(() => el.classList.remove('here'), 2500); } };
+  return { goTo: room => { const i = districtOf(room); if (i < 0) return; go(DISTRICTS[i].id); const el = at(room); el.scrollIntoView({ block: 'start' }); el.classList.add('here'); setTimeout(() => el.classList.remove('here'), 2500); } };
 }

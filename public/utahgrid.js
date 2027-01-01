@@ -24,7 +24,7 @@ export function setupUtah({ store, say, calm }) {
     if (b.dataset.text !== text + suburb) { b.dataset.text = text + suburb; b.replaceChildren(text, ...(suburb ? [Object.assign(document.createElement('i'), { textContent: 'SUBURB' })] : [])); }
   };
   const show = () => {
-    $('utah-out').textContent = out ? 'REJOIN UTAH' : 'SECEDE FROM UTAH'; root.classList.toggle('no-utah', out); if (out) return;
+    $('utah-state').textContent = out ? 'Every street sign in town is down.' : 'Street signs are up in every other district.'; $('utah-out').textContent = out ? 'REJOIN UTAH' : 'SECEDE FROM UTAH'; root.classList.toggle('no-utah', out); if (out) return;
     const rooms = [];
     for (const id of Object.keys(NAMES)) { const el = document.querySelector(`.shelf [data-room="${id}"]`); if (el && !el.hidden) { const spot = Number(el.style.order) || 0; rooms.push({ id, el, dx: spot % 2 ? 1 : -1, dy: districtOf(id) * 2100 + 700 * (1 + spot % 3) + spot }); } }
     rooms.sort((a, b) => a.dy - b.dy);
