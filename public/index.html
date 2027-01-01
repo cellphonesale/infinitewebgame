@@ -232,6 +232,37 @@
           <button id="sign-x" class="plain" type="button" hidden>Sign with an X</button>
         </div>
       </div>
+      <div class="pair wait-pair" data-room="waitroom" data-grow="15" data-name="a waiting room, which was already full" hidden>
+        <div class="portrait wait-clock"><svg viewBox="0 0 80 80" role="img" aria-label="A clock. Friday, 2:05."><g stroke="#2a1f3d" stroke-width="3" stroke-linecap="round"><circle cx="40" cy="40" r="35" fill="#fff6e6"/><path d="M40 40l17-9M40 40l13-22"/><path d="M40 8v5M40 67v5M8 40h5M67 40h5"/></g><text x="40" y="60" text-anchor="middle" font-size="9" font-weight="700" fill="#a93a26">FRIDAY</text></svg><span>It is 2:05</span></div>
+        <div class="ministry">
+          <h2>Room 2322: Waiting Room for The 3290th Burp</h2>
+          <p id="serving" class="meter wait-sign"></p>
+          <p>Your ticket: <strong>3290</strong></p>
+          <p id="burp-pressure"></p>
+          <p id="wait-says"></p>
+          <p id="approved" class="stamp" hidden>APPROVED: ONE (1) BURP</p>
+          <div class="wait-row"><button id="swallow" class="plain" type="button">SWALLOW</button><button id="fan-self" class="plain" type="button">FAN YOURSELF</button><button id="let-one-go" class="go" type="button" hidden>Release one burp</button></div>
+        </div>
+      </div>
+      <div class="pair museum-pair" data-room="museum" data-grow="16" data-name="a museum with one horse in it" hidden>
+        <button id="read-plaque" class="portrait" type="button"><svg viewBox="0 0 120 90" aria-hidden="true"><g stroke="#2a1f3d" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path fill="#8a5a3c" d="M26 84V50q0-10 12-10h34l10-24q10-10 20 2l8 16-8 6-12-6-6 20v30H74V62H40v22z"/><path fill="#3a2418" d="M80 20q-8 8-8 22l6-2q0-10 8-20zM27 48q-14 4-10 24 8-6 12-16z"/><circle cx="92" cy="24" r="5.5" fill="#fff" fill-opacity=".8"/><circle cx="104" cy="25" r="5" fill="#fff" fill-opacity=".8"/><path fill="none" d="M97 24h2M86 23l-5-2"/></g><g id="strangers"></g></svg><span>Read a plaque</span></button>
+        <div class="ministry">
+          <h2>ONE (1) HORSE MUSEUM</h2>
+          <p id="plaque-no" class="ledger"></p>
+          <p id="plaque" class="plaque"></p>
+          <p id="museum-says"></p>
+        </div>
+      </div>
+      <div id="hatch" class="pair hatch-pair" data-room="lostproperty" data-grow="17" data-name="a hatch, in Row 19" hidden>
+        <div class="portrait wait-clock"><svg viewBox="0 0 100 80" aria-hidden="true"><g stroke="#2a1f3d" stroke-width="2.5" stroke-linejoin="round"><path fill="#6b4a2b" d="M4 4h92v72H4z"/><path fill="#2a1f3d" d="M14 20h72v38H14z"/><path fill="#d99a52" d="M8 58h84v9H8z"/><path fill="#f2c230" d="M24 58V40h16v18zM46 58V30h10v28zM62 58V46h18v12z"/></g><text x="50" y="16" text-anchor="middle" font-size="10" font-weight="700" fill="#fff6e6">ROW 19</text></svg><span>Hatch</span></div>
+        <div class="ministry">
+          <h2>LOST PROPERTY</h2>
+          <p id="held" class="ledger"></p>
+          <p id="lost-item"></p>
+          <div id="braps" class="wait-row"><button class="plain" type="button"></button><button class="plain" type="button"></button><button class="plain" type="button"></button></div>
+          <p id="clerk"></p>
+        </div>
+      </div>
       <p id="growing" class="growing"></p>
       <div class="pair quiet-pair" data-room="quiet">
         <button id="quiet-door" class="portrait" type="button">
@@ -274,6 +305,19 @@
   </details>
   <div id="stowaways" class="stowaways" aria-hidden="true" data-grow="10" hidden></div>
   <aside id="hoof" class="hoof" aria-hidden="true" hidden><strong id="hoof-head"></strong><ol id="hoof-shelf"></ol></aside>
+  <aside class="tannoy" aria-label="Office tannoy">
+    <button id="horn" type="button" aria-label="Sound the tannoy"><svg viewBox="0 0 70 60" aria-hidden="true"><g stroke="#2a1f3d" stroke-width="3" stroke-linejoin="round"><path fill="#8d8f96" d="M4 22h14v18H4z"/><path fill="#b9bcc4" d="M18 22L54 4q-6 12 1 20t-1 32L18 40z"/><ellipse cx="55" cy="30" rx="9" ry="26" fill="#5b5d66"/><path fill="none" d="M30 24l5 6-6 5M9 40v12h12"/></g></svg></button>
+    <div id="tannoy-panel" class="tannoy-panel" hidden>
+      <p id="tannoy-says"></p>
+      <p id="tannoy-score" class="ledger"></p>
+      <ul id="tannoy-list"></ul>
+      <button id="obey" class="obey" type="button" hidden>OBEY</button>
+      <button id="tannoy-close" class="plain" type="button">Stop listening</button>
+    </div>
+  </aside>
+  <div id="paper-pet" class="receipt" aria-hidden="true" hidden><b>RECEIPT</b><span class="face">• ᴗ •</span><span id="receipt-size"></span><span id="receipt-says"></span><strong id="rejected" hidden>ONE MORE THING.</strong></div>
+  <button id="feed-me" class="feed-me" type="button" hidden>Feed me (deductible)</button>
+  <b id="item-tag" class="item-tag" aria-hidden="true" hidden>ITEM 3947</b>
   <p id="iou-edge" class="iou-edge" aria-hidden="true"></p>
   <div id="burps" aria-hidden="true"></div>
   <p id="organ" class="organ" aria-hidden="true"></p>
@@ -345,6 +389,11 @@
   <script type="module" src="odometer.js"></script>
   <script type="module" src="bulge.js"></script>
   <script type="module" src="crumb.js"></script>
+  <script type="module" src="tannoy.js"></script>
+  <script type="module" src="waitroom.js"></script>
+  <script type="module" src="receipt.js"></script>
+  <script type="module" src="museum.js"></script>
+  <script type="module" src="lostproperty.js"></script>
   <script type="module" src="main.js"></script>
 </body>
 </html>
