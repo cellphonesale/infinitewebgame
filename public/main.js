@@ -262,7 +262,7 @@ const office = setupRaland({ store, say, burp });
 setupSpa({ say, office });
 setupBathBill({ store, say, burp });
 setupNapAppeal({ store, say, burp });
-setupBurpLine({ store, say, burp, office });
+const burpLine = setupBurpLine({ store, say, burp, office });
 setupGooseTower({ store, say, burp, office });
 setupToadNoodle({ store, say, burp, office, calm: unwell.quiet });
 setupSockPassport({ store, say, burp, calm: unwell.quiet });
@@ -301,7 +301,7 @@ setupAtlas({ store, goTo: room => { tabs.show('home'); town.inside(false); distr
 const company = setupCompany({ store, say, tabs });
 setupMailroom({ store, say, burp, office, tabs, filed: company.file });
 const loosened = setupLetGo({ store, say, beep, tabs });
-const spat = setupSpat({ store, say, mark: town.mark, windows, company, office, goTo: districts.goTo, nameOf, swallowed: loosened.all, landed: loosened.add, settle: loosened.stop, loose: () => loosened.on });
+const spat = setupSpat({ store, say, burpLine, mark: town.mark, windows, company, office, goTo: districts.goTo, nameOf, swallowed: loosened.all, landed: loosened.add, settle: loosened.stop, loose: () => loosened.on });
 const pins = setupWires({ ready: spat.has, store, say, beep, calm: unwell.quiet, sourceName: id => (id.startsWith('floor:') ? floorName(Number(id.slice(6))) : 'Something'), artOf: id => PEOPLE[id]?.art ?? ART[{ globe: 'world', soup: 'things', goose: 'goose', alarm: 'alarm', socks: 'ministry', crash: 'map' }[id]], pay: company.crumb });
 company.plug(pins);
 setInterval(() => { const h = Math.round(hum()), text = `${h > 2 ? `Hum ${h}%. ` : ''}${company.purse()} crumbs`; if (document.documentElement.dataset.hum !== String(h)) { document.documentElement.dataset.hum = h; document.documentElement.style.setProperty('--hum', h); } if ($('wire-purse').textContent !== text) $('wire-purse').textContent = text; }, 500);

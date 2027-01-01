@@ -23,5 +23,8 @@ export function setupBurpLine({ store, say, burp, office }) {
   $('bl-pick').onclick = () => { call = ring(); show('“It is me. I NEED MY RALANDS. Dial 5-5-5-B-U-R-P.”'); keys.firstElementChild.focus(); };
   $('bl-open').onclick = () => { show(call ? '“You put me on HOLD. Keep dialling.”' : 'It is ringing. It has always been ringing.'); room.showModal(); };
   $('bl-leave').onclick = () => room.close(); room.addEventListener('close', card);
-  const check = () => { $('bl-due').hidden = !due(new Date()); }; setInterval(check, 20000); check(); show();
+  // A wire can dial for her, one key at a time. It earns nobody a Raland, and it waits while you are on the phone.
+  let auto = readCalls(store.get('burpauto')) % NUMBER.length;
+  const nudge = who => { if (room.open || call) return ''; auto++; if (auto < NUMBER.length) { store.set('burpauto', auto); burp(2); return `${who} has dialled ${NUMBER.slice(0, auto)}.`; } auto = 0; store.set('burpauto', 0); calls++; store.set('burpline', calls); burp(5); card(); office.post(`555-BURP → ${who}: 1 burp, dialled by wire. Signed, Bingo Soup-Wife, ext. 3814.`); return 'done'; };
+  const check = () => { $('bl-due').hidden = !due(new Date()); }; setInterval(check, 20000); check(); show(); return { nudge, dialled: () => NUMBER.slice(0, auto) };
 }

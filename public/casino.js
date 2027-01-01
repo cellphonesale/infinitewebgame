@@ -2,6 +2,8 @@ import { h, LOAN } from './purse.js';
 // Casino de la Poo. Every game is decided by a fair random number and keeps about 3% for the House.
 const any = (n, rnd) => Math.floor(rnd() * n);
 const RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+// Somebody from the town may take the last lane. Until they exist it belongs to A Chair.
+export const guest = { name: '', note: '' };
 export const newDeck = (rnd = Math.random) => {
   const d = ['♠', '♥', '♦', '♣'].flatMap(s => RANKS.map((r, i) => ({ r, s, n: i + 1 })));
   for (let i = d.length - 1; i > 0; i--) { const j = any(i + 1, rnd); [d[i], d[j]] = [d[j], d[i]]; }
@@ -145,12 +147,12 @@ export const GAMES = [
     el.append(out, row(btn('Under 7', roll('under')), btn('Exactly 7', roll('seven')), btn('Over 7', roll('over'))));
   } },
   { id: 'race', icon: '🐴', name: 'Horse Race', about: 'Five horses, all equally confused. The winner pays 4.85.', build(el, ctx) {
-    const names = ['Glue Skies', 'Gerald II', 'Left Sock', 'Hoofputin’t', 'A Chair'], lanes = names.map(n => h('div', { className: 'lane' }, h('span', { className: 'runner', textContent: '🐎' }), h('small', { textContent: n })));
+    const names = ['Glue Skies', 'Gerald II', 'Left Sock', 'Hoofputin’t', guest.name || 'A Chair'], in5 = !!guest.name, lanes = names.map((n, k) => h('div', { className: 'lane' }, h('span', { className: 'runner', textContent: in5 && k === 4 ? '🎳' : '🐎' }), h('small', { textContent: in5 && k === 4 ? `${n}. ${guest.note}` : n })));
     const bet = i => oneShot(ctx, within(el), done => {
       const winner = any(5, Math.random), at = names.map(() => 0);
       const t = setInterval(() => {
         at.forEach((v, k) => { at[k] = Math.min(k === winner ? 100 : 93, v + Math.random() * (k === winner ? 7 : 5.6)); lanes[k].firstChild.style.left = `${at[k] * 0.86}%`; });
-        if (at[winner] >= 100) { clearInterval(t); done(winner === i ? 4.85 : 0, `${names[winner]} wins and does not know it.`); }
+        if (at[winner] >= 100) { clearInterval(t); done(winner === i ? 4.85 : 0, in5 && winner === 4 ? `${names[4]} wins, lying down.` : `${names[winner]} wins and does not know it.${in5 ? ` ${names[4]} fell over.` : ''}`); if (in5) dispatchEvent(new CustomEvent('race', { detail: { won: winner === 4, by: names[winner], backed: i === 4 } })); }
       }, 70);
     });
     el.append(...lanes, row(...names.map((n, i) => btn(n, bet(i)))));
