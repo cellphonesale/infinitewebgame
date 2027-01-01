@@ -2,6 +2,8 @@ import { makeRound, check, sizeFor, shuffle } from './rules.js';
 import { THINGS, makeGuest, drawGuest, guestShapes, drawBranch, drawGlobe, countryX, GLOBE_WRAP } from './art.js';
 import { savedTwigs, isAlarmTime } from './branch.js';
 import { savedCountries, countryName, newStare, stare } from './globe.js';
+import { setupHorse } from './horse.js';
+import { setupSocks } from './socks.js';
 
 const $ = id => document.getElementById(id);
 const MAX = 5;
@@ -69,6 +71,11 @@ function tendBranch() {
   }
 }
 
+// --- the shelf ---------------------------------------------------------
+const say = text => { $('live').textContent = text; };
+const horse = setupHorse({ store, say });
+const socks = setupSocks({ store, say, furniture: () => items.filter(i => !i.guest) });
+
 // --- the globe ---------------------------------------------------------
 // It only watches where the pointer is. It has no handlers of its own, so it cannot block a click.
 let countries = savedCountries(store.get('countries')), spin = 0, spun = performance.now(), captionEnds = 0;
@@ -93,7 +100,7 @@ function tendGlobe() {
   const now = performance.now(), dt = Math.min(100, now - spun);
   spun = now;
   if (captionEnds && now > captionEnds) { captionEnds = 0; $('globe-says').hidden = true; $('globe').classList.remove('blink'); }
-  if ($('card').open || document.hidden) {          // called away: nobody wins, nobody loses
+  if ($('card').open || horse.busy() || document.hidden) {          // called away: nobody wins, nobody loses
     if (contest.state === 'staring') { captionEnds = 1; $('globe').classList.remove('staring'); }
     contest.state = 'away';
     return;
@@ -150,7 +157,7 @@ function startRound() {
   $('tray').replaceChildren(...items.map(i => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'thing'; b.dataset.id = i.id;
-    b.innerHTML = i.svg + '<span class="name"></span>';
+    b.innerHTML = i.svg + socks.on(i.id) + '<span class="name"></span>';
     b.lastChild.textContent = i.label;
     b.onclick = () => { picked = picked === i.id ? null : i.id; draw(); };
     return b;
@@ -201,7 +208,7 @@ function draw() {
     const i = inCell(c), key = i?.id ?? '';
     if (b.dataset.id !== key) {
       b.dataset.id = key;
-      b.innerHTML = i ? i.svg + '<span class="name"></span>' : '';
+      b.innerHTML = i ? i.svg + socks.on(i.id) + '<span class="name"></span>' : '';
       if (i) b.lastChild.textContent = i.label;
     }
     b.classList.toggle('picked', !!i && picked === i.id);
@@ -263,7 +270,7 @@ setInterval(() => {
   last = now;
   tendBranch();
   tendGlobe();
-  if (!running || document.hidden || $('calm').checked) return;
+  if (!running || document.hidden || horse.busy() || $('calm').checked) return;
   elapsed += dt;
   // The last telegram lands a little after halfway, leaving time to act on it.
   while (got < rules.length && elapsed > limit * 0.6 * (got - 1) / (rules.length - 2 || 1)) { nextTelegram(); draw(); }
