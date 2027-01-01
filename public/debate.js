@@ -6,14 +6,18 @@ export const LINES = [
   ['You cry when people cut onions NEAR you.', 'You wake people up and then have NOTHING TO SAY.'], ['YOUR PUPIL IS A BUTTON FROM A COAT.', 'YOUR BELLS ARE TWO SMALL HATS.'],
   ['2:09 TOLD ME IT FEELS WATCHED.', '2:09 TOLD ME IT FEELS RUNG.'], ['I WILL RING INSIDE YOUR LID.', 'I WILL LOOK AT YOU UNTIL YOU ARE A SUNDIAL.'], ['BRRRRRRRRRRRRING.', '. . . . . . . . . .'],
 ];
-// Side matters. Each has one prop, which is out only while the last line is being said.
+// Side matters. Each has one prop, which comes out for the last line. Some props stay on the podium until the next motion opens.
 export const MOTIONS = [
   { asks: 'Is it large?', prop: 'rain', lines: [['FOR', 'It has its own weather.'], ['AGAINST', 'Weather is not size.'], ['FOR', 'Then why is it raining on your podium?']] },
   { asks: 'Is one stair a staircase?', prop: 'step', lines: [['FOR', 'I went up it.'], ['AGAINST', 'And where are you now?'], ['FOR', 'Upstairs. Slightly.']] },
   { asks: 'May a horse abstain?', prop: 'ballot', lines: [['FOR', 'Neigh is not an answer.'], ['AGAINST', 'It got 40 of them.'], ['FOR', 'From 41 horses. WHO IS QUIET?']] },
   { asks: 'Is the sock shredder a witness?', prop: 'sock', lines: [['FOR', 'It saw the sock last.'], ['AGAINST', 'It saw the sock MOST.']] },
+  { asks: 'Does it have a postcode?', prop: 'parcel', stays: true, lines: [['FOR', 'It has a postcode.'], ['AGAINST', 'Mail is not size.'], ['FOR', 'Then sign for this parcel.']] },
+  { asks: 'Can you get lost in it?', prop: 'shoe', stays: true, lines: [['FOR', 'People have got lost in it.'], ['AGAINST', 'Confusion is not size.'], ['FOR', 'Then where is your other shoe?']] },
+  { asks: 'Does it cast a shadow?', prop: 'dark', stays: true, lines: [['FOR', 'It casts a shadow on Tuesday.'], ['AGAINST', 'Shadows are not size.'], ['FOR', 'Then why are you whispering in the dark?']] },
 ];
 export const SPEAK_MS = 2400, PROP_MS = 6000;
+export const leftover = m => (m.stays ? m.prop : '');
 // Everything one motion does, in order. The prop belongs to the last line and nothing else.
 export const script = m => [{ who: '', text: `MOTION: ${m.asks}`, prop: '', ms: SPEAK_MS }, ...m.lines.map(([who, words], i) => { const last = i === m.lines.length - 1; return { who, text: `${who}: “${words}”`, prop: last ? m.prop : '', ms: last ? PROP_MS : SPEAK_MS }; })];
 export const fresh = () => ({ alarm: 0, booth: 0 });
@@ -45,15 +49,15 @@ export function setupDebate({ store, say, burp }) {
   // It talks in its own strip, so nothing it says can move or cover the buttons you vote with.
   const stage = $('wd-stage'), line = $('wd-line'); let motion = 0, next = null;
   const set = (text, who = '', prop = '') => { line.textContent = text; stage.dataset.says = who; stage.dataset.prop = prop; };
-  const rest = text => { clearTimeout(next); next = null; set(text); $('wd-label').textContent = `Hear motion ${motion + 1} of ${MOTIONS.length}`; };
+  const rest = (text, left = '') => { clearTimeout(next); next = null; set(text, '', left); $('wd-label').textContent = `Hear motion ${motion + 1} of ${MOTIONS.length}`; };
   const play = steps => {
-    if (!steps.length) { motion = (motion + 1) % MOTIONS.length; return rest('Nobody won. The next motion is ready.'); }
+    if (!steps.length) { const over = MOTIONS[motion]; motion = (motion + 1) % MOTIONS.length; return rest('Nobody won. The next motion is ready.', leftover(over)); }
     const [step, ...more] = steps; set(step.text, step.who, step.prop); say(step.text); next = setTimeout(play, step.ms, more);
   };
   // Pressing again while they are talking does nothing, so a double press cannot skip or stack a motion.
   $('wd-go').onclick = () => { if (next === null) play(script(MOTIONS[motion])); };
   // If you leave in the middle, the court waits and starts that motion again.
-  addEventListener('districtchange', () => { if (next !== null) rest('You left. They will start that one again.'); });
+  addEventListener('districtchange', () => { if (next !== null) rest('You left. They will start that one again.'); else stage.dataset.prop = ''; });
   rest('FOR and AGAINST are ready.');
   show('The court is open. Burp for whoever you believe.');
 }

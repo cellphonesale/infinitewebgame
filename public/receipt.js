@@ -43,7 +43,7 @@ export function setupReceipt({ store, say, burp }) {
     if (blocked(sticker.getBoundingClientRect(), [...document.querySelectorAll('#districts, .nurse, .quiet-pair, .tal-halves')].map(e => e.getBoundingClientRect()))) peel();
   };
   // Only the buttons of a room. Never the district tabs, a close button, the puzzle, or a choice you have to see.
-  const stick = b => { target = b; stuck = 0; sticker.hidden = false; place(); return target !== null; };
+  const stick = b => { if (document.querySelector('.tagged')) return false; target = b; stuck = 0; sticker.hidden = false; place(); return target !== null; };
   const seen = r => r.width && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
   const resting = () => fed === null || document.hidden || document.body.classList.contains('sedated') || document.querySelector('dialog[open]');
   const print = () => { if (fed === null) { fed = 0; store.set('receipt', 0); seconds = 0; show('I am a receipt. I am alive.'); follow(); say('The Sock Casino printed a receipt, and it is alive.'); } };
