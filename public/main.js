@@ -559,3 +559,4 @@ card(`<h2 id="card-title">Something is coming.</h2>
   <li>Each demand you miss costs a cup of composure. You have five.</li></ul>
   <p>There is always at least one correct room. The page is also unwell. If it fills up, flush it.</p>`,
   'Prepare the parlour', () => { running = true; drawRoad(); });
+document.documentElement.dataset.open = '1';   // the last line: everything above it worked

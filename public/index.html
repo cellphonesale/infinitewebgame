@@ -815,6 +815,16 @@
     <button id="withdraw" class="plain go" type="button">Withdraw quietly</button>
   </form></dialog>
   <noscript>Something is coming, but it needs JavaScript.</noscript>
+  <script>
+    // For a few seconds after a publish, a new page can meet an old file, and then the town never opens. Load it again, three times at most.
+    addEventListener('load', () => {
+      try {
+        if (document.documentElement.dataset.open) return sessionStorage.removeItem('coming.again');
+        const tries = Number(sessionStorage.getItem('coming.again'));
+        if (tries < 3) { sessionStorage.setItem('coming.again', tries + 1); setTimeout(() => location.reload(), 2000 * 2 ** tries); }
+      } catch {}
+    });
+  </script>
   <script type="module" src="socks.js"></script>
   <script type="module" src="nobody.js"></script>
   <script type="module" src="alarm.js"></script>
