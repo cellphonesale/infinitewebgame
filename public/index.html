@@ -63,6 +63,7 @@
           <p id="winks" class="winks"></p>
           <div id="copies" class="copies"></div>
           <p>It changes after every visitor, when you pull the lever, or when you press M.</p>
+          <p>Bingus lives here, at 0 North 0 East. <button id="utah-out" class="plain" type="button"></button></p>
           <button id="map-home" class="plain" type="button" hidden>Put the map back</button>
         </div>
       </div>
@@ -422,6 +423,7 @@
   <button id="witness" class="witness" type="button" hidden><svg viewBox="0 0 30 40" aria-hidden="true"><path fill="#fff" stroke="#2a1f3d" stroke-width="3" stroke-linejoin="round" d="M8 2h13v20l6 8q2 8-7 8-12-2-12-12z"/></svg><i id="moustache" class="moustache" aria-hidden="true" hidden></i><span id="alias">DEFINITELY A BUTTON</span></button>
   <div id="tide" class="tide" aria-hidden="true" hidden><div id="tide-names"></div></div>
   <div id="blanket" class="blanket" hidden><button id="kick" class="go" type="button">KICK IT OFF</button></div>
+  <p id="utah-says" class="map-says utah-says" aria-hidden="true" hidden>SORRY. BINGUS ROLLED OVER.</p>
   <p id="map-says" class="map-says" aria-hidden="true" hidden></p>
   <p id="usher" class="bulletin" hidden>THE OFFICE HAS JUST BEEN RESET. PLEASE DO NOT SIT ON THE HORSE. EVERYBODY MOVE ONE SEAT.</p>
   <button id="cloud" class="cloud" type="button" aria-label="Appeal against the rain" hidden><svg viewBox="0 0 64 50" aria-hidden="true"><path d="M18 36l-4 11M32 36l-4 11M46 36l-4 11" stroke="#3b82b8" stroke-width="4" stroke-linecap="round"/><path fill="#9a9da8" stroke="#2a1f3d" stroke-width="3" d="M14 36q-12-2-10-12 3-8 12-6 4-14 17-13 12 1 14 12 13-1 13 10-1 9-12 9z"/></svg></button>
@@ -445,6 +447,7 @@
       <div id="wool" class="slip" hidden><b>Ministry of Lost Left Socks</b><p id="wool-says"></p><ul id="wool-list" class="wool-list"></ul><p id="wool-near"></p><p id="wool-burps"></p><button id="reunify" class="plain" type="button" hidden>REUNIFY (237 burps)</button></div>
       <div id="crumb-radio" class="slip"><b>1158 AM CRUMB</b><p id="forecast" class="shout"></p><p id="tide-level"></p><button id="radio" class="plain" type="button"></button></div>
       <div id="phonein" class="slip"><b>RADIO CRUMB PHONE-IN: IS THE MAP A MAP?</b><p id="pi-caller" class="shout"></p><p id="pi-lines"></p><button id="pi-answer" class="plain" type="button">ANSWER</button><button id="pi-hang" class="plain" type="button">HANG UP</button></div>
+      <div id="suits" class="slip" hidden><b>BUILDINGS v. BUILDINGS</b><p id="suits-says"></p><ul id="grudges" class="wool-list"></ul></div>
       <div id="court-slip" class="slip" hidden><p>Snooze Court is in night session. All globes must attend.</p><button id="court-open" class="plain" type="button">Enter Snooze Court</button></div>
       <div id="book-hidden" class="slip" hidden><b>555-BURP</b><p id="feelings"></p><p id="guardian" class="framed" hidden>THE STARING BOOTH IS NOW YOUR LEGAL GUARDIAN. IT SAW THIS COMING.</p></div>
       <p id="jar" class="slip" hidden><span id="jar-says"></span></p>
@@ -627,6 +630,9 @@
   <script type="module" src="phonein.js"></script>
   <script type="module" src="goosecopier.js"></script>
   <script type="module" src="toaster.js"></script>
+  <script type="module" src="utahgrid.js"></script>
+  <script type="module" src="complaints.js"></script>
+  <script type="module" src="acquisition.js"></script>
   <script type="module" src="main.js"></script>
 </body>
 </html>
