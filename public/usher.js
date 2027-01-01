@@ -1,6 +1,6 @@
 // Ordinance 113. The Pile has assigned seating.
 export const FIRST_SEAT = 113, SEATS = 5, EVERY = 137;
-const NAMES = { sulk: 'CLOCK. OFFENDED.', forgiven: 'CERTIFICATE. SMUG.', hatchling: 'DUCK. NOT SORRY.', audit: 'AUDIT. EARLY.', towed: 'HOUSE. EMPTY.', 'paper-pet': 'RECEIPT. CHEWING.', jar: 'JAR. DAMP.', hearing: 'TWO LAWYERS. ONE CHAIR.', lodger: 'BUILDER. LEANING.' };
+const NAMES = { sulk: 'CLOCK. OFFENDED.', forgiven: 'CERTIFICATE. SMUG.', hatchling: 'DUCK. NOT SORRY.', audit: 'AUDIT. EARLY.', towed: 'HOUSE. EMPTY.', 'paper-pet': 'RECEIPT. CHEWING.', jar: 'JAR. DAMP.', payslip: 'PAYSLIP. BLANK.', dozer: 'MOUSE. RESTING.', rinse: 'RINSE 3203. INNOCENT.', 'booth-pass': 'BROWSER. STATELESS.', hearing: 'TWO LAWYERS. ONE CHAIR.', lodger: 'BUILDER. LEANING.' };
 export const card = (id, i, refuses) => (refuses ? 'CONSCIENTIOUS SITTER' : i >= SEATS ? `STANDING: ${NAMES[id]} FURIOUS.` : `SEAT ${FIRST_SEAT + i}: ${NAMES[id]}`);
 // Everybody moves one seat along, except those who refuse, who keep the seat they have.
 export function shuffle(ids, refuse = []) {

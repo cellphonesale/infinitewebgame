@@ -572,3 +572,23 @@ html.left-handed dialog:not(#quiet) { scale: -1 1; }
 .sedated :is(.cloud, .lake) { animation: none; } @media (prefers-reduced-motion: reduce) { .cloud, .lake { animation: none; } }
 
 .pile-stack { scrollbar-width: thin; padding-right: 12px; } .pile-stack #ticking { font-size: 1.3rem !important; }
+
+.night-pair > .ministry { background: #8f9bc4; } .ubend-pair > .ministry { background: #a9d3d0; }
+.dozer svg { display: block; width: 74px; } .slip .stamp { margin: 0 0 8px; }
+#ubend { width: min(620px, calc(100vw - 16px)); max-height: calc(100dvh - 16px); padding: 16px; background: #35606b; color: #fff3df; }
+#ubend .lobby-says { min-height: 1.6em; } #ubend .plain { min-height: 44px; padding: 8px 14px; } #ubend .go { width: 100%; }
+.bowl { position: relative; height: min(330px, 44dvh); margin-bottom: 14px; background: #fffdf6; border: 6px solid var(--ink); border-radius: 26px 26px 50% 50% / 26px 26px 70% 70%; overflow: hidden; }
+.bowl-water { position: absolute; left: 0; right: 0; bottom: 0; background: #7fb9cf; transition: height .5s; }
+.bob { position: absolute; max-width: 46%; background: #fff3df; color: #17121f; border: 2px solid var(--ink); border-radius: 10px; padding: 3px 8px; font-size: .82rem; font-weight: 700; animation: bob 2.4s ease-in-out infinite alternate; } @keyframes bob { from { transform: translateY(5px) rotate(-3deg); } to { transform: translateY(-5px) rotate(3deg); } }
+.swirl .bob { animation: gone 1.5s ease-in forwards; animation-delay: 0s !important; } @keyframes gone { to { left: 46%; bottom: -12%; transform: rotate(900deg) scale(.1); } } .swirl .bowl-water { height: 4% !important; transition: height 1.5s ease-in; }
+.departed { display: block; background: #fffdf6; max-height: 30dvh; overflow-y: auto; } .departed[hidden] { display: none; }
+.sedated .bob { animation: none; } @media (prefers-reduced-motion: reduce) { .bob, .swirl .bob { animation: none; } }
+
+.rinse svg { display: block; width: 92px; margin: 0 auto 6px; } .rinse .suspect { display: none; transform-origin: 50px 58px; } .rinse.spinning .suspect { display: block; animation: rinse 1.6s linear infinite; } .rinse.spinning #drum-socks { display: none; } @keyframes rinse { to { transform: rotate(360deg); } }
+.slip .antique { margin: 0; background: #b98d3a; color: #17121f; border: 2px solid var(--ink); padding: 6px 9px; font-weight: 700; }
+.sedated .rinse .suspect { animation: none; } @media (prefers-reduced-motion: reduce) { .rinse.spinning .suspect { animation: none; } }
+
+#passport { width: min(520px, calc(100vw - 16px)); max-height: calc(100dvh - 16px); padding: 16px; background: #fff3df; color: #17121f; } #passport .lobby-top h2 { color: #7a1f2b; } #passport .plain { min-height: 44px; padding: 8px 14px; } #passport .go { width: 100%; }
+.pass-page { position: relative; border: 5px solid var(--ink); border-radius: 10px; overflow: hidden; } .pass-page > svg { display: block; width: 100%; max-height: 42dvh; background: #cfe3e6; }
+.ink { position: absolute; inset: 0; pointer-events: none; } .ink b { position: absolute; color: #b3161c; border: 3px solid #b3161c; padding: 2px 7px; font: 700 .8rem "Courier New", monospace; opacity: .7; }
+.stow { position: absolute; width: 48px; height: 48px; padding: 6px; background: none; border: 0; cursor: pointer; } .stow svg { width: 100%; height: 100%; } .stow.found { background: #f2c230; border-radius: 50%; } .s-ham { right: 3%; bottom: 4%; } .s-sock { left: 4%; top: 6%; } .s-eng { right: 6%; top: 26%; }
