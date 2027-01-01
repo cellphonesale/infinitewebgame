@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Infinity Studios</title>
+  <meta name="description" content="We made one game. It has not stopped.">
+  <meta name="theme-color" content="#9be7ff">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='none' stroke='%233a0f4a' stroke-width='17' d='M32 32c8-14 24-14 24 0s-16 14-24 0S8 18 8 32s16 14 24 0z'/%3E%3Cpath fill='none' stroke='%23ff3ea5' stroke-width='10' d='M32 32c8-14 24-14 24 0s-16 14-24 0S8 18 8 32s16 14 24 0z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="studios.css">
+</head>
+<body>
+  <main>
+    <header id="lobby" class="lobby">
+      <h1 data-melt>Infinity Studios</h1>
+      <div id="doug" class="doug-box"></div>
+      <div class="pitch">
+        <p class="big">We made one game. It has not stopped.</p>
+        <a class="enter" href="/">Go into the game</a>
+        <p>It runs right here in your browser. No sign-up. Or take the stairs down and meet the staff.</p>
+      </div>
+      <p class="who">Doug, our founder, has two heads. Neither has met the other.</p>
+    </header>
+
+    <section class="floor f-office" aria-labelledby="t1">
+      <div class="say"><h2 id="t1" data-melt>The smaller office</h2>
+        <p>Nib runs the building. Nib’s assistant works behind that door, in an office a quarter of the size. That assistant has an assistant.</p>
+        <p id="office-says" class="fact" aria-live="polite"></p>
+        <div class="row"><button id="office-in" type="button">Go through the door</button><button id="office-out" type="button" class="quiet">Come back out</button></div></div>
+      <div id="office-view" class="stage office-view"><svg viewBox="0 0 400 300" aria-hidden="true"><g id="office-art"></g></svg></div>
+    </section>
+
+    <section class="floor f-press" aria-labelledby="t2">
+      <h2 id="t2" data-melt>Head of press</h2>
+      <div id="press" class="press"><div id="moth" class="moth" aria-hidden="true"></div>
+        <p id="bio">Velma Dustwick has handled our words for eleven years. She is a moth. She joined as a coat-check assistant and rose quickly, towards the light. She reads everything we publish, closely, from the edges in. Her colleagues describe her as thorough. Her colleagues’ descriptions are missing. Please finish this paragraph soon.</p>
+        <span id="bulb" class="bulb" aria-hidden="true"></span></div>
+      <div class="row"><button id="lamp" type="button" aria-pressed="false">Turn on a lamp</button><p id="moth-says" class="fact"></p></div>
+    </section>
+
+    <section id="stunt-floor" class="floor f-stunt" aria-labelledby="t3">
+      <div id="stunt" class="stage stunt"><div id="plonk" class="plonk"></div></div>
+      <div class="say"><h2 id="t3" data-melt>Stunts</h2>
+        <p>Plonk does all our falling. He is an anvil and he is superb at it. What he cannot bear is the going up.</p>
+        <p id="plonk-says" class="fact" aria-live="polite"></p>
+        <div class="row"><button id="tie" type="button">Tie on a balloon</button><button id="untie" type="button" class="quiet">Take one off</button></div></div>
+    </section>
+
+    <section class="floor f-music" aria-labelledby="t4">
+      <h2 id="t4" data-melt>Music by furniture</h2>
+      <p>The orchestra left. The chairs stayed, and had been listening. Press the squares to change the tune.</p>
+      <div id="score" class="score"></div>
+      <div class="row"><button id="play" type="button" aria-pressed="false">Play the furniture</button></div>
+    </section>
+
+    <section class="floor f-intern" aria-labelledby="t5">
+      <div class="say"><h2 id="t5" data-melt>The intern</h2>
+        <p>This is Lag. He is keen and he learns by watching. He is you, six seconds ago. Move around his desk and stamp something.</p>
+        <p id="lag-says" class="fact" aria-live="polite">He is watching your hand.</p>
+        <div class="row"><button id="do-it" type="button">Stamp something for him</button></div></div>
+      <div id="desk" class="stage desk"><div id="lag" class="lag"></div></div>
+    </section>
+
+    <section class="floor f-mural" aria-labelledby="t6">
+      <h2 id="t6" data-melt>The mural</h2>
+      <p>We papered over it on the first day. Rub sideways to peel.</p>
+      <div id="wall" class="stage wall"><div id="beast" class="beast"></div><canvas id="paint" class="paint"></canvas></div>
+      <div class="row"><button id="peel" type="button">Peel some off</button><button id="repaint" type="button" class="quiet">Paper over it again</button><p id="wall-says" class="fact" aria-live="polite"></p></div>
+    </section>
+
+    <section class="floor f-credits" aria-labelledby="t7">
+      <h2 id="t7" data-melt>The credits</h2>
+      <div id="credits" class="credits" tabindex="0" role="region" aria-label="Credits, without an end"><ol id="names"></ol></div>
+      <div class="row"><button id="who-else" type="button">Who else?</button><p id="credits-says" class="fact"></p></div>
+    </section>
+
+    <footer class="floor f-end">
+      <p class="big">That was the basement. The game is through here.</p>
+      <a class="enter" href="/">Go into the game</a>
+      <p>Everybody on this page is invented. Nothing you do here leaves your browser.</p>
+    </footer>
+  </main>
+  <script type="module" src="studios.js"></script>
+</body>
+</html>

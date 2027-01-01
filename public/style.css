@@ -825,3 +825,5 @@ html .shelf.shelf > :is(.growing, .quiet-pair, .raland-pair, .districts) { grid-
 .portrait.tagged::after { place-content: start center; padding-top: 22px; }
 
 .wd-parcel, .wd-shoe { visibility: hidden; } .wd-stage[data-prop="parcel"] .wd-parcel, .wd-stage[data-prop="shoe"] .wd-shoe { visibility: visible; animation: wd-land .5s ease-in both; } @keyframes wd-land { from { transform: translateY(-34px); } } .wd-stage g > text { transition: font-size .6s; } .wd-stage[data-prop="dark"] .wd-for + g { filter: brightness(.3); } .wd-stage[data-prop="dark"] text + text { font-size: 5px; } .sedated .wd-stage :is(.wd-parcel, .wd-shoe) { animation: none; } @media (prefers-reduced-motion: reduce) { .wd-stage :is(.wd-parcel, .wd-shoe) { animation: none !important; } .wd-stage g > text { transition: none; } }
+
+.made-by { position: relative; z-index: 1; margin: 26px 0; text-align: center; grid-column: 1 / -1; } .made-by a { display: inline-block; padding: 12px 20px; background: #ff3ea5; color: #17121f; border: 3px solid #17121f; border-radius: 22px; font-weight: 700; }

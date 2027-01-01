@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { letter, canWrite, goo, office, FURNITURE } from '../public/studios-art.js';
+import { salary, nibName, heightOf, MOST, SONG, STEPS, credit } from '../public/studios.js';
+const read = f => readFileSync(new URL(`../public/${f}`, import.meta.url), 'utf8'), html = read('studios.html');
+test('every melting title can be written in our own letters', () => { const t = [...html.matchAll(/data-melt>([^<]+)</g)].map(m => m[1]); assert.equal(t.length, 8); for (const x of t) { assert.ok(canWrite(x), x); assert.equal(letter(x).match(/<svg/g).length, x.split(' ').length); } assert.ok(!canWrite('&')); });
+test('there is always a smaller office, and it always pays less', () => { for (let d = 0; d < 40; d++) { assert.ok(salary(d + 1) < salary(d) && salary(d + 1) > 0); assert.ok(nibName(d).length < 40); assert.ok(!/NaN|undefined/.test(office(d, 2))); } });
+test('the goo is the same every time and hangs all the way across', () => { assert.equal(goo(4), goo(4)); assert.notEqual(goo(4), goo(5)); assert.ok(!/NaN|undefined/.test(goo(9))); });
+test('Plonk has something to say at every height', () => { for (let n = 0; n <= MOST; n++) assert.ok(heightOf(n).length > 5); });
+test('the furniture has a full score each', () => { assert.equal(SONG.length, FURNITURE.length); for (const r of SONG) assert.equal(r.length, STEPS); });
+test('the credits never run out, and the same number is the same person', () => { for (const n of [0, 1, 999, 123456789]) assert.ok(!/undefined|NaN/.test(credit(n))); assert.equal(credit(77), credit(77)); assert.ok(new Set(Array.from({ length: 200 }, (_, i) => credit(i))).size > 190); });
+test('the page has no repeated id, loads nothing from anywhere else, and leads to the game', () => { const ids = [...html.matchAll(/ id="([^"]+)"/g)].map(m => m[1]); assert.equal(new Set(ids).size, ids.length); assert.ok(!/(src|href)="(https?:)?\/\//.test(html)); assert.ok(!/url\(|@import/.test(read('studios.css'))); assert.equal(html.match(/class="enter" href="\/"/g).length, 2); for (const m of read('studios.js').matchAll(/\$\('([^']+)'\)/g)) assert.ok(ids.includes(m[1]), m[1]); });
