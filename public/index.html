@@ -525,7 +525,7 @@
         </div>
       </div>
       <div class="pair night-pair" data-room="night">
-        <div class="portrait wait-clock"><svg viewBox="0 0 110 80" role="img" aria-label="Two staff asleep at a desk"><g stroke="#2a1f3d" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><circle cx="34" cy="38" r="13" fill="#f0c9a0"/><circle cx="76" cy="38" r="13" fill="#c98f62"/><path fill="#f2c230" d="M21 34q13-18 26 0z"/><path fill="#5f8fb0" d="M63 34q13-18 26 0z"/><path fill="none" d="M28 40h4M37 40h4M70 40h4M79 40h4M32 46h4M74 46h4"/><path fill="#6b4a2b" d="M4 50h102v10H4zM10 60h10v18H10zM90 60h10v18H90z"/><path fill="#fff6e6" d="M30 62h50v13H30z"/></g><text x="55" y="72" text-anchor="middle" font-size="8" font-weight="700" fill="#2a1f3d">NIGHT SHIFT</text></svg><span>Fri 2:23 AM</span></div>
+        <button id="rr-desk" class="portrait wait-clock" type="button" aria-label="Two staff asleep at a desk"><svg viewBox="0 0 110 80" aria-hidden="true"><g stroke="#2a1f3d" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><circle cx="34" cy="38" r="13" fill="#f0c9a0"/><circle cx="76" cy="38" r="13" fill="#c98f62"/><path fill="#f2c230" d="M21 34q13-18 26 0z"/><path fill="#5f8fb0" d="M63 34q13-18 26 0z"/><path fill="none" d="M28 40h4M37 40h4M70 40h4M79 40h4M32 46h4M74 46h4"/><path fill="#6b4a2b" d="M4 50h102v10H4zM10 60h10v18H10zM90 60h10v18H90z"/><path fill="#fff6e6" d="M30 62h50v13H30z"/></g><text x="55" y="72" text-anchor="middle" font-size="8" font-weight="700" fill="#2a1f3d">NIGHT SHIFT</text><g class="rr-eyes" stroke="#2a1f3d" stroke-width="2"><circle cx="29" cy="37" r="5" fill="#fff"/><circle cx="40" cy="37" r="5" fill="#fff"/><circle cx="71" cy="37" r="5" fill="#fff"/><circle cx="82" cy="37" r="5" fill="#fff"/><path stroke-width="3.500" stroke-linecap="round" d="M29 37v.1M40 37v.1M71 37v.1M82 37v.1"/></g></svg><span>Fri 2:23 AM</span></button>
         <div class="ministry">
           <h2>NIGHT SHIFT</h2>
           <p class="ledger">On duty: Absurdity Engineer. Nonsense Researcher.</p>
@@ -619,7 +619,8 @@
     <div class="mr-head"><h2>Raland Post Office <span lang="zh-Hans">拉兰邮局</span></h2><p id="mr-count"></p></div>
     <div id="mr-desk" class="mr-desk"><div id="mr-list" class="mr-list"></div></div>
     <article id="mr-letter" class="mr-letter" hidden><span id="mr-want" class="mr-want"></span><div><b id="mr-from"></b><p id="mr-zh" lang="zh-Hans"></p><p id="mr-en"></p><p class="mr-small"><b id="mr-rule"></b> <b id="mr-clock" class="mr-clock" hidden></b></p></div><div id="mr-odd" class="mr-odd" hidden><ol id="mr-thread" hidden></ol><div class="mr-keys"><button id="mr-yes" class="mr-go" type="button"></button><button id="mr-no" type="button"></button></div></div></article>
-    <div id="mr-sky" class="mr-sky" role="group" aria-label="Ralands drifting past"></div>
+    <div class="rr-wrap"><div id="mr-sky" class="mr-sky" role="group" aria-label="Ralands drifting past"></div><div class="rr-sky"><button id="rr-fly" class="rr-fly" type="button" hidden></button></div></div>
+    <div id="rr-shelf" class="rr-shelf" hidden><p id="rr-says" aria-live="polite"></p><ul aria-label="Rare Ralands"></ul></div>
     <div id="mr-tray" class="mr-tray" role="group" aria-label="Ralands you have caught"></div>
     <div id="mr-machine" class="mr-machine"><div class="mr-body"><b id="mr-mark"></b><div class="mr-mouth"><span id="mr-slot"></span><i class="mr-teeth"></i><i class="mr-paper" lang="zh-Hans">发票</i></div><div id="mr-bolts" class="mr-bolts"></div></div>
       <div class="mr-keys"><button id="mr-stamp" type="button" aria-pressed="false" hidden>Stamp it</button><button id="mr-flip" type="button" aria-pressed="false" hidden>Turn it over</button><button id="mr-go" class="mr-go" type="button"></button></div><p id="mr-says" class="mr-says" aria-live="polite"></p><p id="mr-fit" class="mr-fit"></p></div>
@@ -629,6 +630,7 @@
   </section>
   <section id="tab-map" class="tabview mapview" aria-label="Map" hidden>
     <figure id="atlas" class="atlas" role="group" aria-label="The map. Every place on it is a button."></figure>
+    <div id="rr-wet" class="rr-wet" hidden><i id="rr-drips" class="rr-drips" aria-hidden="true"></i><button id="rr-wring" type="button"></button></div>
     <button id="map-change" class="mapchange" type="button">Change the entire map</button>
     <button class="to-quiet" type="button"><b>The quiet room</b><span>A short check-in about mood and bipolar disorder. It is calm in there, and it is not a joke.</span></button>
   </section>
@@ -978,6 +980,7 @@
   <script type="module" src="aftermath.js"></script>
   <script type="module" src="judge.js"></script>
   <script type="module" src="ballot.js"></script>
+  <script type="module" src="rare.js"></script>
   <script type="module" src="jobs.js"></script>
   <script type="module" src="parlour.js"></script>
   <script type="module" src="globeworld.js"></script>

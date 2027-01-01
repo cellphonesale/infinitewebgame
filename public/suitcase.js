@@ -36,6 +36,7 @@ export function setupSuitcase({ store, say }) {
     $('case-says').textContent = text;
   };
   const resting = () => (box.depth === DEEP ? 'The sock says: “I AM STILL SIGNED IN.”' : 'Signed in since 1:53 AM. It will not say why.');
+  addEventListener('unpacked', () => $('latch').click());   // a Raland came out of one just like it
   $('latch').onclick = () => {
     box = readCase(store.get('suitcase') ?? JSON.stringify(box));
     const result = press(box);

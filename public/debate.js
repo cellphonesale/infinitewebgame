@@ -52,7 +52,9 @@ export function setupDebate({ store, say, burp }) {
   // It talks in its own strip, so nothing it says can move or cover the buttons you vote with.
   const stage = $('wd-stage'), line = $('wd-line'); let motion = 0, next = null;
   const set = (text, who = '', prop = '') => { line.textContent = text; stage.dataset.says = who; stage.dataset.prop = prop; $('wd-go').classList.toggle('tuesday', prop === 'tuesday'); };
-  const rest = (text, left = '') => { clearTimeout(next); next = null; set(text, '', left); $('wd-label').textContent = `Hear motion ${motion + 1} of ${MOTIONS.length}`; };
+  // A Wet Raland leaves one podium soaked until somebody wrings it out, however long that takes.
+  let soak = Math.min(4, Math.max(0, Math.floor(Number(store.get('soak'))) || 0)); const soaked = () => { if (soak && next === null) set('This podium is soaked. A Wet Raland went over. Wring it.', '', 'rain'); };
+  const rest = (text, left = '') => { clearTimeout(next); next = null; set(text, '', left); $('wd-label').textContent = `Hear motion ${motion + 1} of ${MOTIONS.length}`; soaked(); };
   const play = steps => {
     if (!steps.length) { const over = MOTIONS[motion]; motion = (motion + 1) % MOTIONS.length; return rest('Nobody won. The next motion is ready.', leftover(over)); }
     const [step, ...more] = steps; set(step.text, step.who, step.prop); say(step.text); next = setTimeout(play, step.ms, more);
@@ -60,9 +62,10 @@ export function setupDebate({ store, say, burp }) {
   // Pressing again while they are talking does nothing, so a double press cannot skip or stack a motion.
   $('wd-go').onclick = () => { if (next === null) play(script(MOTIONS[motion])); };
   // The wet podium can be wrung out, for as long as it is raining on it.
-  let cups = 0; $('wd-wring').onclick = () => { if (stage.dataset.prop !== 'rain') return; cups++; const b = $('wd-wring'); b.classList.remove('wd-squelch'); void b.offsetWidth; b.classList.add('wd-squelch'); line.textContent = `You wring out the podium. ${cups} ${cups === 1 ? 'cup' : 'cups'} of weather. ${['AGAINST says it is sweat.', 'FOR drinks it.', 'The cup has asked for a lawyer.'][cups % 3]}`; say(line.textContent); };
+  let cups = 0; $('wd-wring').onclick = () => { if (stage.dataset.prop !== 'rain') return; cups++; const b = $('wd-wring'); b.classList.remove('wd-squelch'); void b.offsetWidth; b.classList.add('wd-squelch'); line.textContent = `You wring out the podium. ${cups} ${cups === 1 ? 'cup' : 'cups'} of weather. ${['AGAINST says it is sweat.', 'FOR drinks it.', 'The cup has asked for a lawyer.'][cups % 3]}`; say(line.textContent); if (soak) { store.set('soak', --soak); if (!soak) { stage.dataset.prop = ''; line.textContent = 'The podium is dry. It has asked not to be debated on today.'; say(line.textContent); } } };
+  addEventListener('soak', () => { soak = 4; store.set('soak', soak); soaked(); });
   // If you leave in the middle, the court waits and starts that motion again.
-  addEventListener('districtchange', () => { if (next !== null) rest('You left. They will start that one again.'); else stage.dataset.prop = ''; });
+  addEventListener('districtchange', () => { if (next !== null) rest('You left. They will start that one again.'); else { stage.dataset.prop = ''; soaked(); } });
   rest('FOR and AGAINST are ready.');
   show('The court is open. Burp for whoever you believe.');
 }

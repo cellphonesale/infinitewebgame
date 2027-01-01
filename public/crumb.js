@@ -45,6 +45,7 @@ export function setupCrumb({ store, say, burp }) {
     if (text) $('crumb-says').textContent = text;
   };
   show('It fell out of the keynote. It is wearing the turtleneck. It is waiting.');
+  addEventListener('scatter', () => { for (let i = 0; i < 3; i++) s = addCrumb(s); save(); show('Three crumbs fell off a wedding cake. They are wearing tiny ties.'); });
   // The madder the page gets, the more of them: one extra for every third visitor.
   return { arrive: visitors => { if (visitors % 3 === 0) { s = addCrumb(s); save(); show('Another crumb has walked in. It says it was invited.'); } } };
 }
