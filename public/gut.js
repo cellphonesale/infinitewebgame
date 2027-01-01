@@ -1,3 +1,4 @@
+import { shared } from './hooks.js';
 import { scrolled, scrollRoom } from './lefthand.js';
 // The page has a digestive system. Everything you click goes in one end.
 const INK = '#2a1f3d';
@@ -84,6 +85,8 @@ export function setupGut({ store, say, flushPage, isSedated }) {
   const depth = () => scrolled() / scrollRoom();
   const where = () => { const text = `YOU ARE IN ${organAt(depth())}`; if ($('organ').textContent !== text) $('organ').textContent = text; };
   addEventListener('scroll', where, { passive: true }); addEventListener('resize', where);
+  // It counts by itself every few seconds, so another tab follows the count instead of loading again for it.
+  shared('deposits', v => { made = savedCount(v); tally(); }); shared('flushes', v => { flushes = savedCount(v); tally(); });
   where(); tally();
   return { depth, deposit, hide: () => { pile.forEach(el => el.remove()); pile = []; heights = []; $('mutter').hidden = true; tally(); } };
 }

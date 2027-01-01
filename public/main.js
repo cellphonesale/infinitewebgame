@@ -77,8 +77,10 @@ import { guardQuiet } from './bigshow.js';
 import { setupPayoff, PAYFACE } from './payoff.js';
 import { setupSquare } from './square.js';
 import { setupCraft } from './craft.js';
+import { load as loadLore } from './lore.js';
+import { setupLiving } from './living.js';
 import { setupHook } from './hook.js';
-import { hum } from './hooks.js';
+import { hum, shared } from './hooks.js';
 import { setupLetGo } from './letgo.js';
 import { setupSpat, PEOPLE } from './spat.js';
 import { setupDepth } from './depth.js';
@@ -209,7 +211,7 @@ const organ = () => organAt(scrolled() / scrollRoom());
 const corner = setupFriday({ store, organ });
 
 // --- burps, casinos and things that grow -------------------------------
-let burps = Number(store.get('burps')) || 0;
+let burps = Number(store.get('burps')) || 0; shared('burps', v => { burps = Number(v) || 0; });
 function burp(size = 1, quietly = false) {
   if ($('quiet').open) return;   // never in the quiet room
   store.set('burps', ++burps);
@@ -325,7 +327,9 @@ const square = setupSquare({ store, say, burp, company, calm: unwell.quiet, tabs
 const payoff = setupPayoff({ store, say, burp, company, calm: unwell.quiet, roll: () => loose.roll(true), tabs, pins: () => pins });
 const pins = setupWires({ stateOf: id => (/^rare-|^tidy$/.test(id) && rareOnes?.state(id)) || '', ready: id => payoff.has(id) || spat.has(id) || wreck.has(id) || (id === 'vote' && ballot.has()) || (/^rare-|^tidy$/.test(id) && !!rareOnes?.has(id)), store, say, beep, calm: unwell.quiet, sourceName: id => (id.startsWith('floor:') ? floorName(Number(id.slice(6))) : 'Something'), artOf: id => PEOPLE[id]?.art ?? FACES[id] ?? { rare: rarePicture('wet'), 'rare-copy': rarePicture('copy'), tidy: rarePicture('file'), 'rare-late': rarePicture('late'), 'rare-back': rarePicture('back'), 'rare-horn': rarePicture('horn'), 'rare-fri': rarePicture('fri'), 'rare-file': rarePicture('file'), 'rare-soup': rarePicture('soup'), 'rare-fern': rarePicture('fern'), 'rare-gate': rarePicture('gate'), ...Object.fromEntries(LATER.map(k => [`rare-${k}`, sulkArt(k, 1)])), fivepast: document.querySelector('#rr-clock svg').outerHTML, suitcase: document.querySelector('#case-art svg')?.outerHTML, crumb: document.querySelector('.crumb svg')?.outerHTML, vote: FACES.neigh, ...PAYFACE, shred: `<svg viewBox="0 0 44 46">${GIFT.other}</svg>`, horsein: `<svg viewBox="0 0 44 46">${GIFT.door}</svg>`, b362: document.querySelector('#b362 svg').outerHTML }[id] ?? ART[{ globe: 'world', soup: 'things', goose: 'goose', alarm: 'alarm', socks: 'ministry', crash: 'map' }[id]], pay: company.crumb });
 company.plug(pins); setupHook({ store, say, pins });
-setupCraft({ store, say, beep, burp, company, calm: unwell.quiet, tabs, square, pins: () => pins, loud: () => $('sound').checked });
+loadLore(store.get('lore'));   // the words first, or the bag would not know what is in it
+const crafting = setupCraft({ store, say, beep, burp, company, calm: unwell.quiet, tabs, square, pins: () => pins, loud: () => $('sound').checked });
+setupLiving({ store, say, beep, burp, company, craft: crafting, tabs, calm: unwell.quiet });
 setInterval(() => { const h = Math.round(hum()), text = `${h > 2 ? `Hum ${h}%. ` : ''}${company.purse()} crumbs`; if (document.documentElement.dataset.hum !== String(h)) { document.documentElement.dataset.hum = h; document.documentElement.style.setProperty('--hum', h); } if ($('wire-purse').textContent !== text) $('wire-purse').textContent = text; }, 500);
 $('map-change').onclick = () => $('map-lever').click();
 const map = setupWorld({ store, say, paintAs: unwell.paintAs, quiet: unwell.quiet });
