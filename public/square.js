@@ -37,6 +37,8 @@ export const stir = s => (s.spoons && s.kids.length ? { ...s, spoons: s.spoons -
 export const pokeLine = (k, mates) => { const n = k.of.length + (mates.length ? 1 : 0), i = k.pokes % n; if (i < k.of.length) return BY.get(k.of[k.of.length - 1 - i]).at[k.at]; const m = mates[Math.floor(k.pokes / n) % mates.length]; return `It has met the ${nameOf(m.of)}. ${LAW[BY.get(last(k.of)).fam][FAMS.indexOf(BY.get(last(m.of)).fam)]}`; };
 
 export function setupSquare({ store, say, burp, company, calm, tabs }) {
+  // While a new version goes out, this file can arrive with yesterday's page. Then it waits for the next visit, and the rest of the town still starts.
+  if (!document.getElementById('square-room')) return null;
   const $ = id => document.getElementById(id), box = $('square-room'), mk = (t, c, x) => { const e = document.createElement(t); e.className = c; if (x) e.textContent = x; if (t === 'button') e.type = 'button'; return e; };
   let s = read(store.get('square')), slot = [['goose'], ['sock']], turn = 0, newest = null, aim = null, party = [];
   const save = () => store.set('square', pack(s)), tell = t => { $('sq-tell').textContent = t; }, at = () => tabs.now ?? 'home';
