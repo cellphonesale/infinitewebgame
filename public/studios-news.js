@@ -40,12 +40,12 @@ const FACES = ['M40 58q10 8 20 0', 'M42 60h16', 'M40 62q10-9 20 0', 'M46 59a4 5 
 export const tally = { hits: 0 };
 
 if (typeof document !== 'undefined') {
-  const $ = id => document.getElementById(id), still = matchMedia('(prefers-reduced-motion: reduce)').matches, desk = $('news'), main = document.querySelector('main'), floors = [...document.querySelectorAll('.floor')], keyOf = f => Object.keys(FLOORS).find(k => f.classList.contains(k));
+  const $ = id => document.getElementById(id), still = matchMedia('(prefers-reduced-motion: reduce)').matches, desk = $('news'), main = document.querySelector('main'), floors = [...document.querySelectorAll('.floor')], keyOf = f => Object.keys(FLOORS).find(k => f.classList.contains(k)), storyOf = f => FLOORS[keyOf(f)] ?? ['', f.dataset.news, f.dataset.hit];
   $('mort').innerHTML = MORT; let teeth = 9, sound = null, big = 0, parked = still; const mouth = $('mort').querySelector('.grin'); mouth.innerHTML = grin(teeth);
   let hush = 0; const news = (text, hold = 1800) => { if (hold < 1800 && performance.now() < hush) return; hush = performance.now() + hold; $('headline').textContent = text; $('mort').classList.remove('talk'); void $('mort').offsetWidth; $('mort').classList.add('talk'); };
   const ding = (f = 660) => { if (!sound) return; const o = sound.createOscillator(), g = sound.createGain(), t = sound.currentTime; o.type = 'triangle'; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * 1.5, t + 0.08); g.gain.setValueAtTime(0.14, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.35); o.connect(g).connect(sound.destination); o.start(t); o.stop(t + 0.4); };
   // Bumpers stand in the gap under the goo, where there is nothing to read.
-  floors.forEach((f, i) => { const s = document.createElement('span'); s.className = 'bumper'; s.style.setProperty('--at', `${[62, 30, 74, 46, 82, 54, 26, 70, 40, 78, 58][i % 11]}%`); s.innerHTML = bumper(i, FACES[i % 4]); s.onclick = () => strike(s); s.setAttribute('aria-hidden', 'true'); f.append(s); });
+  const post = (f, i) => { const s = document.createElement('span'); s.className = 'bumper'; s.style.setProperty('--at', `${[62, 30, 74, 46, 82, 54, 26, 70, 40, 78, 58][i % 11]}%`); s.innerHTML = bumper(i, FACES[i % 4]); s.onclick = () => strike(s); s.setAttribute('aria-hidden', 'true'); f.append(s); }; floors.forEach(post);
   const near = () => floors.find(f => { const r = f.getBoundingClientRect(); return r.top < innerHeight * 0.6 && r.bottom > innerHeight * 0.3; });
   const brief = (el, cls, ms) => { el.classList.add(cls); setTimeout(() => el.classList.remove(cls), ms); };
   const DO = {
@@ -56,14 +56,14 @@ if (typeof document !== 'undefined') {
     flip: () => brief(near()?.querySelector('h2') ?? document.querySelector('h1'), 'flipped', 2600), dark: () => brief($('dark'), 'on', 2600),
   };
   // Floors nobody is looking at hold still, so a phone only moves what is on the screen.
-  { const eye = new IntersectionObserver(es => { for (const e of es) e.target.classList.toggle('away', !e.isIntersecting); }, { rootMargin: '120px' }); floors.forEach(f => eye.observe(f)); }
+  { const eye = new IntersectionObserver(es => { for (const e of es) e.target.classList.toggle('away', !e.isIntersecting); }, { rootMargin: '120px' }); floors.forEach(f => eye.observe(f)); addEventListener('newfloor', e => eye.observe(e.detail)); }
   const wait = new Map();
   // The one place where a hit turns into something. Each thing needs a moment before it can be hit again.
   function strike(el, ms = 700) {
     const now = performance.now(); if ((wait.get(el) ?? 0) > now) return; wait.set(el, now + ms); tally.hits++; $('hits').textContent = tally.hits; brief(el, 'struck', 300);
     if (el.matches('.bumper, .gadget')) { const [what, text] = BIG[big++ % BIG.length]; ding(520 + big % 9 * 60); news(text); DO[what](); } else ding(330);
   }
-  const lean = floor => { const [id, , text] = FLOORS[keyOf(floor)]; strike(floor, 2600); news(text); const b = id ? $(id) : floor.querySelectorAll('.score button')[Math.floor(Math.random() * 32)]; if (b && !b.disabled) b.click(); };
+  const lean = floor => { const [id, , text] = storyOf(floor); strike(floor, 2600); news(text); const b = id ? $(id) : [...floor.querySelectorAll('.score button, .den button')].sort(() => Math.random() - 0.5)[0]; if (b && !b.disabled) b.click(); };
 
   const balls = []; let things = [], lastY = scrollY, moved = 0, running = false, then = 0;
   function add(extra) { const el = document.createElement('div'); el.className = 'ball'; el.innerHTML = BALL; $('table').append(el); const r = innerWidth < 600 ? 15 : 22; el.style.width = `${r * 2}px`; const b = { el, extra, r, x: balls[0]?.x ?? innerWidth * 0.5, y: balls[0]?.y ?? innerHeight - 140, vx: (Math.random() - 0.5) * 900, vy: -700, turn: 0, dies: extra ? performance.now() + 9000 : Infinity }; balls.push(b); wake(); return b; }
@@ -91,6 +91,6 @@ if (typeof document !== 'undefined') {
   $('launch').onclick = () => { if (parked) { const all = [...document.querySelectorAll('.bumper')]; strike(all[big % all.length], 0); } else { if (!balls.length) add(false); balls[0].y = Math.min(balls[0].y, ground() - balls[0].r); balls[0].vy = -1350; balls[0].vx = (Math.random() - 0.5) * 1100; wake(); } };
   $('sound').onclick = () => { if (sound) { sound.close(); sound = null; } else { try { sound = new AudioContext(); } catch {} ding(); } $('sound').setAttribute('aria-pressed', !!sound); };
 
-  { const eye = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) news(FLOORS[keyOf(e.target)][1], 900); }, { rootMargin: '-45% 0px -45% 0px' }); floors.forEach(f => eye.observe(f)); }
+  { const eye = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) news(storyOf(e.target)[1], 900); }, { rootMargin: '-45% 0px -45% 0px' }); floors.forEach(f => eye.observe(f)); addEventListener('newfloor', e => { floors.push(e.detail); post(e.detail, floors.length); eye.observe(e.detail); }); }
   if (still) { $('table').hidden = true; $('park').hidden = true; } else setTimeout(() => { if (!parked && !balls.length) { const b = add(false); b.x = innerWidth * 0.7; b.y = 60; b.vy = 0; } }, 900);
 }

@@ -19,7 +19,6 @@ export function setupDistricts({ store }) {
   const grown = d => d.rooms.filter(r => !at(r).hidden), tabs = DISTRICTS.map(d => { const b = document.createElement('button'); b.type = 'button'; b.onclick = () => go(d.id, true); bar.append(b); return b; });
   let counts = DISTRICTS.map(d => grown(d).length);
   const show = () => {
-    $('atlas').classList.toggle('elsewhere', now !== 'map');
     DISTRICTS.forEach((d, i) => {
       const n = grown(d).length; if (settled && n > counts[i] && d.id !== now) fresh.add(d.id); counts[i] = n;
       tabs[i].hidden = !n; tabs[i].replaceChildren(`${d.name} ${n}`, ...(fresh.has(d.id) ? [Object.assign(document.createElement('i'), { className: 'badge', textContent: 'NEW!' })] : [])); tabs[i].setAttribute('aria-pressed', d.id === now); tabs[i].classList.toggle('new', fresh.has(d.id));

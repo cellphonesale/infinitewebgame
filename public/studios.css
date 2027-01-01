@@ -87,3 +87,6 @@ h2 { position: relative; } .unbuilt .lt { opacity: 0; } .building .lt { animatio
   .plonk { width: 120px; margin-left: -60px; transform: translateY(calc(var(--up, 0) * -130px)); }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .lag { transition: none; } }
+
+/* Under the basement. */
+.den { display: flex; flex-wrap: wrap; justify-content: center; align-items: end; gap: 8px 18px; min-height: 230px; padding: 26px 16px 18px; background: #ffffff8c; } .den button { width: clamp(64px, 15vw, 118px); min-height: 0; padding: 0; background: none; border: 0; box-shadow: none; transition: scale .25s cubic-bezier(.3, 1.8, .5, 1); } .den .critter { display: block; width: 100%; overflow: visible; } .den-tower { flex-direction: column; flex-wrap: nowrap; align-items: center; justify-content: end; height: 430px; gap: 0; } .den-tower button { flex: none; width: 74px; margin-top: -16px; } .den-tower button:nth-child(odd) { translate: 7px; } .den-tower button:nth-child(3n) { translate: -9px; } .den-choir button:nth-child(even) { margin-bottom: 34px; } .below-b .den { border-radius: 90px 30px 110px 40px / 40px 100px 36px 90px; } #below h2 { --tall: clamp(44px, 6.4vw, 92px); } #deeper { display: block; height: 1px; }

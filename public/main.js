@@ -66,6 +66,9 @@ import { setupToaster } from './toaster.js';
 import { setupUtah } from './utahgrid.js';
 import { setupDistricts } from './districts.js';
 import { setupAtlas } from './atlas.js';
+import { setupTabs } from './tabs.js';
+import { setupCompany } from './company.js';
+import { setupMailroom } from './mailroom.js';
 import { setupSleepwalk } from './sleepwalk.js';
 import { setupShredder } from './shredder.js';
 import { setupRaland } from './raland.js';
@@ -281,7 +284,11 @@ setupGooseCopier({ store, say, burp, calm: unwell.quiet });
 setupPhoneIn({ store, say, burp, goTo: districts.goTo });
 setupSnooze({ store, say, burp, calm: unwell.quiet });
 setupDisco({ store, say, burp, calm: unwell.quiet });
-setupAtlas({ goTo: districts.goTo, say, calm: unwell.quiet });
+const tabs = setupTabs({ store });
+setupAtlas({ goTo: room => { tabs.show('home'); districts.goTo(room); }, say, calm: unwell.quiet });
+const company = setupCompany({ store, say, tabs });
+setupMailroom({ store, say, burp, office, tabs, filed: company.file });
+$('map-change').onclick = () => $('map-lever').click();
 const map = setupWorld({ store, say, paintAs: unwell.paintAs, quiet: unwell.quiet });
 setupUsher({ say });
 setupDrizzle({ say });
@@ -291,7 +298,7 @@ const crumbs = setupCrumb({ store, say, burp });
 const growth = setupUnlock({ store });
 setInterval(() => { if (!document.hidden && !document.querySelector('dialog[open]')) burp(1 + Math.floor(Math.random() * 7)); }, 13000);
 setupDeposit({ store, say, section: () => ORGANS.indexOf(organ()) });
-const formOpen = () => !!document.querySelector('dialog[open]');   // the clock waits while you fill things in
+const formOpen = () => document.body.dataset.tab !== 'home' || !!document.querySelector('dialog[open]');   // the clock waits while you fill things in
 const socks = setupSocks({ store, say, furniture: () => items.filter(i => !i.guest) });
 
 // --- the globe ---------------------------------------------------------
@@ -561,4 +568,5 @@ card(`<h2 id="card-title">Something is coming.</h2>
   <li>Each demand you miss costs a cup of composure. You have five.</li></ul>
   <p>There is always at least one correct room. The page is also unwell. If it fills up, flush it.</p>`,
   'Prepare the parlour', () => { running = true; drawRoad(); });
+tabs.show(store.get('tab'));
 document.documentElement.dataset.open = '1';   // the last line: everything above it worked

@@ -56,7 +56,6 @@
     </section>
     <section class="shelf" aria-label="Fixtures of the parlour">
       <nav id="districts" class="districts" aria-label="Districts"></nav>
-      <figure id="atlas" class="atlas" role="group" aria-label="The map. Every place on it is a button."></figure>
       <div class="pair map-pair" data-room="map">
         <button id="map-lever" class="portrait" type="button"><svg viewBox="0 0 90 80" aria-hidden="true"><g stroke="#2a1f3d" stroke-width="3" stroke-linejoin="round"><path fill="#fff6e6" d="M6 20l24-8 28 8 26-8v52l-26 8-28-8-24 8z"/><path fill="none" d="M30 12v52M58 20v52"/><path fill="#5fa05a" d="M12 34l12-6 2 14-10 8z"/><path fill="#8fd0ee" d="M36 26l16 5-3 18-14-3z"/><path fill="#d96a8a" d="M64 32l14-5v20l-12 4z"/><path fill="none" stroke="#a93a26" stroke-width="5" stroke-linecap="round" d="M44 66L62 8"/><circle cx="63" cy="8" r="7" fill="#e0262b"/></g></svg><span>PULL. CHANGES EVERYTHING</span></button>
         <div class="ministry">
@@ -583,7 +582,42 @@
       </div>
     </section>
   </main>
+  <section id="tab-company" class="tabview company" aria-label="My Company" hidden>
+    <div class="co-top"><p id="co-name" class="co-sign"></p><div class="co-till"><b id="co-purse"></b> crumbs</div><p id="co-rate" class="co-per"></p>
+      <button id="co-work" class="co-work" type="button"><span id="co-boss"></span><b>Work</b></button></div>
+    <div id="co-away" class="co-note" role="status" hidden><p></p><button type="button">Fine</button></div>
+    <div id="co-memo" class="co-note co-memo" hidden><p><b>A memo from <span id="co-memo-from"></span></b></p><div><button type="button"></button><button type="button"></button></div></div>
+    <div class="co-lots" role="group" aria-label="How many to hire"><button type="button" data-lot="1" aria-pressed="true">×1</button><button type="button" data-lot="10" aria-pressed="false">×10</button><button type="button" data-lot="max" aria-pressed="false">Max</button></div>
+    <div class="co-roof" aria-hidden="true"></div>
+    <ol id="co-floors" class="co-floors"></ol>
+    <button id="co-older" class="co-older" type="button" hidden></button>
+    <div id="co-sell" class="co-note" hidden><p id="co-sell-says"></p><button id="co-sell-go" type="button"></button></div>
+    <p id="co-shares" class="co-shares"></p>
+    <button class="to-quiet" type="button"><b>The quiet room</b><span>A short check-in about mood and bipolar disorder. It is calm in there, and it is not a joke.</span></button>
+  </section>
+  <section id="tab-raland" class="tabview mailroom" aria-label="The Raland post office" hidden>
+    <div class="mr-head"><h2>Raland Post Office <span lang="zh-Hans">拉兰邮局</span></h2><p id="mr-count"></p></div>
+    <div id="mr-desk" class="mr-desk"><div id="mr-list" class="mr-list"></div></div>
+    <article id="mr-letter" class="mr-letter" hidden><span id="mr-want" class="mr-want"></span><div><b id="mr-from"></b><p id="mr-zh" lang="zh-Hans"></p><p id="mr-en"></p><p class="mr-small"><b id="mr-rule"></b> <b id="mr-clock" class="mr-clock" hidden></b></p></div></article>
+    <div id="mr-sky" class="mr-sky" role="group" aria-label="Ralands drifting past"></div>
+    <div id="mr-tray" class="mr-tray" role="group" aria-label="Ralands you have caught"></div>
+    <div id="mr-machine" class="mr-machine"><div class="mr-body"><b id="mr-mark"></b><div class="mr-mouth"><span id="mr-slot"></span><i class="mr-teeth"></i><i class="mr-paper" lang="zh-Hans">发票</i></div><div id="mr-bolts" class="mr-bolts"></div></div>
+      <div class="mr-keys"><button id="mr-stamp" type="button" aria-pressed="false" hidden>Stamp it</button><button id="mr-flip" type="button" aria-pressed="false" hidden>Turn it over</button><button id="mr-go" class="mr-go" type="button"></button></div><p id="mr-says" class="mr-says" aria-live="polite"></p><p id="mr-fit" class="mr-fit"></p></div>
+    <h3>Invoices you kept</h3><p id="mr-none">None yet. The wall is waiting.</p><ol id="mr-album" class="mr-album"></ol>
+    <button class="to-quiet" type="button"><b>The quiet room</b><span>A short check-in about mood and bipolar disorder. It is calm in there, and it is not a joke.</span></button>
+  </section>
+  <section id="tab-map" class="tabview mapview" aria-label="Map" hidden>
+    <figure id="atlas" class="atlas" role="group" aria-label="The map. Every place on it is a button."></figure>
+    <button id="map-change" class="mapchange" type="button">Change the entire map</button>
+    <button class="to-quiet" type="button"><b>The quiet room</b><span>A short check-in about mood and bipolar disorder. It is calm in there, and it is not a joke.</span></button>
+  </section>
+  <section id="tab-more" class="tabview more" aria-label="More" hidden>
+    <button class="to-quiet" type="button"><b>The quiet room</b><span>A short check-in about mood and bipolar disorder. It is calm in there, and it is not a joke.</span></button>
+    <a class="more-card" href="studios.html"><b>Infinity Studios</b><span>The people who made this. Bring a helmet.</span></a>
+    <h2>Things to do to the page</h2>
+  </section>
   <p id="bulletin" class="bulletin" aria-hidden="true" hidden></p>
+  <nav id="tabbar" class="tabbar" aria-label="Pages"></nav>
   <div class="nurse"><button id="episode" type="button">Have an episode</button><button id="sedate" type="button">Sedate the page</button><button id="flush" type="button">FLUSH <span id="gut-gauge"></span></button></div>
   <details id="friday" class="friday-corner" data-grow="12" data-name="a corner where it is always Friday" hidden>
     <summary aria-label="Corner clock and complaints"><span>FRI <b id="corner-time">1:51</b> AM</span> <span id="complaint-count" class="complaint-count"></span></summary>
@@ -892,6 +926,10 @@
   <script type="module" src="puddleweighin.js"></script>
   <script type="module" src="districts.js"></script>
   <script type="module" src="atlas.js"></script>
+  <script type="module" src="endless.js"></script>
+  <script type="module" src="tabs.js"></script>
+  <script type="module" src="company.js"></script>
+  <script type="module" src="mailroom.js"></script>
   <script type="module" src="shredder238.js"></script>
   <script type="module" src="bathbill.js"></script>
   <script type="module" src="button362.js"></script>
