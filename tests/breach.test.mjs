@@ -1,0 +1,17 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import * as P from '../public/sockpassport.js';
+import * as E from '../public/eggaudit.js';
+import * as W from '../public/swirlsuit.js';
+import * as T from '../public/tallyfire.js';
+import * as B from '../public/sockbreach.js';
+import { DISTRICTS } from '../public/districts.js';
+test('visas start at 3698, horse always wins 2 to 1, and the 36th sock goes', () => { assert.equal(P.visa(1), 3698); assert.deepEqual(P.tally(5), { horse: 10, accordion: 5 }); assert.deepEqual([0, 35, 36, 72].map(P.deported), [false, false, true, true]); assert.equal(P.readSocks('-1'), 0); assert.equal(P.readSocks('9'), 9); });
+test('the egg takes eight hits and is audited on Fridays at 3:38', () => { let s = E.SHELL, n = 0; while (s) { s = E.strike(s); n++; } assert.equal(n, 8); assert.ok(E.due(new Date(2027, 0, 1, 3, 38))); assert.ok(!E.due(new Date(2027, 0, 2, 3, 38))); assert.ok(!E.overlaps({ left: 0, right: 5 }, { left: 6, right: 9 })); });
+test('thirteen SUREs move thirteen different buildings', () => { let s = W.fresh(); while (!W.verdict(s)) s = W.rule(s, true); assert.equal(W.verdict(s), 'lost'); assert.equal(new Set(s.moved).size, 13); });
+test('objecting wins after thirteen, never moves anything, and a mixed case never repeats a building', () => { let s = W.fresh(); while (!W.verdict(s)) s = W.rule(s, false); assert.deepEqual([W.verdict(s), s.moved.length], ['won', 0]); s = W.fresh(); for (let i = 0; !W.verdict(s); i++) { assert.ok(!s.moved.includes(s.next)); s = W.rule(s, i % 2 === 0); } assert.ok(W.mayor(new Date(2027, 0, 1, 3, 39))); });
+test('exactly one tally half matches, with 1 to 9 notches', () => { for (let i = 0; i < 300; i++) { const h = T.deal(); assert.equal(new Set(h.halves).size, 3); assert.equal(h.halves.filter(n => n === h.theirs).length, 1); assert.ok(h.halves.every(n => n >= 1 && n <= 9)); } assert.equal(T.stick(7, true).match(/l4 8/g).length, 7); assert.equal(T.stick(4, false).match(/l-4-8/g).length, 4); });
+test('a wrong half owes 45 sandwiches and the 45th burn makes toast', () => { assert.deepEqual(T.burn({ burns: 1, owed: 0 }, false), { burns: 1, owed: 45 }); assert.ok(T.toasted(45) && !T.toasted(44)); assert.deepEqual(T.readLedger('{"burns":-1,"owed":0}'), { burns: 0, owed: 0 }); });
+test('every district has its own sock, and none goes missing in the shuffle', () => { assert.equal(B.LOOKS.length, DISTRICTS.length); assert.equal(new Set(B.LOOKS.map(l => l[1])).size, 7); assert.deepEqual(B.shuffle().sort(), [0, 1, 2, 3, 4, 5, 6]); assert.ok(B.breach(new Date(2027, 0, 1, 3, 41))); });
+test('no id is used twice', () => { const ids = [...readFileSync(new URL('../public/index.html', import.meta.url), 'utf8').matchAll(/ id="([^"]+)"/g)].map(m => m[1]); assert.equal(new Set(ids).size, ids.length); });

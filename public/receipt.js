@@ -41,7 +41,7 @@ export function setupReceipt({ store, say, burp }) {
   addEventListener('scroll', place, { passive: true }); addEventListener('resize', place);
   $('pay-sock').addEventListener('click', print); $('loan').addEventListener('click', print);
   // The quiet room's door and the calming controls are never covered.
-  const allowed = b => !b.disabled && !b.closest('dialog, .nurse, .quiet-pair, .tannoy') && b !== sticker;
+  const allowed = b => !b.disabled && !b.closest('dialog, .tal-halves, .nurse, .quiet-pair, .tannoy') && b !== sticker;
   setInterval(() => {
     if (fed === null || document.hidden || document.body.classList.contains('sedated') || document.querySelector('dialog[open]')) return peel();
     if (target) { if (++stuck > 12) { peel(); show('It fell off. I am still hungry.'); } else place(); return; }

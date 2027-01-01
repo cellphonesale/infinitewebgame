@@ -2,11 +2,11 @@
 // A group is never split up, in any world. Worlds only change which group comes first.
 export const DISTRICTS = [
   { id: 'map', name: 'THE MAP', groups: [['map', 'goose'], ['lunch', 'toaster'], ['nobody', 'dome']] },
-  { id: 'invoices', name: 'INVOICES', groups: [['raland', 'spa'], ['deposit', 'customs'], ['bazaar']] },
+  { id: 'invoices', name: 'INVOICES', groups: [['raland', 'spa'], ['deposit', 'customs'], ['tally', 'bazaar']] },
   { id: 'games', name: 'GAMES', groups: [['casino', 'repo'], ['arcade', 'puddles']] },
   { id: 'pipes', name: 'PIPES', groups: [['ubend', 'station', 'drain'], ['meter', 'waitroom'], ['hole']] },
-  { id: 'court', name: 'COURT', groups: [['alarm', 'booth', 'debate'], ['warning', 'plaza'], ['nap', 'night'], ['ducks']] },
-  { id: 'sky', name: 'SKY', groups: [['press', 'scope'], ['eyelid', 'ladle']] },
+  { id: 'court', name: 'COURT', groups: [['alarm', 'booth', 'debate'], ['warning', 'plaza'], ['nap', 'night'], ['swirl', 'ducks']] },
+  { id: 'sky', name: 'SKY', groups: [['press', 'scope'], ['eyelid', 'ladle'], ['gobbler', 'egg']] },
   { id: 'lost', name: 'LOST', groups: [['ministry', 'busy'], ['lostproperty', 'museum'], ['signin', 'bulge'], ['utah', 'stairs']] },
 ].map(d => ({ ...d, rooms: d.groups.flat() }));
 export const arrange = world => DISTRICTS.map(d => { const fixed = d.id === 'map' ? 1 : 0, rest = d.groups.slice(fixed), by = world % rest.length; return [...d.groups.slice(0, fixed), ...rest.slice(by), ...rest.slice(0, by)].flat(); });
