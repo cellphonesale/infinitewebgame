@@ -263,6 +263,17 @@
           <p id="clerk"></p>
         </div>
       </div>
+      <div class="pair debate-pair" data-room="debate" data-grow="18" data-name="a custody battle over 2:09 AM" hidden>
+        <div class="portrait wait-clock"><svg viewBox="0 0 90 90" role="img" aria-label="A judge’s bench"><g stroke="#2a1f3d" stroke-width="2.5" stroke-linejoin="round"><g id="judge" hidden><path fill="#fff" d="M22 34q-16-12-18 2 4 12 18 8zM68 34q16-12 18 2-4 12-18 8z"/><path fill="#8f5a2c" d="M45 4q-4 8 5 12 10 4 6 12 10 4 8 14H26q-2-10 8-14-4-8 6-12 0-6 5-12z"/><circle cx="39" cy="30" r="4" fill="#fff"/><circle cx="52" cy="30" r="4" fill="#fff"/><path fill="#1b1b22" d="M24 42h42v20H24z"/></g><path fill="#6b4a2b" d="M6 60h78v26H6z"/><path fill="#d9a93c" d="M34 66h22v12H34z"/></g><text x="45" y="76" text-anchor="middle" font-size="10" font-weight="700" fill="#2a1f3d">2:09</text></svg><span>The court</span></div>
+        <div class="ministry">
+          <h2>The Alarm v. The Booth</h2>
+          <p id="decibels" class="ledger"></p>
+          <p id="says-alarm"></p>
+          <p id="says-booth"></p>
+          <div class="wait-row"><button class="plain" type="button" data-side="alarm">Burp for the Alarm</button><button class="plain" type="button" data-side="booth">Burp for the Booth</button></div>
+          <p id="court-says"></p>
+        </div>
+      </div>
       <p id="growing" class="growing"></p>
       <div class="pair quiet-pair" data-room="quiet">
         <button id="quiet-door" class="portrait" type="button">
@@ -318,6 +329,7 @@
   <div id="paper-pet" class="receipt" aria-hidden="true" hidden><b>RECEIPT</b><span class="face">• ᴗ •</span><span id="receipt-size"></span><span id="receipt-says"></span><strong id="rejected" hidden>ONE MORE THING.</strong></div>
   <button id="feed-me" class="feed-me" type="button" hidden>Feed me (deductible)</button>
   <b id="item-tag" class="item-tag" aria-hidden="true" hidden>ITEM 3947</b>
+  <button id="left-hand" class="left-hand" type="button" hidden></button>
   <p id="iou-edge" class="iou-edge" aria-hidden="true"></p>
   <div id="burps" aria-hidden="true"></div>
   <p id="organ" class="organ" aria-hidden="true"></p>
@@ -394,6 +406,8 @@
   <script type="module" src="receipt.js"></script>
   <script type="module" src="museum.js"></script>
   <script type="module" src="lostproperty.js"></script>
+  <script type="module" src="debate.js"></script>
+  <script type="module" src="lefthand.js"></script>
   <script type="module" src="main.js"></script>
 </body>
 </html>

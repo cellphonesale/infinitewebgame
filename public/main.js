@@ -32,6 +32,8 @@ import { setupWaitroom } from './waitroom.js';
 import { setupReceipt } from './receipt.js';
 import { setupMuseum } from './museum.js';
 import { setupLostProperty } from './lostproperty.js';
+import { setupDebate } from './debate.js';
+import { setupLeftHand, scrolled, scrollRoom } from './lefthand.js';
 import { setupFriday } from './friday.js';
 import { organAt, ORGANS } from './gut.js';
 
@@ -117,7 +119,7 @@ setupStare({ store, say });
 setupHole({ store, say });
 setupSuitcase({ store, say });
 const unwell = setupUnwell({ store, say, pictures: THINGS.map(t => t.svg) });
-const organ = () => organAt(scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight));
+const organ = () => organAt(scrolled() / scrollRoom());
 const corner = setupFriday({ store, organ });
 
 // --- burps, casinos and things that grow -------------------------------
@@ -152,6 +154,8 @@ setupWaitroom({ store, say, burp });
 setupReceipt({ store, say, burp });
 setupMuseum({ store, say, burp });
 setupLostProperty({ store, say, burp });
+setupDebate({ store, say, burp });
+setupLeftHand({ say });
 const crumbs = setupCrumb({ store, say, burp });
 const growth = setupUnlock({ store });
 setInterval(() => { if (!document.hidden && !document.querySelector('dialog[open]')) burp(1 + Math.floor(Math.random() * 7)); }, 13000);

@@ -1,3 +1,4 @@
+import { scrolled } from './lefthand.js';
 import { setupGut } from './gut.js';
 
 // The page itself is not well. None of this touches the game: it only moves what you are looking at.
@@ -172,7 +173,7 @@ export function setupUnwell({ store, say, pictures }) {
     stop();
     current = episode; started = performance.now(); had++;
     // Turn around the middle of what is on screen, not the middle of the whole document.
-    main.style.transformOrigin = `50% ${scrollY + innerHeight / 2 - main.offsetTop}px`;
+    main.style.transformOrigin = `50% ${scrolled() + innerHeight / 2 - main.offsetTop}px`;
     body.classList.add('episode', `episode-${episode.id}`);
     $('bulletin').textContent = episode.says; $('bulletin').hidden = false; $('episode').disabled = true;
     say(episode.says);

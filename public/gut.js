@@ -1,3 +1,4 @@
+import { scrolled, scrollRoom } from './lefthand.js';
 // The page has a digestive system. Everything you click goes in one end.
 const INK = '#2a1f3d';
 export const ORGANS = ['THE MOUTH', 'THE THROAT', 'THE STOMACH', 'THE SMALL INTESTINE', 'THE LARGE INTESTINE', 'THE EXIT'];
@@ -80,7 +81,7 @@ export function setupGut({ store, say, flushPage, isSedated }) {
     setTimeout(() => { m.hidden = true; }, 3200);
   }, 9500);
 
-  const depth = () => scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight);
+  const depth = () => scrolled() / scrollRoom();
   const where = () => { const text = `YOU ARE IN ${organAt(depth())}`; if ($('organ').textContent !== text) $('organ').textContent = text; };
   addEventListener('scroll', where, { passive: true }); addEventListener('resize', where);
   where(); tally();
