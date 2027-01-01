@@ -8,3 +8,5 @@ test('burps are 1 to 459 decibels and the case ends at 3916', () => {
   assert.equal(new Set(LINES.flat()).size, 18);
   for (const bad of [null, '{}', '{"alarm":-1,"booth":0,"appeals":0}', '{"alarm":3916,"booth":0,"appeals":0}']) assert.deepEqual(readCase(bad), { alarm: 0, booth: 0, appeals: 0 });
 });
+
+test('the weather debate says exactly its three lines, in order', async () => { const { WEATHER } = await import('../public/debate.js'); assert.deepEqual(WEATHER, [['FOR', 'It has its own weather.'], ['AGAINST', 'Weather is not size.'], ['FOR', 'Then why is it raining on your podium?']]); });

@@ -10,3 +10,5 @@ test('the sticker finds the nearest button', () => {
   const b = (left, top) => ({ left, top, right: left + 50, bottom: top + 20 });
   assert.equal(nearest([b(0, 0), b(200, 200)], { x: 190, y: 190 }), 1); assert.equal(nearest([b(0, 0), b(200, 200)], { x: 10, y: 10 }), 0); assert.equal(nearest([], { x: 0, y: 0 }), -1);
 });
+
+test('the sign gives way to anything it must not cover', async () => { const { blocked } = await import('../public/receipt.js'), r = (left, top, right, bottom) => ({ left, top, right, bottom }); assert.ok(blocked(r(0, 50, 100, 120), [r(0, 0, 400, 60)])); assert.ok(!blocked(r(0, 61, 100, 120), [r(0, 0, 400, 60)])); assert.ok(!blocked(r(0, 0, 9, 9), [])); });
