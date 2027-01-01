@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as B from '../public/burpline.js';
+import * as G from '../public/goosetower.js';
+import * as N from '../public/toadnoodle.js';
+import { open, earn } from '../public/raland.js';
+import { DISTRICTS } from '../public/districts.js';
+test('555BURP connects after seven right keys, and every one is on the pad', () => { let c = B.ring(), paid = 0; for (const k of B.NUMBER) { assert.ok(B.KEYS.includes(k)); c = B.dial(c, k); paid += c.right; } assert.deepEqual([c.done, paid, c.price], [true, 7, 3814]); });
+test('a wrong key shrinks the invoice by 33% and keeps your place', () => { const c = B.dial(B.dial(B.ring(), '5'), 'K'); assert.deepEqual([c.at, c.price, c.right, c.done], [1, 2555, false, false]); });
+test('four calls make a union, and a bad save makes none', () => { assert.ok(B.union(4) && !B.union(3)); for (const x of [null, '-1', 'x', '1.5']) assert.equal(B.readCalls(x), 0); });
+test('thirteen different suitcases, and the tag always names exactly one', () => { assert.equal(new Set(G.ALL.map(G.describe)).size, 13); for (let i = 0; i < 100; i++) { const p = G.stack(); assert.equal(new Set(p.order).size, 13); assert.ok(p.order.includes(p.wanted)); } assert.ok(G.mayors(13) && G.mayors(26) && !G.mayors(0) && !G.mayors(12)); });
+test('the toad wants the exact count', () => { assert.deepEqual([6, 7, 8].map(n => N.judge(n, 7)), ['under', 'exact', 'over']); assert.equal(N.order(N.DEBT, 0), 7); });
+test('the census debt always lands on exactly zero, with an order the bowl can fill', () => { let s = N.readDebt(null), paid = 0; while (s.debt) { const n = N.order(s.debt, s.stamps); assert.ok(n >= 1 && n <= N.BOWL); paid += n; s = N.pay(s, n); } assert.equal(paid, 2563); assert.deepEqual(N.readDebt('{"debt":9999,"stamps":0}'), { debt: 2563, stamps: 0 }); });
+test('earning only ever adds Ralands', () => { const was = { ...open(), pocket: 5n, printed: 8n, owed: 3 }, now = earn(was, 39n); assert.equal(now.pocket, 44n); assert.deepEqual({ ...now, pocket: 5n }, was); assert.equal(earn(was, -4n), was); });
+test('they are neighbours in INVOICES, and the town has 48 buildings', () => { assert.ok(DISTRICTS.find(d => d.id === 'invoices').groups.some(g => g.join() === 'burpline,tower,noodle')); assert.equal(DISTRICTS.flatMap(d => d.rooms).length, 48); });
+test('each has its minute on Friday', () => { [[B, 42], [G, 43], [N, 44]].forEach(([m, min]) => { assert.ok(m.due(new Date(2027, 0, 1, 3, min))); assert.ok(!m.due(new Date(2027, 0, 2, 3, min))); }); });

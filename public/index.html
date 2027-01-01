@@ -257,6 +257,33 @@
           <p id="tal-ledger" class="ledger"></p>
         </div>
       </div>
+      <div class="pair burpline-pair" data-room="burpline">
+        <button id="bl-open" class="portrait" type="button"><svg viewBox="0 0 90 80" aria-hidden="true"><g stroke="#2a1f3d" stroke-width="3" stroke-linejoin="round"><path fill="#e0262b" d="M16 74l8-34h42l8 34z"/><g class="bl-handset"><path fill="#e0262b" d="M6 34q-2-22 39-22t39 22l-16 4-4-10H26l-4 10z"/></g><circle cx="45" cy="56" r="12" fill="#fff6e6"/></g><circle cx="45" cy="56" r="4"/><g class="bl-hat" stroke="#2a1f3d" stroke-width="3" stroke-linejoin="round"><path fill="#f2c230" d="M28 14q0-14 17-14t17 14z"/><path fill="#fff" d="M38 4h14v7H38z"/></g></svg><span>Answer it</span></button>
+        <div class="ministry">
+          <h2>THE 555-BURP SWITCHBOARD</h2>
+          <p id="bl-card" class="ledger"></p>
+          <p>Bingo Soup-Wife, extension 3814, is holding.</p>
+          <p id="bl-due" class="stamp" hidden>RINGING NOW</p>
+        </div>
+      </div>
+      <div class="pair tower-pair" data-room="tower">
+        <button id="twr-open" class="portrait" type="button"><svg viewBox="0 0 90 96" aria-hidden="true"><g stroke="#2a1f3d" stroke-width="3" stroke-linejoin="round"><path fill="#fff" d="M10 78q0-16 24-16h34q14 2 14 14-4 16-36 16T10 78z"/><path fill="#fff" d="M28 66V20q0-14 13-14t13 14v46z"/><path fill="#f08a24" d="M53 16l18 5-18 5z"/><path fill="#c98b4a" d="M16 30h46v10H16z"/><path fill="#8fb0c9" d="M20 41h44v10H20z"/><path fill="#b58fc0" d="M14 52h46v10H14z"/></g><circle cx="43" cy="16" r="2.6"/></svg><span>Claim a bag</span></button>
+        <div class="ministry">
+          <h2>GOOSE LUGGAGE TOWER</h2>
+          <p id="twr-card" class="ledger"></p>
+          <p>Thirteen suitcases. One neck. Nobody packed them.</p>
+          <p id="twr-due" class="stamp" hidden>CLAIM 3986 IS OPEN</p>
+        </div>
+      </div>
+      <div class="pair noodle-pair" data-room="noodle">
+        <button id="ndl-open" class="portrait" type="button"><svg viewBox="0 0 90 80" aria-hidden="true"><g stroke="#2a1f3d" stroke-width="3" stroke-linejoin="round"><path fill="#6fae3f" d="M10 46q0-22 35-22t35 22-35 22-35-22z"/><circle cx="26" cy="24" r="10" fill="#6fae3f"/><circle cx="64" cy="24" r="10" fill="#6fae3f"/><path fill="none" stroke-width="2.5" d="M21 24h10M59 24h10M24 44q21 12 42 0"/><path fill="#fff" d="M18 58h54q-4 20-27 20T18 58z"/></g><path fill="none" stroke="#ffe08a" stroke-width="4" stroke-linecap="round" d="M34 58q2-8-2-12M45 58q-3-7 0-12M56 58q3-7 0-13"/></svg><span>Feed the Toad</span></button>
+        <div class="ministry">
+          <h2>CENSUS NOODLE HOUSE</h2>
+          <p id="ndl-card" class="ledger"></p>
+          <p>They counted everybody, and it came out as noodles.</p>
+          <p id="ndl-due" class="stamp" hidden>THE TOAD IS EATING</p>
+        </div>
+      </div>
       <div class="pair casino-pair" data-room="casino">
         <button id="enter-casino" class="portrait" type="button"><span class="door-icon" aria-hidden="true">🎰</span><span>ENTER</span></button>
         <div class="ministry">
@@ -731,6 +758,31 @@
     <p id="brc-says" class="onescreen-says" aria-live="polite"></p>
     <div class="swl-stamps"><button id="brc-again" class="plain" type="button" hidden>Let it eat again</button><button id="brc-leave" class="plain" type="button">Leave</button></div>
   </dialog>
+  <dialog id="bl-room" class="onescreen" aria-labelledby="bl-title">
+    <h2 id="bl-title">THE 555-BURP SWITCHBOARD</h2>
+    <div class="bl-desk"><div class="bl-phone"><svg viewBox="0 0 90 80" aria-hidden="true"><g stroke="#2a1f3d" stroke-width="3" stroke-linejoin="round"><path fill="#e0262b" d="M16 74l8-34h42l8 34z"/><g class="bl-handset"><path fill="#e0262b" d="M6 34q-2-22 39-22t39 22l-16 4-4-10H26l-4 10z"/></g><circle cx="45" cy="56" r="12" fill="#fff6e6"/></g><circle cx="45" cy="56" r="4"/><g class="bl-hat" stroke="#2a1f3d" stroke-width="3" stroke-linejoin="round"><path fill="#f2c230" d="M28 14q0-14 17-14t17 14z"/><path fill="#fff" d="M38 4h14v7H38z"/></g></svg></div><div id="bl-invoice" class="bl-invoice"><b>INVOICE</b><span id="bl-price"></span><small>crumbs</small></div></div>
+    <p id="bl-dialled" class="bl-dialled"></p>
+    <div id="bl-keys" class="bl-keys"></div>
+    <p id="bl-says" class="onescreen-says" aria-live="polite"></p>
+    <div class="swl-stamps"><button id="bl-pick" class="plain" type="button">PICK UP</button><button id="bl-leave" class="plain" type="button">Leave</button></div>
+  </dialog>
+  <dialog id="twr-room" class="onescreen" aria-labelledby="twr-title">
+    <h2 id="twr-title">GOOSE LUGGAGE TOWER</h2>
+    <p id="twr-tag" class="twr-tag"></p>
+    <div class="twr-goose"><svg class="twr-bird" viewBox="0 0 280 250" preserveAspectRatio="none" aria-hidden="true"><path fill="none" stroke="#2a1f3d" stroke-width="40" stroke-linecap="round" d="M34 28H236Q262 58 236 88H44Q18 118 44 148H236Q262 178 220 214H120"/><path fill="none" stroke="#fff" stroke-width="33" stroke-linecap="round" d="M34 28H236Q262 58 236 88H44Q18 118 44 148H236Q262 178 220 214H120"/></svg><div id="twr-neck" class="twr-neck"></div><svg class="twr-head" viewBox="0 0 90 50" aria-hidden="true"><g stroke="#2a1f3d" stroke-width="3" stroke-linejoin="round"><path fill="#fff" d="M30 46V24Q30 4 50 4t20 20v22z"/><path fill="#f08a24" d="M31 20L6 27l25 7z"/></g><circle cx="44" cy="20" r="3.5"/></svg></div>
+    <button id="twr-stamp" class="go" type="button">STAMP</button>
+    <p id="twr-says" class="onescreen-says" aria-live="polite"></p>
+    <button id="twr-leave" class="plain" type="button">Leave the goose</button>
+  </dialog>
+  <dialog id="ndl-room" class="onescreen" aria-labelledby="ndl-title">
+    <h2 id="ndl-title">CENSUS NOODLE HOUSE</h2>
+    <div class="ndl-mail"><b>From: Census Noodle House</b><p id="ndl-mail"></p></div>
+    <div id="ndl-bowl" class="ndl-bowl"></div>
+    <div class="ndl-machine"><svg viewBox="0 0 90 80" aria-hidden="true"><g stroke="#2a1f3d" stroke-width="3" stroke-linejoin="round"><path fill="#6fae3f" d="M10 46q0-22 35-22t35 22-35 22-35-22z"/><circle cx="26" cy="24" r="10" fill="#6fae3f"/><circle cx="64" cy="24" r="10" fill="#6fae3f"/><path fill="none" stroke-width="2.5" d="M21 24h10M59 24h10M24 44q21 12 42 0"/><path fill="#fff" d="M18 58h54q-4 20-27 20T18 58z"/></g><path fill="none" stroke="#ffe08a" stroke-width="4" stroke-linecap="round" d="M34 58q2-8-2-12M45 58q-3-7 0-12M56 58q3-7 0-13"/></svg><div><b>THE TOAD’S INVOICE MACHINE</b><p id="ndl-tray"></p><p id="ndl-debt"></p></div></div>
+    <p id="ndl-soup" class="stamp" hidden>LEFTOVER MAIN BRANCH: SOUP</p>
+    <p id="ndl-says" class="onescreen-says" aria-live="polite"></p>
+    <div class="ndl-row"><button id="ndl-feed" class="go" type="button"></button><button id="ndl-leave" class="plain" type="button">Leave</button></div>
+  </dialog>
   <dialog id="quiet" aria-labelledby="quiet-title">
     <h2 id="quiet-title">The quiet room</h2>
     <p class="quiet-help">If you might hurt yourself, or you feel unsafe, please contact someone now. In the US, call or text <a href="tel:988">988</a>. Anywhere else, <a href="https://findahelpline.com" target="_blank" rel="noopener noreferrer">findahelpline.com</a> lists free lines by country. In an emergency, call your local emergency number.</p>
@@ -846,6 +898,9 @@
   <script type="module" src="swirlsuit.js"></script>
   <script type="module" src="tallyfire.js"></script>
   <script type="module" src="sockbreach.js"></script>
+  <script type="module" src="burpline.js"></script>
+  <script type="module" src="goosetower.js"></script>
+  <script type="module" src="toadnoodle.js"></script>
   <script type="module" src="main.js"></script>
 </body>
 </html>
