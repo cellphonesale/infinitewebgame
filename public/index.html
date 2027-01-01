@@ -55,6 +55,7 @@
       </div>
     </section>
     <section class="shelf" aria-label="Fixtures of the parlour">
+      <nav id="districts" class="districts" aria-label="Districts"></nav>
       <div class="pair map-pair" data-room="map">
         <button id="map-lever" class="portrait" type="button"><svg viewBox="0 0 90 80" aria-hidden="true"><g stroke="#2a1f3d" stroke-width="3" stroke-linejoin="round"><path fill="#fff6e6" d="M6 20l24-8 28 8 26-8v52l-26 8-28-8-24 8z"/><path fill="none" d="M30 12v52M58 20v52"/><path fill="#5fa05a" d="M12 34l12-6 2 14-10 8z"/><path fill="#8fd0ee" d="M36 26l16 5-3 18-14-3z"/><path fill="#d96a8a" d="M64 32l14-5v20l-12 4z"/><path fill="none" stroke="#a93a26" stroke-width="5" stroke-linecap="round" d="M44 66L62 8"/><circle cx="63" cy="8" r="7" fill="#e0262b"/></g></svg><span>PULL. CHANGES EVERYTHING</span></button>
         <div class="ministry">
@@ -123,11 +124,11 @@
           <h2>RALAND INVOICE OFFICE 3905</h2>
           <p id="pocket" class="ledger"></p>
           <div class="drift"><button id="drifter" class="drifter" type="button" aria-label="Catch a drifting Raland"><svg viewBox="0 0 80 64" aria-hidden="true"><g stroke="#2a1f3d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path fill="#9fd37a" d="M6 52Q2 20 34 14q36-4 40 26 2 14-8 16H14z"/><path fill="none" d="M22 34q6 5 12 0M46 34q6 5 12 0M34 44q6 4 12 0"/><path fill="#fff" d="M50 46h22v14H50z"/><path fill="none" stroke-width="2" d="M50 46l11 8 11-8"/></g></svg></button></div>
-          <div id="machine" class="machine"><b>INVOICE MACHINE</b><p id="fapiao" class="fapiao"></p><button id="print" class="plain" type="button">Feed 3: print a 发票</button><button id="print-all" class="plain feast" type="button"></button><button id="settle" class="plain" type="button"></button></div>
-          <b id="inbox-says"></b>
+          <div class="office"><div id="machine" class="machine"><b>INVOICE MACHINE</b><p id="fapiao" class="fapiao"></p><button id="print" class="plain" type="button">Feed 3: print a 发票</button><button id="print-all" class="plain feast" type="button"></button><button id="settle" class="plain" type="button"></button></div>
+          <div><b id="inbox-says"></b>
           <ul id="emails" class="emails"></ul>
           <b>Junk mail</b>
-          <ul id="inbox" class="inbox"></ul>
+          <ul id="inbox" class="inbox"></ul></div></div>
         </div>
       </div>
       <div class="pair spa-pair" data-room="spa">
@@ -499,13 +500,13 @@
       <div id="hair-tally" class="slip" hidden><b id="hair-says" class="hair-says"></b><button id="hair-go" class="plain" type="button" hidden>Attend the hearing</button><p id="hair-frame" class="framed" hidden></p></div>
       <div id="update-chip" class="slip" hidden><div id="town-row" class="town-row"></div><p id="town-says"></p><button id="update-open" class="grey" type="button">Update 1859 is ready</button></div>
       <div id="phone" class="slip phone" hidden><b id="caller" class="shout"></b><p id="caller-ext"></p><ul id="grievance"></ul><button id="answer" class="plain" type="button">ANSWER</button><button id="let-ring" class="plain" type="button">LET IT RING</button><button id="hang-up" class="plain" type="button" hidden>Hang up</button></div>
+      <div id="book-hidden" class="slip" hidden><b>555-BURP</b><p id="feelings"></p><p id="guardian" class="framed" hidden>THE STARING BOOTH IS NOW YOUR LEGAL GUARDIAN. IT SAW THIS COMING.</p></div>
       <div id="form355" class="slip" hidden><b class="shout">BREACH! FORM 355</b><p>The Do Not Please Press Office has stamped your lunch.</p><button id="repack" class="plain" type="button">PLEASE DO NOT REPACK</button></div>
       <div id="wool" class="slip" hidden><b>Ministry of Lost Left Socks</b><p id="wool-says"></p><ul id="wool-list" class="wool-list"></ul><p id="wool-near"></p><p id="wool-burps"></p><button id="reunify" class="plain" type="button" hidden>REUNIFY (237 burps)</button></div>
       <div id="crumb-radio" class="slip"><b>1158 AM CRUMB</b><p id="forecast" class="shout"></p><p id="tide-level"></p><button id="radio" class="plain" type="button"></button></div>
-      <div id="phonein" class="slip"><b>RADIO CRUMB PHONE-IN: IS THE MAP A MAP?</b><p id="pi-caller" class="shout"></p><p id="pi-lines"></p><button id="pi-answer" class="plain" type="button">ANSWER</button><button id="pi-hang" class="plain" type="button">HANG UP</button></div>
+      <div id="phonein" class="slip"><b>RADIO CRUMB PHONE-IN: IS THE MAP A MAP?</b><p id="pi-caller" class="shout"></p><p id="pi-lines"></p><button id="pi-go" class="plain" type="button" hidden>Take me there</button><button id="pi-answer" class="plain" type="button">ANSWER</button><button id="pi-hang" class="plain" type="button">HANG UP</button></div>
       <div id="suits" class="slip" hidden><b>BUILDINGS v. BUILDINGS</b><p id="suits-says"></p><ul id="grudges" class="wool-list"></ul></div>
       <div id="court-slip" class="slip" hidden><p>Snooze Court is in night session. All globes must attend.</p><button id="court-open" class="plain" type="button">Enter Snooze Court</button></div>
-      <div id="book-hidden" class="slip" hidden><b>555-BURP</b><p id="feelings"></p><p id="guardian" class="framed" hidden>THE STARING BOOTH IS NOW YOUR LEGAL GUARDIAN. IT SAW THIS COMING.</p></div>
       <p id="jar" class="slip" hidden><span id="jar-says"></span></p>
       <div id="hearing" class="slip" hidden><p id="hearing-says"></p><button id="rule" class="plain" type="button"></button></div>
       <p id="lodger" class="slip" hidden><span id="lodger-says"></span></p>
@@ -695,6 +696,7 @@
   <script type="module" src="spa.js"></script>
   <script type="module" src="podiumdrain.js"></script>
   <script type="module" src="puddleweighin.js"></script>
+  <script type="module" src="districts.js"></script>
   <script type="module" src="main.js"></script>
 </body>
 </html>

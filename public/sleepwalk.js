@@ -17,7 +17,7 @@ export function setupSleepwalk({ store, say, calm }) {
     for (const r of asleep()) {
       const el = at(r); if (!steps) { home(el); continue; }
       const gap = middle - el.offsetLeft - el.offsetWidth / 2, spare = gap < 0 ? el.offsetLeft : wide - el.offsetLeft - el.offsetWidth, tight = root.dataset.world === 'blocks' || innerWidth <= 760;
-      el.style.translate = `${offset(gap || STEP, steps, tight ? 8 : Math.max(8, spare))}px 0`;
+      el.style.translate = `${offset(gap || STEP, steps, tight ? 8 : Math.min(24, Math.max(8, spare)))}px 0`;
       if (!el.querySelector(':scope > .stubby')) { const d = document.createElement('div'); d.className = 'stubby'; d.innerHTML = LEGS; el.append(d); }
     }
   };

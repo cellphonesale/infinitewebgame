@@ -33,7 +33,7 @@ export function setupComplaints({ store, say, calm }) {
   const speak = (room, text, horse) => { hushAll(); const b = document.createElement('b'); b.className = `suit-bubble${horse ? ' horse-says' : ''}`; b.textContent = text; at(room)?.append(b); };
   const sock = room => { const el = at(room); if (!el) return; el.querySelector('.suit-sock')?.remove(); const d = document.createElement('div'); d.className = 'suit-sock'; d.innerHTML = SOCK; el.append(d); setTimeout(() => d.remove(), SOCK_MS); };
   const sue = () => {
-    const rooms = Object.keys(NAMES).filter(r => at(r) && !at(r).hidden).sort((a, b) => at(a).offsetTop - at(b).offsetTop || at(a).offsetLeft - at(b).offsetLeft);
+    const rooms = Object.keys(NAMES).filter(r => at(r)?.offsetParent).sort((a, b) => at(a).offsetTop - at(b).offsetTop || at(a).offsetLeft - at(b).offsetLeft);
     // Prefer two neighbours the visitor can see.
     // On a phone the puzzle stays on top, so a bubble has to start below it.
     const puzzle = $('room').getBoundingClientRect(), clear = r => { const top = Math.min(r.right, puzzle.right) > Math.max(r.left, puzzle.left) ? Math.max(0, puzzle.bottom) : 0; return r.top > top + 90 && r.top < innerHeight - 120; };

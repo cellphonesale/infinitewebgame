@@ -29,7 +29,7 @@ export function readBoard(raw) {
   } catch {}
   return empty();
 }
-export function setupPhoneIn({ store, say, burp }) {
+export function setupPhoneIn({ store, say, burp, goTo }) {
   const $ = id => document.getElementById(id), map = document.querySelector('.map-pair');
   let s = readBoard(store.get('phonein')), caller = null, live = false;
   const open = () => Object.keys(NAMES).filter(r => { const el = document.querySelector(`.shelf [data-room="${r}"]`); return el && !el.hidden; });
@@ -38,11 +38,12 @@ export function setupPhoneIn({ store, say, burp }) {
     if (!live) caller = queue(s, open())[0] ?? null;
     $('pi-caller').textContent = s.disputed ? 'THE MAP IS NOT A MAP. Official.' : !caller ? 'Nobody is calling. Suspicious.' : live ? rant(caller, s.n) : `${NAMES[caller]} is calling. ${stance(s.n)}.`;
     $('pi-lines').textContent = s.disputed ? `To settle it, visit the angriest caller: ${NAMES[s.disputed]}.` : `Lines: ${s.lines.toLocaleString('en')} of ${LIMIT.toLocaleString('en')}. Rage: ${s.n % 7 + 1} of 7.`;
-    $('pi-answer').hidden = !!s.disputed || !caller; $('pi-hang').hidden = !!s.disputed || !caller; $('pi-answer').textContent = live ? 'Thank you, caller' : 'ANSWER';
+    $('pi-go').hidden = !s.disputed; $('pi-answer').hidden = !!s.disputed || !caller; $('pi-hang').hidden = !!s.disputed || !caller; $('pi-answer').textContent = live ? 'Thank you, caller' : 'ANSWER';
     map.classList.toggle('disputed', !!s.disputed); map.querySelector('.disputed-stamp')?.remove();
     if (s.disputed) map.append(Object.assign(document.createElement('b'), { className: 'disputed-stamp', textContent: 'DISPUTED' }));
   };
   $('pi-answer').onclick = () => { if (live) { s = thank(s, caller); live = false; save(); } else live = true; show(); say($('pi-caller').textContent); };
+  $('pi-go').onclick = () => goTo(s.disputed);
   $('pi-hang').onclick = () => { s = hangUp(s, caller); live = false; save(); show(); if (s.disputed) burp(6); say($('pi-caller').textContent); };
   onVisit(room => { const was = s.disputed; s = visit(s, room); if (caller === room) live = false; save(); show(); if (was && !s.disputed) say(`${NAMES[room]} feels heard. The map is a map again.`); });
   show();

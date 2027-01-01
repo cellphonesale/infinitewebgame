@@ -1,4 +1,5 @@
 import { NAMES } from './visits.js';
+import { districtOf } from './districts.js';
 // Bingus Swirlopolis Grid Act. Bingus is 0 North 0 East. Everything else is somewhere worse.
 export const BLOCK = 223, TURN_S = 223;
 export const hash = id => [...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 9973, 7);
@@ -24,8 +25,8 @@ export function setupUtah({ store, say, calm }) {
   };
   const show = () => {
     $('utah-out').textContent = out ? 'REJOIN UTAH' : 'SECEDE FROM UTAH'; root.classList.toggle('no-utah', out); if (out) return;
-    const at = document.querySelector('.map-pair'), cx = at.offsetLeft + at.offsetWidth / 2, rooms = [];
-    for (const id of Object.keys(NAMES)) { const el = document.querySelector(`.shelf [data-room="${id}"]`); if (el && !el.hidden) rooms.push({ id, el, dx: el.offsetLeft + el.offsetWidth / 2 - cx || hash(id) % 2 - 0.5, dy: el.offsetTop - at.offsetTop }); }
+    const rooms = [];
+    for (const id of Object.keys(NAMES)) { const el = document.querySelector(`.shelf [data-room="${id}"]`); if (el && !el.hidden) { const spot = Number(el.style.order) || 0; rooms.push({ id, el, dx: spot % 2 ? 1 : -1, dy: districtOf(id) * 2100 + 700 * (1 + spot % 3) + spot }); } }
     rooms.sort((a, b) => a.dy - b.dy);
     survey(rooms).forEach((r, i) => plate(rooms[i].el.querySelector('.ministry'), sign(roll(r, turns)), r.suburb));
     plate($('dozer'), '0 NORTH 669 EAST (ASLEEP)', false);

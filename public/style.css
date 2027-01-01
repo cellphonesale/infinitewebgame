@@ -736,3 +736,19 @@ html[data-world="ceiling"] .shelf > .pair:not(.quiet-pair)::before { content: ""
 .ring b { font: 400 1.05rem/1.1 Impact, "Arial Narrow", "Arial Black", sans-serif; }
 
 .emails { margin: 4px 0 10px; padding: 0; list-style: none; max-height: 330px; overflow-y: auto; } .emails button { display: block; width: 100%; min-height: 44px; margin-top: 5px; padding: 8px 10px; text-align: left; background: #fff; color: #17121f; border: 3px solid #b3161c; border-radius: 6px; font: inherit; line-height: 1.25; overflow-wrap: anywhere; cursor: pointer; } .emails :is(b, span, small) { display: block; } .emails span[lang="zh"] { font-size: 1.2rem; font-weight: 700; } .emails small { font-size: .84rem; text-decoration: underline; } .emails .opened { background: #e6e0d3; border-color: #6b6258; cursor: default; } .emails .opened small { text-decoration: none; }
+
+/* --- districts -------------------------------------------------------------- */
+.shelf > .elsewhere.elsewhere { display: none !important; }
+.districts { grid-column: 1 / -1; order: -5; position: sticky; top: 0; z-index: 9; display: flex; flex-wrap: wrap; gap: 8px; padding: 8px; background: #17121f; border: 3px solid #ffe94d; border-radius: 16px; }
+.districts button { min-height: 44px; flex: 1 0 auto; padding: 6px 14px; background: #fff6e6; color: #17121f; border: 3px solid #17121f; border-radius: 10px; font: 400 1.05rem/1.1 Impact, "Arial Black", sans-serif; cursor: pointer; } .districts button[aria-pressed="true"] { background: #ffe94d; outline: 3px solid #fff; } .districts .new { background: #e0262b; color: #fff; } .districts button[hidden] { display: none; }
+.districts button:focus-visible { outline: 4px solid #4fc3ff; }
+.shelf > .pair.here { outline: 8px solid #ffe94d !important; }
+html .shelf.shelf > :is(.growing, .quiet-pair, .raland-pair, .districts) { grid-column: 1 / -1; }
+@media (min-width: 1000px) {
+  html[data-world] .shelf.shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; column-gap: 34px; grid-auto-flow: row dense; } html[data-world="guts"] .shelf.shelf, html[data-world="soup"] .shelf.shelf, html[data-world="paper"] .shelf.shelf, html[data-world="bowl"] .shelf.shelf { row-gap: 34px; }
+  html .shelf.shelf > .pair:not(.quiet-pair):nth-child(n) { width: auto; margin-inline: 0; justify-self: stretch; } html[data-world="bowl"] { --swing: .3px; }
+  .office { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+}
+@media (max-width: 760px) { .districts { flex-wrap: nowrap; overflow-x: auto; } .browsing .house .room { position: relative; } }
+@media (max-width: 760px) { .browsing .house .door-note { position: relative; top: auto; } .districts { display: grid; grid-template-columns: repeat(3, 1fr); overflow: visible; gap: 5px; padding: 5px; } .districts button { padding: 4px; font-size: .95rem; } }
+@media (min-width: 1000px) { html .shelf.shelf > .pair.raland-pair:not(.quiet-pair):nth-child(n) { rotate: none; } }
