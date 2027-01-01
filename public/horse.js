@@ -91,7 +91,7 @@ export function setupHorse({ store, say }) {
     await cross(4, false);
     count = Math.max(count, savedHorses(store.get('horses'))) + 1;
     store.set('horses', count);
-    plaque();
+    plaque(); dispatchEvent(new CustomEvent('horsed'));
     if (comesBack(count)) { plaque('THE MINISTRY IS AWARE.'); await cross(3, true); }
     out = false;
   }
