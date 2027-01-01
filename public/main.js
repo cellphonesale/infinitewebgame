@@ -13,6 +13,8 @@ import { setupAlarm } from './alarm.js';
 import { setupUnwell } from './unwell.js';
 import { setupQuiet } from './quiet.js';
 import { setupHoof } from './hoof.js';
+import { setupWarning } from './warning.js';
+import { setupBazaar } from './bazaar.js';
 
 const $ = id => document.getElementById(id);
 const MAX = 5;
@@ -90,6 +92,8 @@ setupSignIn({ store, say });
 setupAlarm({ store, say });
 setupQuiet();
 setupHoof({ store });
+setupWarning({ store, say });
+setupBazaar({ store, say });
 const unwell = setupUnwell({ store, say, pictures: THINGS.map(t => t.svg) });
 const formOpen = () => !!document.querySelector('dialog[open]');   // the clock waits while you fill things in
 const socks = setupSocks({ store, say, furniture: () => items.filter(i => !i.guest) });

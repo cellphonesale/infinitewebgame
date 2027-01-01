@@ -366,3 +366,12 @@ dialog { border: 7px solid var(--poo); border-radius: 44px 58px 40px 64px / 56px
 #quiet button { min-height: 46px; padding: 8px 20px; border-radius: 6px; border: 1px solid #0b5a63; background: #fff; color: #0b5a63; font-weight: 600; cursor: pointer; }
 #quiet button[type=submit] { background: #0b5a63; color: #fff; }
 #quiet :focus-visible { outline: 3px solid #0b5a63; }
+
+.warning-pair > .ministry { background: #f4a597; }
+.warning-pair .stamp { font-size: 1.1rem; background: #fff3df; }
+
+.bazaar-pair > .ministry { background: #cfe6a8; }
+#stall { transform-origin: 50% 100%; }
+#stall.wobbling { animation: wobble .6s ease-out; }
+@keyframes wobble { 20% { transform: skewX(13deg); } 45% { transform: skewX(-10deg); } 70% { transform: skewX(6deg); } 88% { transform: skewX(-3deg); } }
+@media (prefers-reduced-motion: reduce) { #stall.wobbling { animation: none; } }
