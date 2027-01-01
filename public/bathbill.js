@@ -30,8 +30,11 @@ export function setupBathBill({ store, say, burp }) {
     tick = setInterval(() => { const t = Math.min(HOLD_MS, performance.now() - since); button.textContent = `${(t / 1000).toFixed(2)} s. DO NOT LET GO`; button.style.setProperty('--held', `${t / HOLD_MS * 100}%`); }, 60);
   };
   const release = () => { if (since !== null) stop(held(performance.now() - since)); };
+  // A swipe that starts here is scrolling, not letting go. The browser says so with pointercancel, and nobody is billed.
+  const scrolled = () => { if (since === null) return; clearTimeout(done); clearInterval(tick); since = null; button.classList.remove('holding'); button.style.removeProperty('--held'); show('You were only passing. No charge.'); };
+  button.addEventListener('pointercancel', scrolled);
   button.addEventListener('pointerdown', e => { if (e.button) return; try { button.setPointerCapture(e.pointerId); } catch {} start(); });
-  for (const end of ['pointerup', 'pointercancel', 'lostpointercapture', 'blur']) button.addEventListener(end, release);
+  for (const end of ['pointerup', 'lostpointercapture', 'blur']) button.addEventListener(end, release);
   button.addEventListener('contextmenu', e => e.preventDefault());
   button.addEventListener('keydown', e => { if (e.key === ' ') { e.preventDefault(); if (!e.repeat) start(); } }); button.addEventListener('keyup', e => { if (e.key === ' ') { e.preventDefault(); release(); } });
   show(); if (convenes(s)) summit();
