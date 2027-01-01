@@ -51,6 +51,7 @@ import { setupHorsehair } from './horsehair.js';
 import { setupToiletCentral } from './toiletcentral.js';
 import { setupCustoms } from './customs.js';
 import { setupUpdate } from './update1859.js';
+import { setupWorld } from './world.js';
 import { setupDrizzle } from './drizzle.js';
 import { setupBuilders } from './builders.js';
 import { setupLeftHand, scrolled, scrollRoom } from './lefthand.js';
@@ -192,6 +193,7 @@ setupHorsehair({ store, say, burp });
 setupToiletCentral({ store, say, burp });
 setupCustoms({ store, say, burp });
 setupUpdate({ store, say, burp });
+const map = setupWorld({ store, say, paintAs: unwell.paintAs, quiet: unwell.quiet });
 setupUsher({ say });
 setupDrizzle({ say });
 setupBuilders({ say });
@@ -441,14 +443,14 @@ function arrive() {
       : composure > before ? 'The room is perfect. You regain 1 cup of composure.' : 'The room is perfect. You remain completely composed.';
     return card(`${who}<h2 id="card-title">It was ${guest.says}.</h2><p>${guest.line}</p>${list}<p>${note}</p>
       <p>${guest.label} lives here now.${round === 0 ? ' Lodgers count as furniture, and they wander.' : ''}</p>${news}${twig}`,
-      titleFor(round + 1), () => { round++; startRound(); });
+      titleFor(round + 1), () => { round++; startRound(); map.transform(); });
   }
   const hosted = round + 1;
   if (hosted > best) { best = hosted; store.set('best', best); }
   card(`${who}<h2 id="card-title">It was ${guest.says}, and you have lost your composure.</h2>${list}
     <p>${guest.label} will be doing the hosting from now on. You have been asked to wait outside, far away, and then approach slowly.</p>
     <p><strong>You let in ${hosted}.</strong> Your most is ${best}.</p>${news}${twig}`,
-    'You are coming.', () => { round = 0; composure = MAX; lodgers = []; corner.reset(); startRound(); });
+    'You are coming.', () => { round = 0; composure = MAX; lodgers = []; corner.reset(); startRound(); map.transform(); });
 }
 
 // --- controls ----------------------------------------------------------

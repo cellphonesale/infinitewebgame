@@ -13,8 +13,8 @@ export function setupPile() {
   const $ = id => document.getElementById(id), pile = $('pile'), stack = $('pile-stack'), button = $('squash');
   let choice = null, flat = false;   // choice: what the visitor asked for, if anything
   let was = null;
-  // Keep clear of the puzzle and of the telegrams, which people need to read.
-  const room = () => Math.min(...[parlour(), rectOf(document.querySelector('.desk'))].map(r => headroom(innerHeight - 120, rectOf(pile), r)));
+  // Keep clear of the puzzle, the telegrams people need to read, and the door to the quiet room.
+  const room = () => Math.min(...[parlour(), rectOf(document.querySelector('.desk')), rectOf(document.querySelector('.quiet-pair'))].map(r => headroom(innerHeight - 120, rectOf(pile), r)));
   const show = () => {
     const n = [...stack.children].filter(c => !c.hidden).length;
     pile.hidden = !n; if (!n) return;   // it has to be on the page before it can be measured

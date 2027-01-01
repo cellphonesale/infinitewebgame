@@ -1,5 +1,6 @@
 import { scrolled } from './lefthand.js';
 import { setupGut } from './gut.js';
+import { GROUND } from './world.js';
 
 // The page itself is not well. None of this touches the game: it only moves what you are looking at.
 export const EPISODES = [
@@ -82,8 +83,14 @@ void main(){
 function makeWallpaper(canvas) {
   const gl = canvas.getContext('webgl', { antialias: false });
   if (!gl) return null;
+  // One program for each world, made the first time that world is visited.
+  const made = {}, get = world => (world in made ? made[world] : (made[world] = makeGround(gl, canvas, GROUND[world] ?? WALLPAPER)));
+  if (!get('guts')) return null;
+  return s => (get(s.world) ?? made.guts)(s);
+}
+function makeGround(gl, canvas, ground) {
   const program = gl.createProgram();
-  for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, WALLPAPER]]) {
+  for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, ground]]) {
     const shader = gl.createShader(type);
     gl.shaderSource(shader, source); gl.compileShader(shader);
     if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) { console.warn('wallpaper:', gl.getShaderInfoLog(shader)); return null; }
@@ -98,6 +105,7 @@ function makeWallpaper(canvas) {
   gl.vertexAttribPointer(gl.getAttribLocation(program, 'a'), 2, gl.FLOAT, false, 0, 0);
   const at = Object.fromEntries(['size', 'eye', 't', 'mood', 'watch', 'tunnel', 'depth', 'poke'].map(n => [n, gl.getUniformLocation(program, n)]));
   return s => {
+    gl.useProgram(program);
     const w = innerWidth, h = innerHeight, detail = 0.75;
     if (canvas.width !== Math.round(w * detail) || canvas.height !== Math.round(h * detail)) { canvas.width = Math.round(w * detail); canvas.height = Math.round(h * detail); }
     gl.viewport(0, 0, canvas.width, canvas.height);
@@ -117,7 +125,7 @@ export function setupUnwell({ store, say, pictures }) {
   const calmByDefault = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let sedated = (store.get('sedated') ?? (calmByDefault ? '1' : '0')) === '1';
   let current = null, started = 0, nextAt = performance.now() + 12000, had = 0, last = performance.now();
-  const view = { x: innerWidth * 0.7, y: innerHeight * 0.3, t: 40, mood: 0.12, watch: 0, tunnel: 0, depth: 0, now: 0, pokes: Array.from({ length: 5 }, () => ({ x: 0, y: 0, born: -1e5 })) };
+  const view = { x: innerWidth * 0.7, y: innerHeight * 0.3, t: 40, world: 'guts', mood: 0.12, watch: 0, tunnel: 0, depth: 0, now: 0, pokes: Array.from({ length: 5 }, () => ({ x: 0, y: 0, born: -1e5 })) };
   const aim = { x: view.x, y: view.y };
   const draw = () => { view.now = performance.now(); paint?.(view); };
 
@@ -231,5 +239,5 @@ export function setupUnwell({ store, say, pictures }) {
       note.append(w, ' ');
     }
   };
-  return { title, deposit: (x, y) => { if (!sedated && !document.getElementById('quiet').open) gut.deposit(x, y); } };
+  return { title, paintAs: world => { view.world = world; draw(); }, quiet: () => sedated, deposit: (x, y) => { if (!sedated && !document.getElementById('quiet').open) gut.deposit(x, y); } };
 }
