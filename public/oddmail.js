@@ -36,6 +36,15 @@ const AGAIN = {
   gate: ['Knock all you like. It is canvas.', 'I have painted over the handle. I did it from the inside, so now we both have a problem.'], lamp: ['I am facing the corner. The corner has never once guessed wrong.', 'Use the window. See how you like it at night.'],
   chair: ['I have folded my legs. I did not know that I could. Neither did my legs.', 'I am a small table now. Put nothing on me.'], ham: ['I have turned my good side to the wall. They are both my good side.', 'I was going to be a sandwich for you. I want you to know that.'],
 };
+// What is on the bill. Three things each, and what they come to is what the letter asks for.
+export const LINES = {
+  copy: [['feeling, hurt, original', '1'], ['feeling, hurt, carbon', '1'], ['telling them apart', 'no charge']], late: [['waiting, first hour', 'all of it'], ['waiting to be asked how long', '40 minutes'], ['waiting while you read this line', 'still running']],
+  back: [['envelope, there', '1 way'], ['envelope, back', '1 way'], ['opening it', 'refused']], horn: [['note, B flat, played', '1'], ['audience', '0'], ['drying the horn', 'wet']],
+  fri: [['silence, yours, per minute', '1'], ['thawing', 'a puddle'], ['Friday, lightly used', 'priceless']], file: [['grudge, large', '1'], ['drawer for it', 'top'], ['folder marked “Nobody”', 'nobody']],
+  soup: [['spoon, never sent', '1'], ['soup, gone quiet', '1 bowl'], ['crouton, load-bearing', 'do not move']], fern: [['leaf, looked at', '1'], ['leaf, not looked at', 'the same 1'], ['holding still', 'hourly']],
+  gate: [['horse, absent', '1'], ['heating one portrait', 'a fortune'], ['hinge, emotional', 'squeaks']], lamp: [['shadow, misread', '3'], ['flicker, standing', '1'], ['darkness, supplied', 'plenty']],
+  chair: [['seat, lost', '1'], ['legs, holding up nobody', '4'], ['music, unused', '♪']], ham: [['bad cuts, per slice', '3'], ['weighing, in public', 'rude'], ['string, comfort', '1 metre']],
+};
 export const sulkLine = (k, times = 1) => [SULK[k], ...AGAIN[k]][Math.max(0, times - 1) % (1 + AGAIN[k].length)];
 export const SULK = { lamp: 'I have gone out. I may be some time.', chair: 'Nobody sits on me now. Not even me.', ham: 'I have gone back to my hook. We were happy, my hook and I.', copy: 'I am taking my letter back. I am taking both of them back.', late: 'I have stopped waiting. I want that written down. At 2:05.', back: 'I have returned my own letter to myself.', horn: 'Forget it. I will just hum.', fri: 'I no longer wish to be read. It is not even Friday.', file: 'I have filed my complaint under “Nobody”. It is a big folder.', soup: 'Forget the spoon. I live here now. I am a crouton.', fern: 'I will simply be a plant about it.', gate: 'I have shut the door. It is a picture of a door, but I have shut it.' };
 // It comes to the front of the desk. If the desk is full, the oldest letter that is not in use goes back under it.
