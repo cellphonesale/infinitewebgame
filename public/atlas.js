@@ -1,6 +1,7 @@
 import { DISTRICTS } from './districts.js';
 import { NAMES } from './visits.js';
-import { send, sulking } from './hooks.js';
+import { send, softened, sulking } from './hooks.js';
+import { sulkArt } from './sulks.js';
 import { PLACE, SCAR, picture } from './rare.js';
 import { POKES, POKE_NAMES, isPoke, generation, garble, charge, deliver, hear, book, readPokes, mailboxArt, ECHO, RAIN, cageArt } from './pokes.js';
 // The map itself. All of town stands on one tongue, and the tongue belongs to the map. Five places on it do not behave.
@@ -56,12 +57,12 @@ export function setupAtlas({ store, goTo, say, calm }) {
     const line = r === 'mailbox' ? `It’s a mailbox. Generation ${(p.births + 1).toLocaleString('en')}. She is already expecting.` : r === 'echo' ? `The Municipal Echo says “${garble(p.heard, p.times)}”.` : p.loose ? `Charge ${p.charges}: ${charge(p.charges - 1)}. The cloud has escaped. It is raining on ${nameOf(q('.at-loose').dataset.over)}.` : p.charges && b.dataset.was === 'loose' ? 'Caught. It says the rain was like that when it got here.' : `Charge ${p.charges}: ${charge(p.charges - 1)}.`; b.dataset.was = p.loose ? 'loose' : ''; q('.at-head p').textContent = line; say(line);
   };
   const face = room => { if (isPoke(room)) return pokeArt(room); if (room === 'signin') return DOOR; if (room === 'hole') return HOLE; const svg = at(room).querySelector('.portrait svg, .ministry svg, button svg')?.cloneNode(true); if (!svg) return HOUSE; if (svg.querySelector('use, [clip-path], [mask]') || /url\(#/.test(svg.innerHTML)) return HOUSE; svg.querySelectorAll('[hidden], tspan + tspan').forEach(x => x.remove()); for (const x of [svg, ...svg.querySelectorAll('*')]) { x.removeAttribute('id'); x.removeAttribute('class'); } svg.removeAttribute('role'); svg.removeAttribute('aria-label'); svg.setAttribute('aria-hidden', 'true'); return svg.outerHTML; };
-  for (const room of route(10)) { const b = document.createElement('button'); b.type = 'button'; b.dataset.goes = room; b.className = `at-place at-${room}`; b.innerHTML = `<span class="at-art">${face(room)}</span><span class="at-name"></span>`; b.onclick = () => { if (b.dataset.mess) return dispatchEvent(new CustomEvent('tomess', { detail: b.dataset.mess })); if (isPoke(room)) { poke(room, b); if (room !== 'echo') poked = nameOf(room); return; } poked = nameOf(room); if (room === 'alarm') jolt(); goTo(room); }; places.append(b); made.set(room, b); }
+  for (const room of route(10)) { const b = document.createElement('button'); b.type = 'button'; b.dataset.goes = room; b.className = `at-place at-${room}`; b.innerHTML = `<span class="at-art">${face(room)}</span><span class="at-name"></span>`; b.onclick = () => { if (b.dataset.mess) return dispatchEvent(new CustomEvent(sulking.has(b.dataset.mess) ? 'tobill' : 'tomess', { detail: b.dataset.mess })); if (isPoke(room)) { poke(room, b); if (room !== 'echo') poked = nameOf(room); return; } poked = nameOf(room); if (room === 'alarm') jolt(); goTo(room); }; places.append(b); made.set(room, b); }
   // A mess shows at the door nearest to it until it is cleaned, and that door leads straight to it. Two of them colour the whole district.
   let tint = {}, told = { active: [], scars: {} }; const turns = {};
   const mark = () => {
     tint = {}; for (const [room, b] of made) { const k = told.active.find(x => PLACE[x] === room); if ((b.dataset.mess ?? '') === (k ?? '')) continue; b.querySelector('.at-mess')?.remove(); if (!k) { delete b.dataset.mess; continue; } b.dataset.mess = k; const i = document.createElement('i'); i.className = 'at-mess'; i.innerHTML = picture(k); b.querySelector('.at-art').append(i); }
-    for (const [room, b] of made) b.classList.toggle('at-sulk', sulking.has(b.dataset.mess));
+    for (const [, b] of made) { const k = b.dataset.mess, sour = sulking.has(k), want = !k ? '' : sour ? `${k}${softened.has(k) ? 1 : 0}` : k, i = b.querySelector('.at-mess'); b.classList.toggle('at-sulk', sour); if (i && i.dataset.look !== want) { i.dataset.look = want; i.innerHTML = sour ? sulkArt(k, softened.has(k) ? 1 : 0) : picture(k); } }
     for (const [k, c] of [['late', '#e2402c'], ['fri', '#bfeaff']]) if (told.active.includes(k)) tint[home(PLACE[k])] = c;
     for (const key of box.querySelectorAll('.at-key')) { const all = Object.keys(told.scars).filter(k => home(PLACE[k]) === key.dataset.district); key.disabled = !all.length; const name = DISTRICTS.find(d => d.id === key.dataset.district).name; key.querySelector('.at-scars').innerHTML = all.map(k => picture(k)).join(''); key.setAttribute('aria-label', all.length ? `${name}. Something happened here.` : name); }
     draw();

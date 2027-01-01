@@ -1,8 +1,9 @@
 import { pick, rnd } from './endless.js';
-import { send, shared, sulking } from './hooks.js';
+import { send, shared, softened, sulking } from './hooks.js';
 import { find, pathOf } from './wires.js';
 import { draw, KINDS, kindName } from './mailroom.js';
 import { drawCase } from './suitcase.js';
+import { sulkArt } from './sulks.js';
 // Fourteen Ralands that do not come often. One at a time, and each one is paid for once.
 export const KEYS = ['cake', 'fax', 'horse', 'wet', 'case', 'copy', 'late', 'back', 'horn', 'fri', 'file', 'soup', 'fern', 'gate'];
 export const RARE = { cake: { name: 'Wedding Cake Raland', hits: 3, pay: 5 }, fax: { name: 'Fax Raland', hits: 1, pay: 2 }, horse: { name: 'Horse-Back Raland', hits: 1, pay: 3 }, wet: { name: 'Wet Raland', hits: 1, pay: 2 }, case: { name: 'Raland In A Suitcase', hits: 2, pay: 1 }, copy: { name: 'Carbon Copy Raland', hits: 1, pay: 2 }, late: { name: 'Overdue Raland', hits: 1, pay: 2 }, back: { name: 'Return-to-Sender Raland', hits: 1, pay: 3 }, horn: { name: 'Trombone Raland', hits: 1, pay: 3 }, fri: { name: 'Friday Raland', hits: 1, pay: 4 }, file: { name: 'Filing Cabinet Raland', hits: 1, pay: 3 }, soup: { name: 'Soup Raland', hits: 1, pay: 3 }, fern: { name: 'Fern Raland', hits: 1, pay: 3 }, gate: { name: 'Doorway Raland', hits: 1, pay: 4 } };
@@ -82,7 +83,7 @@ export function setupRare({ store, say, burp, office, company, tabs, calm = () =
   const save = next => { s = next; store.set('rare', JSON.stringify(s)); draw_(); dispatchEvent(new CustomEvent('rarely')); }, stir = k => { if (TRICKS.includes(k)) send(`rare-${k}`); }, tell = t => { word = t; $('rr-says').textContent = t; if ($('parlour-room').open) $('pl-says').textContent = t; say(t); }, tray = k => dispatchEvent(new CustomEvent('tray', { detail: k }));
   function draw_() {
     const b = $('rr-fly'), key = s.out ? `${s.out}/${s.left}` : ''; b.classList.toggle('rr-frozen', s.ice); b.hidden = !s.out; if (key !== shown) { const same = shown.split('/')[0] === s.out; shown = key; if (s.out) { b.innerHTML = picture(s.out, s.left); b.dataset.is = s.out; b.setAttribute('aria-label', `Catch the ${RARE[s.out].name}`); if (!same) { b.style.animation = 'none'; void b.offsetWidth; b.style.animation = ''; } } }
-    const has = total(s); $('rr-shelf').hidden = !has && !s.out && !s.wet; $('rr-shelf').querySelector('ul').replaceChildren(...KEYS.map(k => { const li = document.createElement('li'); li.dataset.rare = k; li.innerHTML = `${picture(k)}<b>${s.got[k] ?? 0}</b>`; li.className = s.got[k] ? '' : 'rr-none'; li.title = s.got[k] ? RARE[k].name : 'Not caught yet'; return li; }));
+    const has = total(s); $('rr-shelf').hidden = !has && !s.out && !s.wet; $('rr-shelf').querySelector('ul').replaceChildren(...KEYS.map(k => { const li = document.createElement('li'); li.dataset.rare = k; li.innerHTML = `${sulking.has(k) ? sulkArt(k, softened.has(k) ? 1 : 0) : picture(k)}<b>${s.got[k] ?? 0}</b>`; li.className = s.got[k] ? '' : 'rr-none'; li.title = sulking.has(k) ? `${RARE[k].name}, sulking` : s.got[k] ? RARE[k].name : 'Not caught yet'; return li; }));
     $('rr-says').textContent = word || (s.out ? `${RARE[s.out].name} is drifting past.` : s.wet ? 'The Wet Raland is on the map, dripping. Wring it out.' : `Rare Ralands caught: ${has}.`);
     document.querySelectorAll('[data-trick]').forEach(e => delete e.dataset.trick); for (const [k, path] of s.tricks) { const e = find(path); if (e) e.dataset.trick = k; }
     $('rr-fly').style.setProperty('--big', 0.62 + 0.095 * anger(s)); $('rr-fly').style.setProperty('--mood', ['#f2c14d', '#f29a3d', '#ee6b36', '#e2402c', '#b8102a'][anger(s)]);
@@ -158,7 +159,7 @@ export function setupRare({ store, say, burp, office, company, tabs, calm = () =
   // What you wrote back to a complaint changes its mess, wherever that is.
   addEventListener('answered', e => { const { kind, nice } = e.detail, was = s[MESS[kind][0]]; save(answered(s, kind, nice)); if (was && !s[MESS[kind][0]] && !s[HID[kind]]) tidied(kind); else stir(kind); });
   // Giving up, and making up, are two more things a pin can fire on.
-  for (const e of ['gaveup', 'madeup', 'noticed']) addEventListener(e, x => stir(x.detail)); addEventListener('sulks', () => dispatchEvent(new CustomEvent('rarely')));
+  for (const e of ['gaveup', 'madeup', 'noticed']) addEventListener(e, x => stir(x.detail)); addEventListener('sulks', () => { draw_(); dispatchEvent(new CustomEvent('rarely')); });
   // A wire into one of them presses it. A wire into one that is sulking is answered, in a way.
   const AT = { soup: ['soup'], fern: ['fern'], portrait: ['gate', 'back'], trombone: ['horn'], clock: ['fri'], cabinet: ['file', 'late'] }, PILE = { 'rr-prints': 'copy', 'rr-carbon': 'copy', 'rr-env': 'back', 'rr-door': 'back', 'rr-notes': 'horn', 'rr-mins': 'fri', 'rr-cards': 'file', 'rr-slips': 'late', 'rr-spills': 'soup', 'rr-leaves': 'fern', 'rr-tinies': 'gate' };
   addEventListener('wirehit', e => { const d = e.detail, p = d.el.closest(Object.keys(PILE).map(x => `#${x}`).join()), k = p && PILE[p.id]; if (p && !d.press) { const b = p.matches('button') ? p : p.querySelector('.rr-pile button, button'); if (b && s[MESS[k][0]]) { b.click(); d.words = word; } } const sour = (p ? [k] : AT[d.thing] ?? []).find(x => sulking.has(x)); if (sour && !d.words) d.words = `${sulking.get(sour).toUpperCase()} TURNED ITS BACK ON THE WIRE.`; });
