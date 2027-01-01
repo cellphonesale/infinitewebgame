@@ -15,6 +15,9 @@ export const MOTIONS = [
   { asks: 'Does it have a postcode?', prop: 'parcel', stays: true, lines: [['FOR', 'It has a postcode.'], ['AGAINST', 'Mail is not size.'], ['FOR', 'Then sign for this parcel.']] },
   { asks: 'Can you get lost in it?', prop: 'shoe', stays: true, lines: [['FOR', 'People have got lost in it.'], ['AGAINST', 'Confusion is not size.'], ['FOR', 'Then where is your other shoe?']] },
   { asks: 'Does it cast a shadow?', prop: 'dark', stays: true, lines: [['FOR', 'It casts a shadow on Tuesday.'], ['AGAINST', 'Shadows are not size.'], ['FOR', 'Then why are you whispering in the dark?']] },
+  { asks: 'The hole is a tenant.', prop: 'hole', lines: [['FOR', 'It has lived here longer than the floor.'], ['AGAINST', 'It is made entirely of not living here.'], ['FOR', 'Then who signed for the parcel?']] },
+  { asks: 'The goose on the photocopier is forty geese.', prop: 'geese', lines: [['FOR', 'Count the copies.'], ['AGAINST', 'Copies are not geese.'], ['FOR', 'One of them just bit the clerk.']] },
+  { asks: 'The 41st horse’s vote should count.', prop: 'tuesday', lines: [['FOR', 'Forty said neigh. He said Tuesday.'], ['AGAINST', 'Tuesday is not a position.'], ['FOR', 'It is on your calendar.']] },
 ];
 export const SPEAK_MS = 2400, PROP_MS = 6000;
 export const leftover = m => (m.stays ? m.prop : '');
@@ -48,7 +51,7 @@ export function setupDebate({ store, say, burp }) {
   }; });
   // It talks in its own strip, so nothing it says can move or cover the buttons you vote with.
   const stage = $('wd-stage'), line = $('wd-line'); let motion = 0, next = null;
-  const set = (text, who = '', prop = '') => { line.textContent = text; stage.dataset.says = who; stage.dataset.prop = prop; };
+  const set = (text, who = '', prop = '') => { line.textContent = text; stage.dataset.says = who; stage.dataset.prop = prop; $('wd-go').classList.toggle('tuesday', prop === 'tuesday'); };
   const rest = (text, left = '') => { clearTimeout(next); next = null; set(text, '', left); $('wd-label').textContent = `Hear motion ${motion + 1} of ${MOTIONS.length}`; };
   const play = steps => {
     if (!steps.length) { const over = MOTIONS[motion]; motion = (motion + 1) % MOTIONS.length; return rest('Nobody won. The next motion is ready.', leftover(over)); }
