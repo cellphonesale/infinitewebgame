@@ -480,9 +480,10 @@
         </div>
       </div>
       <div class="pair wait-pair" data-room="waitroom">
-        <div class="portrait wait-clock"><svg viewBox="0 0 80 80" role="img" aria-label="A clock. Friday, 2:05."><g stroke="#2a1f3d" stroke-width="3" stroke-linecap="round"><circle cx="40" cy="40" r="35" fill="#fff6e6"/><path d="M40 40l17-9M40 40l13-22"/><path d="M40 8v5M40 67v5M8 40h5M67 40h5"/></g><text x="40" y="60" text-anchor="middle" font-size="9" font-weight="700" fill="#a93a26">FRIDAY</text></svg><span>It is 2:05</span></div>
+        <button id="rr-clock" class="portrait wait-clock" type="button" aria-label="A clock. Friday, 2:05. Press it."><svg viewBox="0 0 80 80" aria-hidden="true"><g stroke="#2a1f3d" stroke-width="3" stroke-linecap="round"><circle cx="40" cy="40" r="35" fill="#fff6e6"/><path d="M40 40l17-9M40 40l13-22"/><path d="M40 8v5M40 67v5M8 40h5M67 40h5"/></g><text x="40" y="60" text-anchor="middle" font-size="9" font-weight="700" fill="#a93a26">FRIDAY</text></svg><span>It is 2:05</span></button>
         <div class="ministry">
           <h2>Room 2322: Waiting Room for The 3290th Burp</h2>
+          <div id="rr-mins" class="rr-pile rr-mess" hidden></div>
           <p id="serving" class="meter wait-sign"></p>
           <p>Your ticket: <strong>3290</strong></p>
           <p id="burp-pressure"></p>
@@ -802,7 +803,7 @@
   </dialog>
   <dialog id="parlour-room" class="onescreen play" aria-labelledby="pl-title"><h2 id="pl-title"></h2>
     <div id="pl-shelf" class="pl-shelf"></div>
-    <div id="pl-one" hidden><div class="pl-stage"><div id="pl-art" class="pl-art"></div><div id="pl-look" class="pl-look"></div></div><p id="pl-says" class="onescreen-says" aria-live="polite"></p><div id="pl-keys" class="pl-keys"></div><button id="rr-slips" class="go rr-slips" type="button" hidden></button></div>
+    <div id="pl-one" hidden><div class="pl-stage"><div id="pl-art" class="pl-art"></div><div id="pl-look" class="pl-look"></div></div><p id="pl-says" class="onescreen-says" aria-live="polite"></p><div id="pl-keys" class="pl-keys"></div><div id="rr-notes" class="rr-pile rr-mess" hidden></div><div id="rr-lock" class="rr-lock" hidden><p id="rr-clue"></p><div id="rr-drawers"></div></div><div id="rr-cards" class="rr-pile rr-mess" hidden></div><button id="rr-slips" class="go rr-slips" type="button" hidden></button></div>
     <div class="pl-exits"><button id="pl-back" class="plain" type="button">All the things</button><button id="pl-leave" class="plain" type="button">Leave</button></div></dialog>
   <dialog id="world-room" class="onescreen play" aria-labelledby="wl-title"><h2 id="wl-title"></h2><p id="wl-count"></p>
     <div id="wl-space"><div class="wl-orbit"><button id="wl-west" class="plain" type="button" aria-label="One country west">◀</button><div id="wl-ball" class="wl-ball"></div><button id="wl-east" class="plain" type="button" aria-label="One country east">▶</button></div><p id="wl-name" class="wl-name"></p><div class="pl-keys"><button id="wl-land" class="go" type="button"></button><button id="wl-spin" class="plain" type="button">Spin it hard</button></div></div>
