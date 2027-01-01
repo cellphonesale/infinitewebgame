@@ -1,4 +1,5 @@
 import { rnd, pick, combine, critter, log, add, take, say as money, NONE } from './endless.js';
+import { none, readStaff, tick, lie, wake, setupStaff } from './staff.js';
 // My Company. Every floor, memo, name and owner is made from a number, and there is always a next number.
 const FIRST = ['Damp', 'Backwards', 'Emergency', 'Ceremonial', 'Unlicensed', 'Left-Handed', 'Sleepy', 'Forbidden', 'Second-Hand', 'Haunted', 'Inflatable', 'Regional', 'Edible', 'Apologetic', 'Magnetic', 'Overdue', 'Tiny', 'Confidential', 'Musical'], THING = ['Spoon', 'Soup', 'Ladder', 'Cloud', 'Trouser', 'Pigeon', 'Lid', 'Applause', 'Gravel', 'Birthday', 'Elbow', 'Fog', 'Biscuit', 'Silence', 'Doorbell', 'Moustache', 'Puddle', 'Shadow', 'Custard', 'Whistle', 'Carpet', 'Echo', 'Yawn'], DEPT = ['Department', 'Polishing', 'Insurance', 'Rehearsals', 'Storage', 'Complaints', 'Farm', 'Laboratory', 'Returns', 'Choir', 'Rescue', 'Academy', 'Exchange', 'Repairs', 'Tasting', 'Embassy', 'Wrestling'];
 export const floorName = k => (k === 0 ? 'Spoon Polishing' : combine(k, [THING, DEPT, FIRST], ([t, d, f]) => `${f} ${t} ${d}`));
@@ -24,7 +25,7 @@ const DO_A = ['Replace the chairs with soup', 'Promote the plant', 'Put the stai
 export const memo = n => ({ n, from: combine(n, [['The Chairman’s', 'A Concerned', 'Your Own', 'The Night', 'An Unpaid', 'The Former', 'Somebody’s'], ['Elbow', 'Plant', 'Understudy', 'Lift', 'Uncle', 'Umbrella', 'Goose', 'Shadow', 'Accountant']]), choices: [[pick(DO_A, n, 1), n % 2 ? 'hire' : 'boost'], [pick(DO_B, n, 2), n % 3 ? 'pay' : n % 2 ? 'boost' : 'hire']] });
 export const WHAT = { boost: 'Everything ×3 for a minute', pay: 'Ten minutes’ pay, now', hire: 'Five free hires on the newest floor' };
 export const MEMO_S = 35, BOOST_MS = 60000, FREE = 5;
-export const start = (now = 0) => ({ purse: log(5), made: NONE, floors: [0], shares: NONE, era: 0, filed: 0, memos: 0, boost: 0, at: now });
+export const start = (now = 0) => ({ purse: log(5), made: NONE, floors: [0], shares: NONE, era: 0, filed: 0, memos: 0, boost: 0, at: now, ...none() });
 // Time passes the same way whether you were here or not. A clock that went backwards is worth nothing.
 export function pass(s, now) {
   const dt = (now - s.at) / 1000; if (!(dt > 0)) return { ...s, at: now }; const r = rate(s), boosted = Math.max(0, Math.min(now, s.boost) - s.at) / 1000, got = add(r + log(dt), boosted ? r + log(boosted * 2) : NONE);
@@ -37,7 +38,7 @@ export const choose = (s, what, now) => { const next = { ...s, memos: s.memos + 
 export const sell = (s, now) => (offer(s) === NONE ? s : { ...start(now), shares: add(s.shares, offer(s)), era: s.era + 1, filed: s.filed, memos: s.memos });
 export const pack = s => JSON.stringify(s, (k, v) => (v === NONE ? 'none' : v));
 export function readCompany(raw, now) {
-  try { const s = JSON.parse(raw, (k, v) => (v === 'none' ? NONE : v)), amount = v => v === NONE || Number.isFinite(v), count = n => Number.isSafeInteger(n) && n >= 0; if ([s.purse, s.made, s.shares].every(amount) && [s.era, s.filed, s.memos].every(count) && Number.isFinite(s.boost) && Number.isFinite(s.at) && Array.isArray(s.floors) && s.floors.length && s.floors.every(count)) return { purse: s.purse, made: s.made, floors: s.floors, shares: s.shares, era: s.era, filed: s.filed, memos: s.memos, boost: Math.min(s.boost, now + BOOST_MS * 10), at: Math.min(s.at, now) }; } catch {}
+  try { const s = JSON.parse(raw, (k, v) => (v === 'none' ? NONE : v)), amount = v => v === NONE || Number.isFinite(v), count = n => Number.isSafeInteger(n) && n >= 0; if ([s.purse, s.made, s.shares].every(amount) && [s.era, s.filed, s.memos].every(count) && Number.isFinite(s.boost) && Number.isFinite(s.at) && Array.isArray(s.floors) && s.floors.length && s.floors.every(count)) return { purse: s.purse, made: s.made, floors: s.floors, shares: s.shares, era: s.era, filed: s.filed, memos: s.memos, boost: Math.min(s.boost, now + BOOST_MS * 10), at: Math.min(s.at, now), ...readStaff(s, s.floors.length) }; } catch {}
   return start(now);
 }
 const MACHINE = ['M4 40V18h14V6h10v12h14v22z', 'M6 40q-4-30 17-30t17 30z', 'M4 40V22l10 8V22l10 8V22l10 8V8h8v32z', 'M8 40V12h28v28zM14 12V4h6v8', 'M4 40h38L34 20H12zM20 20V6h6v14', 'M6 40V26a17 17 0 0 1 34 0v14z'];
@@ -53,8 +54,11 @@ export function setupCompany({ store, say, tabs }) {
   const many = k => (lot === 'max' ? Math.max(1, canBuy(k, s.floors[k], s.purse)) : lot);
   const row = k => { const li = document.createElement('li'); li.className = 'co-floor'; li.innerHTML = `<div class="co-view"></div><div class="co-words"><b class="co-name"></b><span class="co-rate"></span></div><button class="co-buy" type="button"><span></span><b></b></button><i class="co-bar"></i>`; li.style.setProperty('--beat', `${(1.6 + rnd(k, 13) * 3).toFixed(1)}s`); li.querySelector('button').onclick = () => { const m = many(k), next = buy(s, k, m); if (next === s) return; const up = rank(next.floors[k]) !== rank(s.floors[k]), fresh = next.floors.length > s.floors.length; s = next; save(); li.classList.remove('co-pop'); void li.offsetWidth; li.classList.add('co-pop'); if (up) say(`${floorName(k)} is now ${rank(s.floors[k])}. It makes twice as much.`); else if (fresh) say(`The building has grown a floor: ${floorName(k + 1)}.`); draw(); }; return li; };
   const text = (el, t) => { if (el.textContent !== t) el.textContent = t; };
+  const staff = setupStaff({ get: () => s, set: next => { s = next; save(); draw(); }, rate, say, box: $('co-staff') });
+  // The Nap Department sleeps whenever this page is not the one being looked at.
+  const watched = on => { const now = Date.now(); if (!on) { s = lie(s, now); save(); return; } const r = wake(s, now, rate(s)); s = r.s; save(); staff.woke(r, s.nap?.naps ?? 0); };
   function draw() {
-    const now = Date.now(), r = rate(s), top = s.floors.length - 1, from = all ? 0 : Math.max(0, top - SHOWN + 1);
+    staff.draw(Date.now()); const now = Date.now(), r = rate(s), top = s.floors.length - 1, from = all ? 0 : Math.max(0, top - SHOWN + 1);
     text($('co-name'), companyName(s.era)); text($('co-purse'), money(s.purse)); text($('co-rate'), s.boost > now ? `${money(r + log(3))} a second, ×3 for ${Math.ceil((s.boost - now) / 1000)}s` : `${money(r)} a second`);
     for (const [k, li] of rows) if (k < from || k > top) { li.remove(); rows.delete(k); }
     for (let k = from; k <= top; k++) {
@@ -72,7 +76,7 @@ export function setupCompany({ store, say, tabs }) {
   $('co-work').onclick = e => { const got = tapped(s); s = earn(s, got); const f = document.createElement('i'); f.className = 'co-plus'; f.textContent = `+${money(got)}`; f.style.left = `${20 + Math.random() * 60}%`; $('co-work').append(f); setTimeout(() => f.remove(), 900); $('co-boss').classList.remove('co-squash'); void $('co-boss').offsetWidth; $('co-boss').classList.add('co-squash'); draw(); };
   document.querySelectorAll('[data-lot]').forEach(b => { b.onclick = () => { lot = b.dataset.lot === 'max' ? 'max' : Number(b.dataset.lot); document.querySelectorAll('[data-lot]').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); }; });
   $('co-older').onclick = () => { all = !all; draw(); }; $('co-sell-go').onclick = () => { if (!sure) { sure = Date.now(); draw(); setTimeout(() => { sure = 0; draw(); }, 5000); return; } if (Date.now() - sure < 700) return; sure = 0; s = sell(s, Date.now()); rows.forEach(li => li.remove()); rows.clear(); save(); face(); say(`Sold. You now own ${companyName(s.era)}.`); draw(); };
-  let n = 0; setInterval(() => { s = pass(s, Date.now()); if (++n % 20 === 0) save(); if (!document.hidden && n % 4 === 0 && !offered && s.floors[0] && ++waited >= MEMO_S) ask(); if (tabs.now === 'company' && !document.hidden) draw(); }, 250);
-  addEventListener('pagehide', save); document.addEventListener('visibilitychange', () => { s = pass(s, Date.now()); save(); }); tabs.watch(id => { if (id === 'company') { draw(); tabs.news('company', 0); } }); face(); draw();
+  let n = 0; setInterval(() => { s = pass(s, Date.now()); s = tick(s, Date.now(), rate(s)); if (++n % 20 === 0) save(); if (!document.hidden && n % 4 === 0 && !offered && s.floors[0] && ++waited >= MEMO_S) ask(); if (tabs.now === 'company' && !document.hidden) draw(); }, 250);
+  addEventListener('pagehide', () => watched(false)); document.addEventListener('visibilitychange', () => { s = pass(s, Date.now()); watched(!document.hidden && tabs.now === 'company'); }); tabs.watch(id => { watched(id === 'company' && !document.hidden); if (id === 'company') { draw(); tabs.news('company', 0); } }); face(); draw();
   return { file: () => { s = { ...s, filed: s.filed + 1 }; save(); } };
 }
