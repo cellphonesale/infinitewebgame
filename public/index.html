@@ -75,6 +75,10 @@
           <h2>THE LUNCHBOX</h2>
           <p id="lunch-weight" class="ledger"></p>
           <p id="lunch-list"></p>
+          <canvas id="lp-crowd" class="lp-crowd" width="400" height="113" role="img"></canvas>
+          <p id="lp-says"></p>
+          <button id="lp-feed" class="plain" type="button"></button>
+          <p id="lp-invoice" class="stamp" hidden>INVOICE No. 3629-333. ONE (1) RAIN, CHEWED.</p>
           <button id="repack-here" class="plain" type="button" hidden>PLEASE DO NOT REPACK</button>
           <p id="lid" class="stamp" hidden>SNIFF ME!</p>
         </div>
@@ -168,6 +172,52 @@
           <p id="puddle-says" class="winks"></p>
           <p id="belts"></p>
           <button id="rematch" class="plain rematch" type="button" hidden>rematch. please. i can do better</button>
+        </div>
+      </div>
+      <div class="pair press-pair" data-room="press">
+        <button id="po-press" class="portrait" type="button"><svg viewBox="0 0 90 80" aria-hidden="true"><g stroke="#2a1f3d" stroke-width="3"><ellipse cx="45" cy="52" rx="40" ry="22" fill="#8fa3b5"/><ellipse cx="45" cy="38" rx="32" ry="20" fill="#a01a20"/><ellipse cx="45" cy="30" rx="32" ry="20" fill="#e0262b"/></g><path class="po-stache" fill="#2a1f3d" d="M45 32q-8-8-18 0-6 4-12 0 4 14 16 10 9-2 14-8 5 6 14 8 12 4 16-10-6 4-12 0-10-8-18 0z"/></svg><span>DO NOT PLEASE</span></button>
+        <div class="ministry">
+          <h2>THE 1936 PRESS OFFICE</h2>
+          <div class="po-row"><svg id="po-scope" class="po-scope" viewBox="0 0 90 80" aria-hidden="true"><g stroke="#2a1f3d" stroke-width="3" stroke-linejoin="round"><path fill="#6b4a2b" d="M40 44l-16 32M46 44l16 32"/><path fill="#c9a86a" d="M22 44L66 14l10 14-44 30z"/><path fill="#d3222a" d="M62 8q16-8 24 6t-6 22z"/></g></svg><p id="po-says" class="ledger"></p></div>
+          <b>Soup guestbook</b>
+          <ul id="po-book" class="po-book"></ul>
+        </div>
+      </div>
+      <div class="pair scope-pair" data-room="scope">
+        <button id="ps-go" class="portrait" type="button"><svg id="ps-art" class="ps-art" viewBox="0 0 90 80" aria-hidden="true"><g stroke="#2a1f3d" stroke-width="3" stroke-linejoin="round"><path fill="#6b4a2b" d="M40 44l-16 32M46 44l16 32"/><path fill="#c9a86a" d="M22 44L66 14l10 14-44 30z"/><path fill="#d3222a" d="M62 8q16-8 24 6t-6 22z"/></g></svg><span>Yank a district</span></button>
+        <div class="ministry">
+          <h2>THE 1749 PLUNGER OBSERVATORY</h2>
+          <div id="ps-town" class="ps-town" aria-hidden="true"><svg id="ps-plunger" class="ps-plunger" viewBox="0 0 44 120"><path stroke="#2a1f3d" stroke-width="2" fill="#c98b4a" d="M18 0h8v92h-8z"/><path fill="#d3222a" stroke="#2a1f3d" stroke-width="3" stroke-linejoin="round" d="M4 116q0-26 18-28 18 2 18 28z"/><g class="ps-cap" stroke="#2a1f3d" stroke-width="2"><path fill="#9fc6e8" d="M8 92q4-22 22-20 8 2 10 12-8-4-10 8z"/><circle cx="40" cy="86" r="4" fill="#fff"/></g></svg></div>
+          <p id="ps-says" class="ledger"></p>
+        </div>
+      </div>
+      <div class="pair eyelid-pair" data-room="eyelid">
+        <div class="portrait wait-clock"><svg viewBox="0 0 80 60" role="img" aria-label="A horse, looking at the sky"><path fill="#8a5a3c" stroke="#2a1f3d" stroke-width="3" stroke-linejoin="round" d="M10 58V30L24 12l4-10 6 10q20 4 34 22 6 10-4 14-14 2-22-8l-4 18z"/><circle cx="36" cy="24" r="4" fill="#fff"/><circle cx="37" cy="22" r="2"/></svg><span>One (1) Horse Weather Debate</span></div>
+        <div class="ministry">
+          <h2>GERALD’S EYELID</h2>
+          <button id="ey-tug" class="ey-eye" type="button" aria-label="Tug Gerald’s eyelid open"><i></i><canvas id="ey-lid" class="ey-lid" width="240" height="100"></canvas></button>
+          <label class="ey-lever">Lever <input id="ey-lever" type="range" min="0" max="100" value="0"></label>
+          <p id="ey-says" class="ledger"></p>
+          <p id="ey-invoice" class="stamp" hidden>RALAND INVOICE #3338. To: The Sky.</p>
+        </div>
+      </div>
+      <div class="pair ladle-pair" data-room="ladle">
+        <button id="sr-ladle" class="portrait" type="button"><svg viewBox="0 0 90 90" aria-hidden="true"><g stroke="#2a1f3d" stroke-width="3" stroke-linejoin="round"><path fill="#b9c3cc" d="M50 6h9v44h-9z"/><path fill="#c9d6e2" d="M14 48h50q0 30-25 30T14 48z"/><path fill="#e8862e" d="M14 48q25-10 50 0-25 8-50 0z"/><path class="sr-siren" fill="#d3222a" d="M44 8q0-8 11-8t11 8z"/></g></svg><span>It is 3:34 AM</span></button>
+        <div class="ministry">
+          <h2>OFFICE RESET LADLE</h2>
+          <p id="sr-says" class="ledger">WHAT SOUP?</p>
+          <p id="sr-bill" class="sr-bill" hidden></p>
+          <p>It BONGS every 779 seconds, or when poked.</p>
+        </div>
+      </div>
+      <div class="pair nap-pair" data-room="nap">
+        <button id="np-lump" class="portrait" type="button"><svg viewBox="0 0 90 70" aria-hidden="true"><g stroke="#2a1f3d" stroke-width="3" stroke-linejoin="round"><path fill="#f7efe0" d="M2 54h86v12H2z"/><path fill="#8a4fb0" d="M8 56q-4-40 34-40t40 40z"/><path fill="none" stroke="#ffe94d" stroke-width="4" d="M18 50q4-20 14-26M42 54V20M66 50q-4-20-12-26"/><path class="np-face" fill="#ffe9c9" d="M30 56q0-16 14-16t14 16z"/></g><path class="np-face" fill="none" stroke="#2a1f3d" stroke-width="2.5" stroke-linecap="round" d="M36 48q3 3 6 0M47 48q3 3 6 0"/></svg><span>Do not peek</span></button>
+        <div class="ministry">
+          <h2>NAP #599 v. EVERYBODY</h2>
+          <div class="np-row"><div id="np-stack" class="np-stack"><svg class="np-wig" viewBox="0 0 60 30" aria-hidden="true"><path fill="#fff" stroke="#2a1f3d" stroke-width="3" stroke-linejoin="round" d="M6 28Q2 4 30 3t24 25l-10-2V16H16v10z"/><circle cx="24" cy="23" r="2.5"/><circle cx="36" cy="23" r="2.5"/></svg></div><div id="np-votes" class="np-votes" role="img" aria-label="41 horses. 40 vote neigh."></div></div>
+          <p id="np-count" class="ledger"></p>
+          <button id="np-appeal" class="go np-go" type="button"></button>
+          <p id="np-says"></p>
         </div>
       </div>
       <div class="pair casino-pair" data-room="casino">
@@ -496,6 +546,7 @@
   <button id="toad" class="tf-toad" type="button"><span id="toad-load" class="tf-load"></span><svg viewBox="0 0 90 60" aria-hidden="true"><g stroke="#2a1f3d" stroke-width="3" stroke-linejoin="round"><path fill="#5f9e4a" d="M6 50Q4 22 28 20q2-14 14-10 6 4 8 0 14-4 14 10 22 4 20 30-8 8-39 8T6 50z"/><path fill="#c9e3a8" d="M24 46q21 12 42 0-4 10-21 10t-21-10z"/><circle cx="35" cy="16" r="6" fill="#fff"/><circle cx="57" cy="16" r="6" fill="#fff"/><path fill="none" d="M26 36q19 9 38 0"/></g><circle cx="36" cy="17" r="2.5"/><circle cx="56" cy="17" r="2.5"/></svg><b id="toad-says"></b><small id="toad-log"></small></button>
   <div id="train" class="tr-train" hidden><div></div><p id="train-horse" class="tr-horse" hidden></p></div>
   <button id="loose" class="gl-ball" type="button" hidden><span><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#8fd0ee" stroke="#2a1f3d" stroke-width="3"/><path fill="#5fa05a" stroke="#2a1f3d" stroke-width="2" d="M14 34q18-26 38-16-2 22-24 26zM56 52q26-12 32 6-10 26-26 20zM24 66q12-4 18 8-8 10-14 6z"/></svg></span><b id="loose-print"></b><em>NOT MY GLOBE</em></button>
+  <div id="ey-sky" class="ey-sky" aria-hidden="true" hidden></div>
   <p id="map-says" class="map-says" aria-hidden="true" hidden></p>
   <p id="usher" class="bulletin" hidden>THE OFFICE HAS JUST BEEN RESET. PLEASE DO NOT SIT ON THE HORSE. EVERYBODY MOVE ONE SEAT.</p>
   <button id="cloud" class="cloud" type="button" aria-label="Appeal against the rain" hidden><svg viewBox="0 0 64 50" aria-hidden="true"><path d="M18 36l-4 11M32 36l-4 11M46 36l-4 11" stroke="#3b82b8" stroke-width="4" stroke-linecap="round"/><path fill="#9a9da8" stroke="#2a1f3d" stroke-width="3" d="M14 36q-12-2-10-12 3-8 12-6 4-14 17-13 12 1 14 12 13-1 13 10-1 9-12 9z"/></svg></button>
@@ -721,6 +772,12 @@
   <script type="module" src="soupline.js"></script>
   <script type="module" src="invoicetrain.js"></script>
   <script type="module" src="globeloose.js"></script>
+  <script type="module" src="napappeal.js"></script>
+  <script type="module" src="plungerscope.js"></script>
+  <script type="module" src="eyelid.js"></script>
+  <script type="module" src="lunchpodium.js"></script>
+  <script type="module" src="soupreset.js"></script>
+  <script type="module" src="pressoffice.js"></script>
   <script type="module" src="main.js"></script>
 </body>
 </html>

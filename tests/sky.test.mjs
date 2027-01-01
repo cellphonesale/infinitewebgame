@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as N from '../public/napappeal.js';
+import * as P from '../public/plungerscope.js';
+import * as E from '../public/eyelid.js';
+import * as L from '../public/lunchpodium.js';
+import * as S from '../public/soupreset.js';
+import * as O from '../public/pressoffice.js';
+test('forty lost appeals make the stack a judge, and then the nap appeals him', () => { let s = N.bed(), n = 0; while (!N.presiding(s)) { s = N.appeal(s); n++; } assert.equal(n, 40); assert.equal(s.pillows, 480); assert.deepEqual(N.readNapCase(JSON.stringify(s)), s); assert.ok(!N.presiding(N.peek(s))); s = N.appeal(s); assert.deepEqual([s.pillows, s.judges], [0, 1]); assert.equal(N.peek(s).pillows, 0); assert.deepEqual(N.readNapCase('{"appeals":1,"pillows":999,"judges":0}'), N.bed()); });
+test('the plunger moves one district, never the crooked one again', () => { let s = P.fresh(); for (let i = 0; i < 60; i++) { const n = P.yank(s); assert.notEqual(n.crooked, s.crooked); s = n; } assert.match(P.report({ reports: 1, crooked: 'games' }), /#1105: GAMES moved\. GAMES denies it/); assert.deepEqual(P.readScope(JSON.stringify(s)), s); assert.deepEqual(P.readScope('{"reports":2,"crooked":"mars"}'), P.fresh()); });
+test('the eyelid has 3,338 lashes, three weathers, and shuts in 33.38 seconds', () => { const l = E.lashes(240, 100); assert.equal(l.length, 3338); assert.ok(l.flat().every(Number.isFinite)); assert.deepEqual([0, 50, 100].map(E.weather), ['HORSE DRIZZLE', 'SOUP FOG', 'STARING HAIL']); assert.equal(E.droop(100, 33380), 0); assert.ok(E.droop(100, 33000) > 0); assert.equal(E.tug(90), 100); assert.ok(E.refuses(new Date(2027, 0, 1, 3, 32)) && !E.refuses(new Date(2027, 0, 1, 15, 32))); });
+test('nine bites shut up 33 each and the tenth gets the last 16', () => { let s = L.readBites(null); const shut = []; for (let i = 0; i < 10; i++) { const n = L.feed(s); shut.push(L.yelling(s.bites) - L.yelling(n.bites)); s = n; } assert.deepEqual(shut, [...Array(9).fill(33), 16]); assert.deepEqual(s, { bites: 10, chewed: 1 }); assert.deepEqual(L.feed(s), { bites: 0, chewed: 1 }); assert.deepEqual(L.readBites('{"bites":11,"chewed":0}'), { bites: 0, chewed: 0 }); });
+test('three different buildings whisper, or fewer if there are fewer', () => { for (let i = 0; i < 30; i++) assert.equal(new Set(S.pick(['a', 'b', 'c', 'd', 'e'])).size, 3); assert.equal(S.pick(['a', 'b']).length, 2); assert.match(S.violation('HOLE', 1), /779 crumbs of SHAME/); });
+test('Gary Minestrone signs first and the soups unionize every 39', () => { assert.match(O.entry(1), /Gary Minestrone, age 239/); assert.equal(O.unions(38), 0); assert.equal(O.unions(78), 2); assert.equal(O.readPresses('12'), 12); assert.equal(O.readPresses('x'), 0); });
