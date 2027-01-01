@@ -335,6 +335,7 @@
         <div class="ministry">
           <svg viewBox="0 0 90 44" aria-hidden="true"><g stroke="#2a1f3d" stroke-width="2" stroke-linejoin="round"><path fill="#8a5a3c" d="M4 20h82v8H4zM10 28h22v15H10zM58 28h22v15H58z"/><path fill="#fff6e6" d="M14 15l16-3 14 3v5H14z"/><path fill="#a93a26" d="M62 14h12v6H62zM66 5h4v9h-4z"/></g></svg>
           <h2>Ministry of Lost Left Socks</h2>
+          <div id="rr-door" class="rr-door" hidden><button id="rr-door-go" type="button"></button><div id="rr-env" class="rr-pile"></div></div>
           <p id="ledger" class="ledger"></p>
           <p id="ministry-says"></p>
           <p id="stamp" class="stamp">FORM 130-F: NOT YOUR SOCK</p>
@@ -606,6 +607,7 @@
       <button id="co-work" class="co-work" type="button"><span id="co-boss"></span><b>Work</b></button></div>
     <div id="co-away" class="co-note" role="status" hidden><p></p><button type="button">Fine</button></div>
     <div id="co-memo" class="co-note co-memo" hidden><p><b>A memo from <span id="co-memo-from"></span></b></p><div><button type="button"></button><button type="button"></button></div></div>
+    <div id="rr-carbon" class="rr-carbon" hidden><div class="rr-lane"><button id="rr-ghost" type="button" aria-label="A Raland with a backwards stamp"></button></div><div id="rr-prints" class="rr-pile"></div></div>
     <div class="co-lots" role="group" aria-label="How many to hire"><button type="button" data-lot="1" aria-pressed="true">×1</button><button type="button" data-lot="10" aria-pressed="false">×10</button><button type="button" data-lot="max" aria-pressed="false">Max</button></div>
     <ol id="co-staff" class="st-list" aria-label="Staff who cause trouble" hidden></ol>
     <div class="co-roof" aria-hidden="true"></div>
@@ -800,7 +802,7 @@
   </dialog>
   <dialog id="parlour-room" class="onescreen play" aria-labelledby="pl-title"><h2 id="pl-title"></h2>
     <div id="pl-shelf" class="pl-shelf"></div>
-    <div id="pl-one" hidden><div class="pl-stage"><div id="pl-art" class="pl-art"></div><div id="pl-look" class="pl-look"></div></div><p id="pl-says" class="onescreen-says" aria-live="polite"></p><div id="pl-keys" class="pl-keys"></div></div>
+    <div id="pl-one" hidden><div class="pl-stage"><div id="pl-art" class="pl-art"></div><div id="pl-look" class="pl-look"></div></div><p id="pl-says" class="onescreen-says" aria-live="polite"></p><div id="pl-keys" class="pl-keys"></div><button id="rr-slips" class="go rr-slips" type="button" hidden></button></div>
     <div class="pl-exits"><button id="pl-back" class="plain" type="button">All the things</button><button id="pl-leave" class="plain" type="button">Leave</button></div></dialog>
   <dialog id="world-room" class="onescreen play" aria-labelledby="wl-title"><h2 id="wl-title"></h2><p id="wl-count"></p>
     <div id="wl-space"><div class="wl-orbit"><button id="wl-west" class="plain" type="button" aria-label="One country west">◀</button><div id="wl-ball" class="wl-ball"></div><button id="wl-east" class="plain" type="button" aria-label="One country east">▶</button></div><p id="wl-name" class="wl-name"></p><div class="pl-keys"><button id="wl-land" class="go" type="button"></button><button id="wl-spin" class="plain" type="button">Spin it hard</button></div></div>

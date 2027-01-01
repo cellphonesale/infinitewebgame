@@ -279,7 +279,7 @@ setupEyelid({ say, calm: unwell.quiet });
 setupLunchPodiums({ store, say, burp });
 setupSoupReset({ say, burp, calm: unwell.quiet });
 setupPressOffice({ store, say, burp, calm: unwell.quiet });
-let ballot = null;   // filled in once the court exists
+let rareOnes = null, ballot = null;   // filled in once the court exists
 setupButton362({ store, say, office, react: () => ballot?.react() ?? '' });
 setupToadFerry({ store, say, burp, office, calm: unwell.quiet });
 setupTurtle({ store, say, burp, office });
@@ -306,14 +306,14 @@ setupAtlas({ store, goTo: room => { tabs.show('home'); town.inside(false); distr
 const company = setupCompany({ store, say, tabs });
 setupMailroom({ store, say, burp, office, tabs, goTo: room => districts.goTo(room), filed: company.file });
 setupSuitcase({ store, say, company, tray: k => dispatchEvent(new CustomEvent('tray', { detail: k })) });
-setupRare({ store, say, burp, office, company, tabs, force: new URLSearchParams(location.search).get('rare') ?? '' });
+rareOnes = setupRare({ store, say, burp, office, company, tabs, calm: unwell.quiet, force: new URLSearchParams(location.search).get('rare') ?? '' });
 const loosened = setupLetGo({ store, say, beep, tabs });
 const spat = setupSpat({ store, say, burpLine, mark: town.mark, windows, company, office, goTo: districts.goTo, nameOf, swallowed: loosened.all, landed: loosened.add, settle: loosened.stop, loose: () => loosened.on });
 setupDepth({ store, say, burp, office, burpLine, calm: unwell.quiet, goTo: districts.goTo });
 ballot = setupBallot({ store, say, burp, office, company });
 const judge = setupJudge({ store, say, burp, office, nameOf });
 const wreck = setupAftermath({ judge, store, say, burp, goTo: districts.goTo, calm: unwell.quiet, office, company, burpLine });
-const pins = setupWires({ ready: id => spat.has(id) || wreck.has(id) || (id === 'vote' && ballot.has()), store, say, beep, calm: unwell.quiet, sourceName: id => (id.startsWith('floor:') ? floorName(Number(id.slice(6))) : 'Something'), artOf: id => PEOPLE[id]?.art ?? FACES[id] ?? { rare: rarePicture('wet'), suitcase: document.querySelector('#case-art svg')?.outerHTML, crumb: document.querySelector('.crumb svg')?.outerHTML, vote: FACES.neigh, b362: document.querySelector('#b362 svg').outerHTML }[id] ?? ART[{ globe: 'world', soup: 'things', goose: 'goose', alarm: 'alarm', socks: 'ministry', crash: 'map' }[id]], pay: company.crumb });
+const pins = setupWires({ ready: id => spat.has(id) || wreck.has(id) || (id === 'vote' && ballot.has()) || (/^rare-|^tidy$/.test(id) && !!rareOnes?.has(id)), store, say, beep, calm: unwell.quiet, sourceName: id => (id.startsWith('floor:') ? floorName(Number(id.slice(6))) : 'Something'), artOf: id => PEOPLE[id]?.art ?? FACES[id] ?? { rare: rarePicture('wet'), 'rare-copy': rarePicture('copy'), 'rare-late': rarePicture('late'), 'rare-back': rarePicture('back'), suitcase: document.querySelector('#case-art svg')?.outerHTML, crumb: document.querySelector('.crumb svg')?.outerHTML, vote: FACES.neigh, b362: document.querySelector('#b362 svg').outerHTML }[id] ?? ART[{ globe: 'world', soup: 'things', goose: 'goose', alarm: 'alarm', socks: 'ministry', crash: 'map' }[id]], pay: company.crumb });
 company.plug(pins);
 setInterval(() => { const h = Math.round(hum()), text = `${h > 2 ? `Hum ${h}%. ` : ''}${company.purse()} crumbs`; if (document.documentElement.dataset.hum !== String(h)) { document.documentElement.dataset.hum = h; document.documentElement.style.setProperty('--hum', h); } if ($('wire-purse').textContent !== text) $('wire-purse').textContent = text; }, 500);
 $('map-change').onclick = () => $('map-lever').click();
