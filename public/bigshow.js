@@ -4,10 +4,11 @@ let on = false;
 // You are in the middle of something: holding a wire, choosing what to pin, or reading the pins.
 let down = 0, tapped = 0;
 if (typeof addEventListener === 'function' && typeof document !== 'undefined') { const up = () => { down = 0; tapped = Date.now(); }; addEventListener('pointerdown', () => { down = Date.now(); }, true); for (const e of ['pointerup', 'pointercancel', 'blur']) addEventListener(e, up, true); }
-export const handsFull = () => document.body.classList.contains('wiring') || document.body.classList.contains('pinning') || document.getElementById('wire-panel')?.hidden === false;
+export const handsFull = () => document.body.classList.contains('wiring') || document.body.classList.contains('pinning') || document.body.classList.contains('squaring') || document.getElementById('wire-panel')?.hidden === false;
 // Something that covers the whole page also waits for your finger to come off it, and for three quiet seconds after that.
 export const QUIET_MS = 3000, settledDown = (now, d, t) => (!d || now - d > 20000) && now - t > QUIET_MS, interrupting = () => on || handsFull() || !settledDown(Date.now(), down, tapped);
-export const stage = calm => { if (on || handsFull() || calm() || document.hidden || document.querySelector('dialog[open]') || !document.body.classList.contains('browsing')) return false; on = true; return true; };
+// Most shows need the street. One that touches nothing, and can be pressed through, may happen anywhere.
+export const stage = (calm, anywhere = false) => { if (on || handsFull() || calm() || document.hidden || document.querySelector('dialog[open]') || !(anywhere || document.body.classList.contains('browsing'))) return false; on = true; return true; };
 export const curtain = () => { on = false; };
 export const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 // The page is very tall, so a tilt has to turn around what you are looking at, or the top slides off the side.
