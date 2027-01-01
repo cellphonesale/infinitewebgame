@@ -1,17 +1,18 @@
 // Left-handed mode. It mirrors the entire page, including the words. It does not help left-handed people.
 // While mirrored, the body scrolls instead of the window, which is what keeps the fixed things in place.
+import { overlaps, parlour } from './pile.js';
 export const scrolled = () => scrollY + document.body.scrollTop;
 export const scrollRoom = () => Math.max(1, document.documentElement.scrollHeight - innerHeight, document.body.scrollHeight - innerHeight);
 const PRAISE = ['LEFT-HANDED MODE', 'Are you left-handed?', 'Your left hand called', 'For lefties (untested)', 'TRY THE OTHER HAND'];
 const REGRET = ['RIGHT-HANDED MODE', 'Give me my hands back', 'This has not helped', 'I was never left-handed', 'PUT IT BACK'];
 export const offer = (on, n) => (on ? REGRET : PRAISE)[n % PRAISE.length];
 // Somewhere on screen, but never under the pointer, so nobody presses it by accident.
-export function spot(w, h, size, pointer, rnd = Math.random) {
+export function spot(w, h, size, pointer, rnd = Math.random, avoid = null) {
   let p;
-  for (let i = 0; i < 40; i++) {
+  for (let i = 0; i < 400; i++) {
     p = { x: 8 + rnd() * Math.max(0, w - size.w - 16), y: 8 + rnd() * Math.max(0, h - size.h - 90) };
     const dx = Math.max(p.x - pointer.x, 0, pointer.x - p.x - size.w), dy = Math.max(p.y - pointer.y, 0, pointer.y - p.y - size.h);
-    if (Math.hypot(dx, dy) > 70) break;
+    if (Math.hypot(dx, dy) > 70 && !overlaps({ ...p, ...size }, avoid)) break;
   }
   return p;
 }
@@ -23,7 +24,7 @@ export function setupLeftHand({ say }) {
   const appear = () => {
     clearTimeout(timer);
     button.textContent = offer(on, n++); button.hidden = false;
-    const at = spot(innerWidth, innerHeight, { w: button.offsetWidth, h: button.offsetHeight }, { x: on ? innerWidth - pointer.x : pointer.x, y: pointer.y });
+    const at = spot(innerWidth, innerHeight, { w: button.offsetWidth, h: button.offsetHeight }, { x: on ? innerWidth - pointer.x : pointer.x, y: pointer.y }, Math.random, parlour());
     button.style.left = `${at.x}px`; button.style.top = `${at.y}px`;
     // Once it is on, the way back never leaves the screen. It only moves.
     timer = setTimeout(on ? appear : vanish, 9000);

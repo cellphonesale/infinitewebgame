@@ -549,3 +549,26 @@ html.left-handed dialog:not(#quiet) { scale: -1 1; }
 .hatchling.staring svg { scale: 1.5; transform-origin: 0 100%; } .hatchling.staring .blink { animation: none; } .hatchling.leaving { transform: translateX(-260px); transition: transform 4s 1s ease-in; }
 .audit { position: fixed; left: 8px; bottom: 120px; z-index: 13; margin: 0; max-width: 170px; background: #fff; color: #b3161c; border: 2px dashed #b3161c; padding: 6px 9px; font: 700 .72rem/1.3 "Courier New", monospace; pointer-events: none; }
 .sedated :is(.hatchling, .blink) { animation: none; } @media (prefers-reduced-motion: reduce) { .blink { animation: none; } .hatchling.leaving { transition: none; } }
+
+/* --- the Pile: crooked, but never on top of itself or the puzzle ---------------- */
+.pile { position: fixed; right: 34px; bottom: 66px; z-index: 18; width: 222px; display: flex; flex-direction: column; gap: 6px; pointer-events: none; }
+.bulletin:not([hidden]) ~ .pile { bottom: 124px; }
+.pile-stack { display: flex; flex-direction: column; gap: 8px; max-height: 44dvh; overflow: hidden auto; padding: 8px 6px; }
+.pile-stack > * { position: static; flex: none; width: auto; max-width: none; margin: 0; pointer-events: auto; }
+.pile-stack > :nth-child(odd) { rotate: -2deg; } .pile-stack > :nth-child(even) { rotate: 1.8deg; margin-left: 12px; }
+.pile-stack :is(.forgiven, .audit, .towed) { font-size: .78rem; } .pile-stack .hatchling p { font-size: .8rem; max-width: none; } .pile-stack .sulk { font-size: .9rem; }
+.pile-stack .receipt { transform: none !important; font-size: 12px; }
+.squash { pointer-events: auto; min-height: 44px; padding: 6px 12px; background: #7a4a26; color: #fff3df; border: 3px solid var(--ink); border-radius: 16px 26px 14px 24px; font-weight: 700; font-size: .8rem; rotate: 1deg; }
+.squashed .pile-stack { gap: 2px; padding-block: 0; overflow: hidden; } .squashed .pile-stack > * { height: 9px !important; min-height: 0; padding-block: 0; overflow: hidden; animation: none; } .squashed .pile-stack > * > * { visibility: hidden; } .squashed .pile-stack > * { color: transparent; }
+@media (max-width: 760px) { .pile { left: 26px; right: auto; width: min(260px, calc(100vw - 76px)); } .pile-stack { max-height: 36dvh; } }
+
+.slip { background: #fff3df; color: #17121f; border: 3px solid var(--ink); border-radius: 6px 20px 8px 16px; padding: 8px 12px; font-size: .84rem; } .slip p { margin: 0 0 8px; } .slip .plain { min-height: 44px; width: 100%; font-size: .84rem; }
+.pile-stack > [data-seat]::before { content: attr(data-seat); display: block; grid-column: 1 / -1; flex: 0 0 100%; background: #17121f; color: #f2c230; font: 700 .74rem/1.25 system-ui, sans-serif; padding: 3px 7px; text-align: left; border-radius: 4px; margin-bottom: 4px; } .pile-stack > .receipt::before { flex: none; }
+.pile-stack .hatchling { flex-wrap: wrap; } .pile-stack .hatchling p { flex: 1 1 0; } .squashed .pile-stack > *::before { visibility: hidden; }
+.cloud { position: fixed; z-index: 15; width: 64px; height: 50px; padding: 0; background: none; border: 0; cursor: pointer; animation: drift 2s ease-in-out infinite alternate; } @keyframes drift { to { transform: translateX(6px); } }
+.damp { filter: saturate(.6) brightness(.86) hue-rotate(15deg); }
+.lake { position: fixed; left: 0; right: 0; bottom: 0; height: 19.16%; z-index: 11; pointer-events: none; background: #3b82b866; border-top: 6px solid #8fd0eecc; border-radius: 50% 50% 0 0 / 18px 26px 0 0; animation: lap 3s ease-in-out infinite alternate; } @keyframes lap { to { border-radius: 50% 50% 0 0 / 26px 14px 0 0; } }
+.scaffold { outline: 5px dashed #e0a92e; outline-offset: 5px; }
+.sedated :is(.cloud, .lake) { animation: none; } @media (prefers-reduced-motion: reduce) { .cloud, .lake { animation: none; } }
+
+.pile-stack { scrollbar-width: thin; padding-right: 12px; } .pile-stack #ticking { font-size: 1.3rem !important; }

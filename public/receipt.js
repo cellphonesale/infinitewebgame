@@ -18,6 +18,8 @@ export function setupReceipt({ store, say, burp }) {
   const show = text => {
     pet.hidden = fed === null;
     if (fed === null) return;
+    // No cursor to follow on a phone, so it joins the Pile.
+    if (matchMedia('(max-width: 760px)').matches && pet.parentElement !== $('pile-stack')) $('pile-stack').append(pet);
     pet.style.height = `${lengthCm(fed) / 4}cm`;
     $('receipt-size').textContent = `${lengthCm(fed)} cm`;
     if (text) $('receipt-says').textContent = text;
