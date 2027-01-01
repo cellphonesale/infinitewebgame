@@ -19,6 +19,14 @@ import { setupStare } from './stare.js';
 import { setupHole } from './hole.js';
 import { setupSuitcase } from './suitcase.js';
 import { setupDeposit } from './deposit.js';
+import { makePurse } from './purse.js';
+import { GAMES, setupLobby } from './casino.js';
+import { arcadeGames, burpWord } from './arcade.js';
+import { setupRepo } from './repo.js';
+import { setupUnlock } from './unlock.js';
+import { setupOdometer } from './odometer.js';
+import { setupBulge } from './bulge.js';
+import { setupCrumb } from './crumb.js';
 import { setupFriday } from './friday.js';
 import { organAt, ORGANS } from './gut.js';
 
@@ -106,6 +114,37 @@ setupSuitcase({ store, say });
 const unwell = setupUnwell({ store, say, pictures: THINGS.map(t => t.svg) });
 const organ = () => organAt(scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight));
 const corner = setupFriday({ store, organ });
+
+// --- burps, casinos and things that grow -------------------------------
+let burps = Number(store.get('burps')) || 0;
+function burp(size = 1, quietly = false) {
+  if ($('quiet').open) return;   // never in the quiet room
+  store.set('burps', ++burps);
+  const el = document.createElement('b'), host = document.querySelector('dialog[open]') ?? document.body;   // dialogs cover the page, so burp inside them
+  el.className = 'burp'; el.textContent = burpWord(size); el.style.left = `${5 + Math.random() * 50}%`; el.style.top = `${12 + Math.random() * 55}vh`;
+  el.style.fontSize = `${Math.min(5, 1 + size * 0.35)}rem`;
+  if (!quietly && !document.body.classList.contains('sedated')) { host.append(el); setTimeout(() => el.remove(), 1400); }
+  if (!$('sound').checked) return;
+  audio ??= new AudioContext(); audio.resume();
+  const t = audio.currentTime, d = 0.25 + Math.min(1.4, size * 0.13), o = audio.createOscillator(), wob = audio.createOscillator(), depth = audio.createGain(), low = audio.createBiquadFilter(), g = audio.createGain();
+  o.type = 'sawtooth'; o.frequency.setValueAtTime(120, t); o.frequency.linearRampToValueAtTime(58, t + d);
+  wob.frequency.value = 23; depth.gain.value = 22; wob.connect(depth).connect(o.frequency);
+  low.type = 'lowpass'; low.frequency.setValueAtTime(700, t); low.frequency.linearRampToValueAtTime(260, t + d);
+  g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(0.16, t + 0.03); g.gain.exponentialRampToValueAtTime(0.001, t + d);
+  o.connect(low).connect(g).connect(audio.destination); o.start(t); wob.start(t); o.stop(t + d); wob.stop(t + d);
+}
+const arcade = arcadeGames({ store, burpTotal: () => burps });
+const lobby = setupLobby({ purse: makePurse(store), say, burp, poop: unwell.deposit });
+lobby.add('casino', { name: 'CASINO DE LA POO', hello: 'Welcome. Everything here is a game and nothing here is money. Pick a table.', games: [...GAMES, { ...arcade[0], after: 3 }], bets: true });
+lobby.add('arcade', { name: 'THE ARCADE', hello: 'LOL. XD. Pick a machine.', games: arcade });
+$('enter-casino').onclick = () => lobby.enter('casino');
+$('enter-arcade').onclick = () => lobby.enter('arcade');
+setupRepo({ store, say });
+setupOdometer({ store, say, burp });
+setupBulge({ store, say, burp });
+const crumbs = setupCrumb({ store, say, burp });
+const growth = setupUnlock({ store });
+setInterval(() => { if (!document.hidden && !document.querySelector('dialog[open]')) burp(1 + Math.floor(Math.random() * 7)); }, 13000);
 setupDeposit({ store, say, section: () => ORGANS.indexOf(organ()) });
 const formOpen = () => !!document.querySelector('dialog[open]');   // the clock waits while you fill things in
 const socks = setupSocks({ store, say, furniture: () => items.filter(i => !i.guest) });
@@ -339,19 +378,22 @@ function arrive() {
   const twig = `<p>The Main Branch has grown a twig. It has ${twigs}.</p>`;
   const who = `<div class="who">${drawGuest(guest)}</div>`;
   lodgers.push(guest);
+  burp(3);
+  crumbs.arrive(round);
+  const grown = growth.arrive(), news = grown ? `<p><strong>Something has grown further down: ${grown}.</strong></p>` : '';
   if (composure > 0) {
     const cups = n => `${n} ${n === 1 ? 'cup' : 'cups'}`;
     const note = wrong.length ? `You lose ${cups(before - composure)} of composure.`
       : composure > before ? 'The room is perfect. You regain 1 cup of composure.' : 'The room is perfect. You remain completely composed.';
     return card(`${who}<h2 id="card-title">It was ${guest.says}.</h2><p>${guest.line}</p>${list}<p>${note}</p>
-      <p>${guest.label} lives here now.${round === 0 ? ' Lodgers count as furniture, and they wander.' : ''}</p>${twig}`,
+      <p>${guest.label} lives here now.${round === 0 ? ' Lodgers count as furniture, and they wander.' : ''}</p>${news}${twig}`,
       titleFor(round + 1), () => { round++; startRound(); });
   }
   const hosted = round + 1;
   if (hosted > best) { best = hosted; store.set('best', best); }
   card(`${who}<h2 id="card-title">It was ${guest.says}, and you have lost your composure.</h2>${list}
     <p>${guest.label} will be doing the hosting from now on. You have been asked to wait outside, far away, and then approach slowly.</p>
-    <p><strong>You let in ${hosted}.</strong> Your most is ${best}.</p>${twig}`,
+    <p><strong>You let in ${hosted}.</strong> Your most is ${best}.</p>${news}${twig}`,
     'You are coming.', () => { round = 0; composure = MAX; lodgers = []; corner.reset(); startRound(); });
 }
 

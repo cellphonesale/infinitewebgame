@@ -11,6 +11,7 @@ export const EPISODES = [
   { id: 'adrift', says: 'THE PAGE IS ON ITS LUNCH BREAK' },
   { id: 'jelly', says: 'THE PAGE HAS BEEN JELLY THE WHOLE TIME' },
   { id: 'cramp', says: 'THE PAGE HAS A CRAMP. IT WILL PASS. SO WILL YOU' },
+  { id: 'rain', says: 'POOP RAIN. BRING A HAT. LOL. XD' },
   { id: 'flush', says: 'THE WEBSITE HAS BEEN FLUSHED', ms: 4600 },
 ];
 export const EPISODE_MS = 8000, GAP_MS = 22000;
@@ -158,7 +159,9 @@ export function setupUnwell({ store, say, pictures }) {
       setTimeout(() => el.remove(), EPISODE_MS - 300);
     }
   };
+  let later = [];
   const stop = () => {
+    later.forEach(clearTimeout); later = [];
     if (!current) return;
     body.classList.remove('episode', `episode-${current.id}`);
     $('bulletin').hidden = true; $('episode').disabled = false;
@@ -174,6 +177,7 @@ export function setupUnwell({ store, say, pictures }) {
     $('bulletin').textContent = episode.says; $('bulletin').hidden = false; $('episode').disabled = true;
     say(episode.says);
     if (episode.id === 'parade') parade();
+    if (episode.id === 'rain') for (let i = 0; i < 45; i++) later.push(setTimeout(() => { if (!document.getElementById('quiet').open) gut.deposit(Math.random() * innerWidth, 0); }, i * 150));
   };
   const gut = setupGut({ store, say, isSedated: () => sedated, flushPage: () => start(EPISODES.find(e => e.id === 'flush')) });
   const sedate = yes => {
@@ -226,5 +230,5 @@ export function setupUnwell({ store, say, pictures }) {
       note.append(w, ' ');
     }
   };
-  return { title };
+  return { title, deposit: (x, y) => { if (!sedated && !document.getElementById('quiet').open) gut.deposit(x, y); } };
 }

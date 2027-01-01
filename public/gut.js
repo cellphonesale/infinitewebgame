@@ -2,7 +2,7 @@
 const INK = '#2a1f3d';
 export const ORGANS = ['THE MOUTH', 'THE THROAT', 'THE STOMACH', 'THE SMALL INTESTINE', 'THE LARGE INTESTINE', 'THE EXIT'];
 export const organAt = depth => ORGANS[Math.min(ORGANS.length - 1, Math.max(0, Math.floor(depth * ORGANS.length)))];
-export const FULL = 90;
+export const FULL = 150;
 export const savedCount = raw => { const n = Number(raw); return raw != null && Number.isSafeInteger(n) && n > 0 ? n : 0; };
 
 const BROWNS = ['#7a4a26', '#8f5a2c', '#65391c', '#a06a35', '#7d5530'];
@@ -23,7 +23,7 @@ export function settle(heights, wanted, reach = 2) {
   return best;
 }
 
-const MUTTERS = ['hold on', 'I should not have eaten the header', 'that one had corn', 'urp', 'do NOT look at the wallpaper', 'who put a ham in here', 'I am 70% website', 'this is normal', 'something is coming. I can feel it', 'I had a button for lunch', 'please stop clicking my insides', 'my doctor is a duck', 'excuse me', 'is it hot in here or is it bile', 'I can taste your cursor', 'the font is repeating on me', 'I was a normal page once', 'do not tell the other tabs'];
+const MUTTERS = ['hold on', 'I should not have eaten the header', 'that one had corn', 'urp', 'do NOT look at the wallpaper', 'who put a ham in here', 'I am 70% website', 'this is normal', 'something is coming. I can feel it', 'I had a button for lunch', 'please stop clicking my insides', 'my doctor is a duck', 'excuse me', 'is it hot in here or is it bile', 'I can taste your cursor', 'the font is repeating on me', 'I was a normal page once', 'do not tell the other tabs', 'LOL', 'XD', 'more', 'one more thing', 'I have been mined', 'hit me. no, the card', 'there is a turd with WINGS in here'];
 
 export function setupGut({ store, say, flushPage, isSedated }) {
   const $ = id => document.getElementById(id), body = document.body;
@@ -69,7 +69,7 @@ export function setupGut({ store, say, flushPage, isSedated }) {
 
   addEventListener('pointerdown', e => { if (!isSedated() && !e.target.closest?.('#flush, #big-flush, #sedate, #quiet, #quiet-door')) deposit(e.clientX, e.clientY); }, { passive: true });
   // It also does this on its own.
-  setInterval(() => { if (!document.hidden && !isSedated() && !$('quiet').open && pile.length < FULL / 2 && !body.classList.contains('episode-flush')) deposit(Math.random() * innerWidth, innerHeight * 0.4); }, 7000);
+  setInterval(() => { if (!document.hidden && !isSedated() && !$('quiet').open && pile.length < FULL * 0.7 && !body.classList.contains('episode-flush')) deposit(Math.random() * innerWidth, innerHeight * 0.4); }, 4000);
   setInterval(() => {
     if (document.hidden || isSedated() || document.querySelector('dialog[open]')) return;
     if (!mutterDeck.length) mutterDeck = [...MUTTERS].sort(() => Math.random() - 0.5);
@@ -84,5 +84,5 @@ export function setupGut({ store, say, flushPage, isSedated }) {
   const where = () => { const text = `YOU ARE IN ${organAt(depth())}`; if ($('organ').textContent !== text) $('organ').textContent = text; };
   addEventListener('scroll', where, { passive: true }); addEventListener('resize', where);
   where(); tally();
-  return { depth, hide: () => { pile.forEach(el => el.remove()); pile = []; heights = []; $('mutter').hidden = true; tally(); } };
+  return { depth, deposit, hide: () => { pile.forEach(el => el.remove()); pile = []; heights = []; $('mutter').hidden = true; tally(); } };
 }

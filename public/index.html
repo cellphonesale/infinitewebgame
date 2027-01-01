@@ -55,7 +55,34 @@
       </div>
     </section>
     <section class="shelf" aria-label="Fixtures of the parlour">
-      <div class="pair">
+      <div class="pair casino-pair" data-room="casino">
+        <button id="enter-casino" class="portrait" type="button"><span class="door-icon" aria-hidden="true">🎰</span><span>ENTER</span></button>
+        <div class="ministry">
+          <h2>CASINO DE LA POO</h2>
+          <p>Opens at 1:33 AM policy time. It is always 1:33 AM. Blackjack, coin flip, higher or lower, crash, slots, roulette, dice, horses, Plopko, a wheel, scratch cards and rock paper poop.</p>
+          <p id="purse-door" class="ledger"></p>
+        </div>
+      </div>
+      <div class="pair repo-pair" data-room="repo">
+        <button id="pay-sock" class="portrait" type="button">
+          <svg viewBox="0 0 90 74" aria-hidden="true"><g stroke="#2a1f3d" stroke-width="2.5" stroke-linejoin="round"><path fill="#a93a26" d="M6 26h78v44H6z"/><path fill="#f2c230" d="M2 10h86v16H2z"/><path fill="#2a1f3d" d="M34 40h22v30H34z"/><path fill="#fff6e6" d="M14 38h12v12H14zM64 38h12v12H64z"/></g><text x="45" y="22" text-anchor="middle" font-size="11" font-weight="700" fill="#2a1f3d">SOCKS</text></svg>
+          <span>PAY ONE SOCK</span>
+        </button>
+        <div class="ministry">
+          <h2>The Sock Casino</h2>
+          <p id="repo-debt" class="ledger"></p>
+          <p id="repo-says"></p>
+        </div>
+        <svg id="horse-leg" class="horse-leg" viewBox="0 0 40 110" aria-hidden="true" hidden><g stroke="#2a1f3d" stroke-width="3" stroke-linejoin="round"><path fill="#8a5a3c" d="M12 0h18l-3 74H15z"/><path fill="#fff6e6" d="M13 58h16v28H7q-5-12 6-14z"/><path stroke="#a93a26" stroke-width="5" d="M14 65h14"/><path fill="#2a1f3d" d="M5 86h25v12H3z"/></g></svg>
+      </div>
+      <div class="pair arcade-pair" data-room="arcade">
+        <button id="enter-arcade" class="portrait" type="button"><span class="door-icon" aria-hidden="true">🕹️</span><span>ENTER</span></button>
+        <div class="ministry">
+          <h2>The Arcade. LOL. XD.</h2>
+          <p>Flappy Turd. Minecrap. The Burp Machine. A keynote by Steve Crumbs, who has one more thing.</p>
+        </div>
+      </div>
+      <div class="pair" data-room="ministry">
         <button id="portrait" class="portrait" type="button" aria-label="Portrait of a door. Accepts one horse.">
           <svg viewBox="0 0 48 60" aria-hidden="true"><g stroke="#2a1f3d" stroke-width="2" stroke-linejoin="round"><path fill="#f4b942" d="M2 2h44v56H2z"/><path fill="#a9d3d0" d="M8 8h32v44H8z"/><path fill="#8a5a3c" d="M15 16h18v36H15z"/><circle cx="29" cy="35" r="1.3" fill="#2a1f3d"/></g></svg>
           <span>Accepts one (1) horse</span>
@@ -69,7 +96,7 @@
           <p id="stamp" class="stamp">FORM 130-F: NOT YOUR SOCK</p>
         </div>
       </div>
-      <div class="pair">
+      <div class="pair" data-room="stairs" data-grow="1" data-name="the Stairwell audit" hidden>
         <button id="stairs" class="portrait" type="button">
           <span id="stairs-art" class="stairs-art"></span>
           <span>Recall a stair</span>
@@ -80,7 +107,7 @@
           <p id="stairs-says"></p>
         </div>
       </div>
-      <div class="pair">
+      <div class="pair" data-room="ducks" data-grow="2" data-name="the Office of Gravity" hidden>
         <button id="bell" class="portrait" type="button">
           <svg viewBox="0 0 90 60" aria-hidden="true"><g stroke="#2a1f3d" stroke-width="2" stroke-linejoin="round"><path fill="#d9a93c" d="M12 46a33 30 0 0166 0z"/><path fill="#2a1f3d" d="M6 46h78v7H6z"/><path fill="#d9a93c" d="M41 8h8v8h-8z"/></g></svg>
           <span>Ring for gravity</span>
@@ -92,7 +119,7 @@
           <p id="duck-ledger" class="duck-ledger"></p>
         </div>
       </div>
-      <div class="pair">
+      <div class="pair" data-room="plaza" data-grow="3" data-name="Future Consel Plaza" hidden>
         <button id="buzzer" class="portrait" type="button">
           <svg viewBox="0 0 60 60" aria-hidden="true"><g stroke="#2a1f3d" stroke-width="2"><path fill="#d9a93c" d="M8 4h44v52H8z"/><circle cx="30" cy="26" r="13" fill="#fff6e6"/><circle cx="30" cy="26" r="7" fill="#a93a26"/><path d="M18 47h24"/></g></svg>
           <span>Buzz a lawyer</span>
@@ -104,7 +131,7 @@
           <div class="actions"><button id="apologise" class="plain" type="button" hidden>Apologise early</button><button id="deny" class="plain" type="button" hidden>Deny in advance</button><button id="pay" class="plain" type="button" hidden>Pay the invoice</button></div>
         </div>
       </div>
-      <div class="pair">
+      <div class="pair" data-room="signin" data-grow="4" data-name="the Dept. of Still Being Signed In" hidden>
         <button id="sign-out" class="portrait sign-out" type="button">SIGN OUT</button>
         <div class="ministry">
           <h2>Dept. of Still Being Signed In</h2>
@@ -112,7 +139,7 @@
           <p id="signin-says"></p>
         </div>
       </div>
-      <div class="pair">
+      <div class="pair" data-room="alarm" data-grow="5" data-name="the 1:18 alarm" hidden>
         <button id="snooze" class="portrait" type="button">
           <svg viewBox="0 0 70 74" aria-hidden="true"><g stroke="#2a1f3d" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path fill="#a93a26" d="M8 20a11 11 0 0118-12zM62 20A11 11 0 0044 8z"/><path d="M18 62l-7 9M52 62l7 9"/><circle cx="35" cy="40" r="27" fill="#d9a93c"/><circle cx="35" cy="40" r="20" fill="#fff6e6"/><path fill="none" d="M35 40l5.7 -7.0M35 40l14.3 4.6"/></g></svg>
           <span>SNOOZE</span>
@@ -123,7 +150,7 @@
           <p id="alarm-says"></p>
         </div>
       </div>
-      <div class="pair warning-pair">
+      <div class="pair warning-pair" data-room="warning" data-grow="6" data-name="the Final Warning Desk" hidden>
         <div class="portrait">
           <svg viewBox="0 0 90 70" aria-hidden="true"><g stroke="#2a1f3d" stroke-width="2.5" stroke-linejoin="round"><path fill="#a93a26" d="M5 34h80v9H5zM11 43h22v24H11zM57 43h22v24H57z"/><path fill="#fff6e6" d="M12 27h34v7H12z"/><path fill="#2a1f3d" d="M58 26h20v8H58zM65 10h6v16h-6z"/><circle cx="68" cy="9" r="5" fill="#a93a26"/></g></svg>
           <span>Please do not test the desk</span>
@@ -136,7 +163,7 @@
           <div class="actions"><button id="bet-final" class="plain" type="button">Truly final</button><button id="bet-not" class="plain" type="button">Not</button></div>
         </div>
       </div>
-      <div class="pair bazaar-pair">
+      <div class="pair bazaar-pair" data-room="bazaar" data-grow="7" data-name="the Wobbling Bazaar" hidden>
         <button id="haggle" class="portrait" type="button">
           <svg id="stall" viewBox="0 0 90 84" aria-hidden="true"><g stroke="#2a1f3d" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M11 22v56M79 22v56"/><circle cx="45" cy="42" r="10" fill="#9fd08a"/><circle cx="41" cy="41" r="1.500"/><circle cx="49" cy="41" r="1.500"/><path fill="none" d="M41 46q4 3 8 0"/><path fill="#8a5a3c" d="M6 56h78v22H6z"/><path fill="#e0a95a" d="M62 55l2-5 5-1 3 6z"/><path fill="#a93a26" d="M6 8h13v16q-6.5 8-13 0z"/><path fill="#fff6e6" d="M19 8h13v16q-6.5 8-13 0z"/><path fill="#a93a26" d="M32 8h13v16q-6.5 8-13 0z"/><path fill="#fff6e6" d="M45 8h13v16q-6.5 8-13 0z"/><path fill="#a93a26" d="M58 8h13v16q-6.5 8-13 0z"/><path fill="#fff6e6" d="M71 8h13v16q-6.5 8-13 0z"/></g></svg>
           <span>Haggle</span>
@@ -148,7 +175,7 @@
           <p id="receipt" class="stamp" hidden>RECEIPT No. 3903: ONE CRUMB</p>
         </div>
       </div>
-      <div class="pair booth-pair">
+      <div class="pair booth-pair" data-room="booth" data-grow="8" data-name="the Staring Booth" hidden>
         <button id="repay" class="portrait" type="button">
           <svg id="booth" viewBox="0 0 110 80" aria-hidden="true"><g stroke="#2a1f3d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><g class="ball"><path fill="#fff6e6" d="M4 42Q55-16 106 42 55 98 4 42z"/><circle cx="55" cy="41" r="21" fill="#4f9d8b"/><circle class="pupil" cx="55" cy="41" r="9" fill="#2a1f3d"/><circle cx="48" cy="34" r="4" fill="#fff" stroke="none"/></g><path class="lash" fill="none" d="M4 42q51 30 102 0M20 52l-6 9M55 58v11M90 52l6 9"/><g class="sweat" fill="#8fd0ee" stroke-width="2"><path d="M14 8q-7 11 0 14 8-3 0-14zM97 4q-7 11 0 14 8-3 0-14zM84 62q-6 10 0 13 7-3 0-13z"/></g></g></svg>
           <span>REPAY STARE (hold)</span>
@@ -160,7 +187,7 @@
           <p id="iou" class="stamp" hidden></p>
         </div>
       </div>
-      <div class="pair hole-pair">
+      <div class="pair hole-pair" data-room="hole" data-grow="9" data-name="a hole" hidden>
         <button id="feed" class="portrait" type="button">
           <span id="hole-art" class="hole-art"></span>
           <span>FEED CRUMB</span>
@@ -171,7 +198,7 @@
           <p id="hole-says"></p>
         </div>
       </div>
-      <div class="pair deposit-pair">
+      <div class="pair deposit-pair" data-room="deposit" data-grow="10" data-name="the Night Deposit" hidden>
         <div class="portrait">
           <svg viewBox="0 0 90 74" aria-hidden="true"><g stroke="#2a1f3d" stroke-width="2.5" stroke-linejoin="round"><path fill="#e0a95a" d="M45 3l40 20H5z"/><path fill="#fff6e6" d="M12 23h66v40H12z"/><path fill="#a8704a" d="M18 27h9v32h-9zM63 27h9v32h-9z"/><path fill="#2a1f3d" d="M34 38h22v8H34z"/><path fill="#8a5a3c" d="M5 63h80v8H5z"/></g></svg>
           <span>Policy 542</span>
@@ -183,7 +210,30 @@
           <button id="slip" class="slip" type="button" hidden>HELD UNTIL 1:18. STILL BEING PROCESSED.</button>
         </div>
       </div>
-      <div class="pair quiet-pair">
+      <div class="pair meter-pair" data-room="meter" data-grow="13" data-name="a burp odometer" hidden>
+        <button id="brap" class="portrait" type="button"><span id="meter" class="meter"></span><span>BRAP</span></button>
+        <div class="ministry">
+          <h2>The Burp Odometer</h2>
+          <svg id="meter-crumb" class="meter-crumb" viewBox="0 0 60 44" aria-hidden="true"><g stroke="#2a1f3d" stroke-width="2.5" stroke-linejoin="round"><path fill="#d99a52" d="M8 26q-4-14 12-18 16-8 28 2 12 8 4 20-10 14-28 11Q10 40 8 26z"/><g class="open"><circle cx="30" cy="23" r="10" fill="#fff6e6"/><circle cx="30" cy="23" r="4" fill="#2a1f3d"/></g><path class="closed" fill="none" d="M20 23q10 8 20 0"/></g></svg>
+          <p id="meter-says"></p>
+          <p id="certificate" class="stamp" hidden>CERTIFIED: ACTING BURP OF FRIDAY, 1:59 AM</p>
+        </div>
+      </div>
+      <div class="pair bulge-pair" data-room="bulge" data-grow="14" data-name="a picture with something behind it" hidden>
+        <button id="shove" class="portrait" type="button">
+          <svg viewBox="0 0 120 90" aria-hidden="true"><g stroke="#2a1f3d" stroke-width="2.5" stroke-linejoin="round"><path fill="#d9a93c" d="M2 2h116v86H2z"/><path fill="#a9d3d0" d="M12 12h96v66H12z"/><path fill="#5fa05a" d="M12 58q26-18 50-4t46-6v30H12z"/><circle cx="90" cy="26" r="7" fill="#f4b942"/><g id="lump"><ellipse class="lump-body" rx="15" ry="12" fill="#8fbf9f"/><path fill="none" d="M-6-2h2M4-2h2M-4 4q4 3 8 0"/></g><g id="burst" hidden><path fill="#fff6e6" d="M60 14l9 13 16-5-4 15 17 7-16 8 5 16-17-4-10 14-9-14-17 4 5-16-16-8 17-7-4-15 15 5z"/><path fill="none" d="M52 40h3M66 40h3M52 52q8 7 16 0"/></g></g></svg>
+          <span>SHOVE</span>
+        </button>
+        <div class="ministry">
+          <h2>The Swallowed Sign-In</h2>
+          <p id="bulge-count" class="ledger"></p>
+          <p id="bulge-says"></p>
+          <p id="soggy" class="soggy"></p>
+          <button id="sign-x" class="plain" type="button" hidden>Sign with an X</button>
+        </div>
+      </div>
+      <p id="growing" class="growing"></p>
+      <div class="pair quiet-pair" data-room="quiet">
         <button id="quiet-door" class="portrait" type="button">
           <svg viewBox="0 0 48 60" aria-hidden="true"><path fill="#fff" stroke="#3b4a4a" stroke-width="2" d="M8 4h32v52H8z"/><circle cx="33" cy="31" r="2" fill="#3b4a4a"/></svg>
           <span>Go in</span>
@@ -194,6 +244,12 @@
         </div>
       </div>
     </section>
+    <section class="crumbs-loose" aria-label="Crumbs at large">
+      <p id="crumb-sign" class="crumb-sign"></p>
+      <div id="crumb-row" class="crumb-row"></div>
+      <p id="crumb-says"></p>
+      <p id="crumb-over" class="ledger"></p>
+    </section>
     <section class="exit">
       <h2>The exit</h2>
       <svg viewBox="0 0 180 190" aria-hidden="true"><g stroke="#2a1f3d" stroke-width="4" stroke-linejoin="round"><path fill="#fff" d="M48 6h84v66H48zM40 2h100v14H40zM64 128h52l10 56H54z"/><path fill="#fff" d="M20 84h140q0 56-70 56T20 84z"/><ellipse cx="90" cy="84" rx="74" ry="18" fill="#a9d3d0"/><ellipse cx="90" cy="86" rx="50" ry="9" fill="#5b3a1e"/><circle cx="72" cy="40" r="9" fill="#fff6e6"/><circle cx="108" cy="40" r="9" fill="#fff6e6"/><circle cx="74" cy="43" r="3.5" fill="#2a1f3d"/><circle cx="106" cy="43" r="3.5" fill="#2a1f3d"/></g></svg>
@@ -201,7 +257,7 @@
       <p id="deposits" class="plaque"></p>
       <button id="big-flush" type="button">FLUSH THE WEBSITE</button>
     </section>
-    <section class="luggage" aria-label="A suitcase">
+    <section class="luggage" aria-label="A suitcase" data-grow="11" data-name="a suitcase, at the very bottom" hidden>
       <button id="latch" type="button" aria-label="Press the latch"><span id="case-art"></span></button>
       <div>
         <p id="case-count" class="plaque"></p>
@@ -212,12 +268,14 @@
   </main>
   <p id="bulletin" class="bulletin" aria-hidden="true" hidden></p>
   <div class="nurse"><button id="episode" type="button">Have an episode</button><button id="sedate" type="button">Sedate the page</button><button id="flush" type="button">FLUSH <span id="gut-gauge"></span></button></div>
-  <details id="friday" class="friday-corner">
+  <details id="friday" class="friday-corner" data-grow="12" data-name="a corner where it is always Friday" hidden>
     <summary aria-label="Corner clock and complaints"><span>FRI <b id="corner-time">1:51</b> AM</span> <span id="complaint-count" class="complaint-count"></span></summary>
     <div><strong>Complaints from rooms you left</strong><ol id="complaints"></ol><button id="room-sorry" class="plain" type="button">APOLOGISE TO ROOM</button></div>
   </details>
-  <div id="stowaways" class="stowaways" aria-hidden="true"></div>
+  <div id="stowaways" class="stowaways" aria-hidden="true" data-grow="10" hidden></div>
   <aside id="hoof" class="hoof" aria-hidden="true" hidden><strong id="hoof-head"></strong><ol id="hoof-shelf"></ol></aside>
+  <p id="iou-edge" class="iou-edge" aria-hidden="true"></p>
+  <div id="burps" aria-hidden="true"></div>
   <p id="organ" class="organ" aria-hidden="true"></p>
   <p id="mutter" class="mutter" aria-hidden="true" hidden></p>
   <p id="live" class="sr" role="status"></p>
@@ -229,6 +287,16 @@
     <button id="release" class="go" type="button">This is a horse</button>
     <div class="actions"><button id="draw-it" class="plain" type="button">Draw it for me</button><button id="rub-out" class="plain" type="button">Rub it out</button><button id="keep" class="plain" type="button">No horse</button></div>
   </div></dialog>
+  <dialog id="lobby" aria-labelledby="lobby-name">
+    <div class="lobby-top"><button id="lobby-back" class="plain" type="button" hidden>Back</button><h2 id="lobby-name"></h2><b id="purse" class="purse"></b><button id="lobby-leave" class="plain" type="button">Leave</button></div>
+    <p id="lobby-says" class="lobby-says"></p>
+    <div id="lobby-bet" class="lobby-bet"><label>Bet <select id="stake"><option value="1">1 sock</option><option value="5" selected>5 socks</option><option value="10">10 socks</option><option value="50">50 socks</option><option value="250">250 socks</option><option value="all">All of them</option></select></label>
+      <label id="boss" hidden>👁️ Pit boss: <input id="double" type="checkbox" checked> double it</label></div>
+    <button id="loan" class="go" type="button" hidden>Borrow 2,682 socks (Policy 2682)</button>
+    <div id="lobby-stage"></div>
+    <div id="felt" class="felt" aria-hidden="true"></div>
+    <p class="lobby-small">Socks are pretend. They cannot be bought and are worth nothing.</p>
+  </dialog>
   <dialog id="quiet" aria-labelledby="quiet-title">
     <h2 id="quiet-title">The quiet room</h2>
     <p class="quiet-help">If you might hurt yourself, or you feel unsafe, please contact someone now. In the US, call or text <a href="tel:988">988</a>. Anywhere else, <a href="https://findahelpline.com" target="_blank" rel="noopener noreferrer">findahelpline.com</a> lists free lines by country. In an emergency, call your local emergency number.</p>
@@ -272,6 +340,11 @@
   <script type="module" src="hole.js"></script>
   <script type="module" src="suitcase.js"></script>
   <script type="module" src="deposit.js"></script>
+  <script type="module" src="casino.js"></script>
+  <script type="module" src="repo.js"></script>
+  <script type="module" src="odometer.js"></script>
+  <script type="module" src="bulge.js"></script>
+  <script type="module" src="crumb.js"></script>
   <script type="module" src="main.js"></script>
 </body>
 </html>
