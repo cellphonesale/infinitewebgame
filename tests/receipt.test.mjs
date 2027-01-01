@@ -12,3 +12,5 @@ test('the sticker finds the nearest button', () => {
 });
 
 test('the sign gives way to anything it must not cover', async () => { const { blocked } = await import('../public/receipt.js'), r = (left, top, right, bottom) => ({ left, top, right, bottom }); assert.ok(blocked(r(0, 50, 100, 120), [r(0, 0, 400, 60)])); assert.ok(!blocked(r(0, 61, 100, 120), [r(0, 0, 400, 60)])); assert.ok(!blocked(r(0, 0, 9, 9), [])); });
+
+test('both hungry signs obey the same list', async () => { const { NEVER } = await import('../public/receipt.js'), { readFileSync } = await import('node:fs'); for (const x of ['.tally-pair', '.wait-row', '#districts', '.quiet-pair', 'dialog']) assert.ok(NEVER.includes(x)); for (const f of ['receipt', 'dependent']) assert.match(readFileSync(new URL(`../public/${f}.js`, import.meta.url), 'utf8'), /closest\(`?\$?\{?NEVER/); });
