@@ -1,6 +1,6 @@
 import { DISTRICTS } from './districts.js';
 import { NAMES } from './visits.js';
-import { send } from './hooks.js';
+import { send, sulking } from './hooks.js';
 import { PLACE, SCAR, picture } from './rare.js';
 import { POKES, POKE_NAMES, isPoke, generation, garble, charge, deliver, hear, book, readPokes, mailboxArt, ECHO, RAIN, cageArt } from './pokes.js';
 // The map itself. All of town stands on one tongue, and the tongue belongs to the map. Five places on it do not behave.
@@ -61,6 +61,7 @@ export function setupAtlas({ store, goTo, say, calm }) {
   let tint = {}, told = { active: [], scars: {} }; const turns = {};
   const mark = () => {
     tint = {}; for (const [room, b] of made) { const k = told.active.find(x => PLACE[x] === room); if ((b.dataset.mess ?? '') === (k ?? '')) continue; b.querySelector('.at-mess')?.remove(); if (!k) { delete b.dataset.mess; continue; } b.dataset.mess = k; const i = document.createElement('i'); i.className = 'at-mess'; i.innerHTML = picture(k); b.querySelector('.at-art').append(i); }
+    for (const [room, b] of made) b.classList.toggle('at-sulk', sulking.has(b.dataset.mess));
     for (const [k, c] of [['late', '#e2402c'], ['fri', '#bfeaff']]) if (told.active.includes(k)) tint[home(PLACE[k])] = c;
     for (const key of box.querySelectorAll('.at-key')) { const all = Object.keys(told.scars).filter(k => home(PLACE[k]) === key.dataset.district); key.disabled = !all.length; const name = DISTRICTS.find(d => d.id === key.dataset.district).name; key.querySelector('.at-scars').innerHTML = all.map(k => picture(k)).join(''); key.setAttribute('aria-label', all.length ? `${name}. Something happened here.` : name); }
     draw();
@@ -97,6 +98,6 @@ export function setupAtlas({ store, goTo, say, calm }) {
   addEventListener('resize', soon); addEventListener('mapchange', () => { seed++; down = seed % DOWNS.length; soon(); }); box.addEventListener('pointerdown', () => { pressing = true; }); for (const up of ['pointerup', 'pointercancel']) addEventListener(up, () => { pressing = false; }); new ResizeObserver(() => { if (land.clientWidth && land.clientWidth !== wide) soon(); }).observe(land); new MutationObserver(ms => { if (ms.some(m => m.target.matches('[data-room]'))) soon(); }).observe(shelf, { attributes: true, attributeFilter: ['hidden'], subtree: true });
   new IntersectionObserver(e => { seen = e.at(-1).isIntersecting; box.classList.toggle('at-away', !seen); }).observe(box);
   setInterval(() => { if (!seen || document.hidden || document.querySelector('dialog[open]')) return; seconds++; if (stopped > 0) { stopped--; return; } if (!still.matches && !calm()) { spin++; clocks(); } else clocks(39, 108); if (seconds % DOWN_S === 0 && !still.matches && !calm() && !pressing && !places.querySelector(':hover, :focus-visible')) tip(); if (seconds % JOLT_S === 0 && !at('alarm').hidden) jolt(); if (seconds % DROP_S === 4) drop(); }, 1000);
-  clocks(39, 108); draw(); addEventListener('messes', e => { told = e.detail; mark(); });
+  clocks(39, 108); draw(); addEventListener('messes', e => { told = e.detail; mark(); }); addEventListener('sulks', mark);
   return { jolt, drop, tip };
 }

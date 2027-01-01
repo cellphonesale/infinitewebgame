@@ -1,5 +1,7 @@
 // The one place where features tell each other things. send('name') from anywhere; listen for "idle" from anywhere.
 // Everything that happens also makes the town hum, and the hum changes everything else: pay, prices, lights and speed.
+// Who has given up on you, by kind, with their name. Kept by the post office, and read by the company, the map and the pins.
+export const sulking = new Map();
 export const FADE_S = 45, GIVE = 9;
 export const louder = (h, same) => Math.min(100, h + (same ? GIVE / 3 : GIVE)), fade = (h, s) => Math.max(0, h * 0.5 ** (s / FADE_S));
 let level = 0, at = 0, last = '';

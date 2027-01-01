@@ -1,5 +1,5 @@
 import { pick, rnd } from './endless.js';
-import { send, shared } from './hooks.js';
+import { send, shared, sulking } from './hooks.js';
 import { find, pathOf } from './wires.js';
 import { draw, KINDS, kindName } from './mailroom.js';
 import { drawCase } from './suitcase.js';
@@ -156,8 +156,15 @@ export function setupRare({ store, say, burp, office, company, tabs, calm = () =
   const melt = why => { const next = thaw(s); if (next === s) return ''; save(next); burp(1); const t = `${why} The Friday Raland has thawed. Catch it in the sky above the Raland Post Office.`; tell(t); return t; };
   addEventListener('fivepasttwo', () => melt('The clock says 2:05.')); $('rr-clock').onclick = () => { if (!melt('You pressed Friday, 2:05.')) say('It is Friday, 2:05. It has always been Friday, 2:05.'); send('fivepast'); };
   // What you wrote back to a complaint changes its mess, wherever that is.
-  addEventListener('answered', e => { const { kind, nice } = e.detail, was = s[MESS[kind][0]]; save(answered(s, kind, nice)); if (was && !s[MESS[kind][0]]) tidied(kind); });
+  addEventListener('answered', e => { const { kind, nice } = e.detail, was = s[MESS[kind][0]]; save(answered(s, kind, nice)); if (was && !s[MESS[kind][0]] && !s[HID[kind]]) tidied(kind); else stir(kind); });
+  // Giving up, and making up, are two more things a pin can fire on.
+  for (const e of ['gaveup', 'madeup', 'noticed']) addEventListener(e, x => stir(x.detail)); addEventListener('sulks', () => dispatchEvent(new CustomEvent('rarely')));
+  // A wire into one of them presses it. A wire into one that is sulking is answered, in a way.
+  const AT = { soup: ['soup'], fern: ['fern'], portrait: ['gate', 'back'], trombone: ['horn'], clock: ['fri'], cabinet: ['file', 'late'] }, PILE = { 'rr-prints': 'copy', 'rr-carbon': 'copy', 'rr-env': 'back', 'rr-door': 'back', 'rr-notes': 'horn', 'rr-mins': 'fri', 'rr-cards': 'file', 'rr-slips': 'late', 'rr-spills': 'soup', 'rr-leaves': 'fern', 'rr-tinies': 'gate' };
+  addEventListener('wirehit', e => { const d = e.detail, p = d.el.closest(Object.keys(PILE).map(x => `#${x}`).join()), k = p && PILE[p.id]; if (p && !d.press) { const b = p.matches('button') ? p : p.querySelector('.rr-pile button, button'); if (b && s[MESS[k][0]]) { b.click(); d.words = word; } } const sour = (p ? [k] : AT[d.thing] ?? []).find(x => sulking.has(x)); if (sour && !d.words) d.words = `${sulking.get(sour).toUpperCase()} TURNED ITS BACK ON THE WIRE.`; });
   addEventListener('duplicate', () => save({ ...s, slips: Math.min(SLIPS, s.slips + 1) }));
+  // From the middle of a sentence, straight to what it mentions.
+  addEventListener('mention', e => { const [how, where] = e.detail.to.split(':'); if (how === 'thing') visit.thing(where); else if (how === 'room') visit.room(where); else if (how === 'tab') visit.company(); else return; stir(e.detail.kind); if (how === 'room') setTimeout(() => document.querySelector(`.shelf [data-room="${where}"]`)?.scrollIntoView({ block: 'center', behavior: 'instant' }), 350); });
   // From the map, straight to the mess.
   const SPOT = { copy: ['rr-carbon', () => visit.company()], late: ['rr-slips', () => visit.thing('cabinet')], back: ['rr-door', () => visit.room('ministry')], horn: ['rr-notes', () => visit.thing('trombone')], fri: ['rr-mins', () => visit.room('waitroom')], file: ['rr-cards', () => visit.thing('cabinet')], soup: ['rr-spills', () => visit.room('ladle')], fern: ['rr-leaves', () => visit.thing('fern')], gate: ['rr-tinies', () => visit.room('stairs')] };
   // While one is hiding, its door on the map leads to where it hides.
@@ -176,5 +183,5 @@ export function setupRare({ store, say, burp, office, company, tabs, calm = () =
   addEventListener('wirehit', e => { if (e.detail.el.closest('#rr-fly') && s.out) { $('rr-fly').click(); e.detail.words = word; } else if (e.detail.el.closest('#rr-wring') && s.wet) { $('rr-wring').click(); e.detail.words = word; } });
   shared('rare', raw => { s = readRare(raw); word = ''; draw_(); });
   if (force) s = bring(s, force); draw_(); if (!s.lock) dispatchEvent(new CustomEvent('giveback'));   // if the two ever disagree, you get your things back
-  return { bring: key => save(bring(s, key)), out: () => s.out, has: id => (id === 'tidy' ? TRICKS.some(k => s.scars[k]) : !!s.got[id.slice(5)] || s.out === id.slice(5) || active(s, id.slice(5))), state: id => (id === 'tidy' ? `Scars: ${TRICKS.reduce((a, k) => a + (s.scars[k] ?? 0), 0)}. Messes: ${TRICKS.filter(k => active(s, k)).length}.` : state(s, id.slice(5))) };
+  return { bring: key => save(bring(s, key)), out: () => s.out, has: id => (id === 'tidy' ? TRICKS.some(k => s.scars[k]) : !!s.got[id.slice(5)] || s.out === id.slice(5) || active(s, id.slice(5))), state: id => (id === 'tidy' ? `Scars: ${TRICKS.reduce((a, k) => a + (s.scars[k] ?? 0), 0)}. Messes: ${TRICKS.filter(k => active(s, k)).length}.` : state(s, id.slice(5)) + (sulking.has(id.slice(5)) ? ' Sulking.' : '')) };
 }

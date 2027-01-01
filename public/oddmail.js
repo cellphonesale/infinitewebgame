@@ -2,11 +2,12 @@ import { combine, critter, pick, rnd } from './endless.js';
 // Three kinds of email that do not hand over an invoice the usual way. They have their own numbers, so no older email changes its sender.
 export const ODD = 1e12, isOdd = id => id >= ODD;
 export const KIND = ['wedding', 'early', 'away'];
-export const RULE = { wedding: 'The invoice is under the last reply.', early: 'It is already PAID. Feed the machine any Raland to un-pay it.', away: 'Reading this cost you one Raland. You may dispute it, with yourself.', moan: 'It wants an answer. It will act on it.' };
+export const RULE = { wedding: 'The invoice is under the last reply.', early: 'It is already PAID. Feed the machine any Raland to un-pay it.', away: 'Reading this cost you one Raland. You may dispute it, with yourself.', moan: 'It wants an answer. It will act on it.', grudge: 'It gave up on you. This is the bill.' };
 const TEXT = { wedding: ['You are invited. So is everybody. Please reply to all.', '诚邀您参加婚礼。也邀请了所有人。请回复全部。'], early: ['Here is your invoice. It is for a day that has not happened.', '这是您的发票。那一天还没到。'], away: ['I am out of the office. I am also you. This reply costs one Raland.', '我不在办公室。我就是你。本回复收费一只拉兰。'] };
 const LOVE = ['a Ladder', 'Two Coats', 'the Photocopier', 'a Very Tall Lunch', 'Gerald’s Umbrella', 'Fog', 'a Filing Cabinet', 'the Other Fog', 'a Borrowed Duke'], ALSO = ['a Bell', 'Some Gravel', 'the Lift', 'an Unpaid Trumpet', 'Her Own Echo', 'Window 9', 'the Last Biscuit'], SPOT = ['Chair', 'Coat', 'Bottom Drawer', 'Other Desk', 'Spoon', 'Shoes', 'Lunch', 'Stapler'];
 // Complaints from the Ralands that misbehave. Each one is about its own mess, and what you answer changes the mess.
-export const MOAN = 2e12, MOANERS = ['copy', 'late', 'back', 'horn', 'fri', 'file', 'soup', 'fern', 'gate'], isMoan = id => id >= MOAN, moaner = id => MOANERS[(id - MOAN) % 10];
+export const BILL = 3e12, isBill = id => id >= BILL, biller = id => MOANERS[(id - BILL) % 10];
+export const MOAN = 2e12, MOANERS = ['copy', 'late', 'back', 'horn', 'fri', 'file', 'soup', 'fern', 'gate'], isMoan = id => id >= MOAN && id < BILL, moaner = id => MOANERS[(id - MOAN) % 10];
 const MOANS = {
   copy: ['Carbon Copy Raland', 'Your floors are ruining my prints. I ask you to stop walking. My copy asks the same, slightly later.', '你的地板弄坏了我的印子。', 'Your prints are very fine prints.', 'Your stamp is the wrong way round.', 'Thank you. I have wiped one myself. My copy wiped it again.', 'I have shown this to my copy. We have both stepped on your floor.'],
   late: ['Overdue Raland', 'You left me in the sky. I counted. I have enclosed my feelings as slips.', '你让我等了很久。我数过了。', 'Sorry. You were worth the wait.', 'I was busy. I am still busy.', 'Apology received, late. I have torn up one slip.', 'Noted. I have added one slip, for tone.'],
@@ -32,7 +33,20 @@ export const followUp = (s, kind) => { const ids = s.inbox.filter(i => isMoan(i)
 // One answer each. Afterwards it can only be put away.
 export const answerMoan = (s, nice) => (on(s, 'moan') && !at(s).said ? put(s, { said: nice ? 'nice' : 'rude' }) : s);
 export const putAway = s => (on(s, 'moan') && at(s).said ? { ...s, open: null, inbox: s.inbox.filter(i => i !== s.open), odds: Object.fromEntries(Object.entries(s.odds).filter(([k]) => Number(k) !== s.open)), done: Object.fromEntries(Object.entries(s.done).filter(([k]) => Number(k) !== s.open)) } : s);
+// What it costs to let one give up. The invoice is made the usual way, in the machine, and it is in its own name.
+const BILLS = {
+  copy: ['one (1) feeling, and one (1) copy of it', 'You let my letter go cold. I have billed you for it once. Look for a second one. There is not one. I checked twice.', '我的信凉了。请付款。'],
+  late: ['waiting, by the minute, including this one', 'I waited for an answer. Waiting is what I do, but I do not do it free.', '等待是要收费的。'],
+  back: ['return postage, both ways', 'I sent you a complaint. I then had to send it back to myself. I live a long way from myself.', '来回的邮费，请付。'],
+  horn: ['one note, unheard', 'I complained in B flat and nobody came. That was the good note. I only had one.', '我吹了最好的音，没有人来。'],
+  fri: ['one minute of your silence, at 2:05', 'You did not write back. The minute is ruined. I will need a new one.', '那一分钟坏了。请赔我一分钟。'],
+  file: ['storage of one grudge, top drawer', 'I am keeping this grudge for you. It is large. It needs its own drawer.', '我替你存着这份怨气。'],
+  soup: ['soup, and the damage to soup', 'I asked for one spoon. No spoon came. The soup has gone quiet. I am billing for the soup.', '没有勺子来。请付汤钱。'],
+  fern: ['being looked at, and then not being looked at', 'You read my letter as a leaf would. That is my job. Please pay the leaf.', '请付叶子的工钱。'],
+  gate: ['one (1) horse that did not come', 'I left the door open for a horse. Do you know what it costs to heat a portrait?', '我一直开着门等那匹马。'],
+};
 export function oddEmail(id) {
+  if (isBill(id)) { const k = biller(id), [what, en, zh] = BILLS[k]; return { id, from: `${MOANS[k][0]}: ${what}`, twist: 'grudge', en, zh, want: 0, kind: k }; }
   if (isMoan(id)) return moanEmail(id);
   const n = id - ODD, twist = KIND[n % 3], lap = Math.floor(n / 3), [en, zh] = TEXT[twist];
   const from = twist === 'wedding' ? (lap ? `Reply-All Wedding of ${combine(lap, [LOVE, ALSO], p => p.join(' and '), l => `, ${l + 1}th Try`)}` : 'Reply-All Wedding') : twist === 'early' ? (lap ? `The Invoice That Is ${(lap + 1).toLocaleString('en')} Days Early` : 'The Invoice That Is Early') : lap ? `Out of Office, From Your ${combine(lap - 1, [SPOT], p => p[0], l => `, Floor ${l + 1}`)}` : 'Out of Office, From Your Desk';
