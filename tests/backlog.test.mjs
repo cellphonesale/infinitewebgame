@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as B from '../public/button362.js';
+import * as F from '../public/toadferry.js';
+import * as U from '../public/turtle.js';
+import * as S from '../public/soupline.js';
+import * as R from '../public/invoicetrain.js';
+import * as G from '../public/globeloose.js';
+const times = (n, f, s) => { for (let i = 0; i < n; i++) s = f(s); return s; };
+test('Button 362 bills every seventh shift and paying it all gets it promoted up to Horse', () => { let s = times(14, B.cover, B.nap()); assert.equal(s.unpaid, 2); assert.equal(B.money(2), '27.48'); assert.equal(B.due(s), 28n); assert.equal(B.promote(B.nap()).rank, 0); s = B.promote(s); assert.deepEqual([s.rank, s.unpaid], [1, 0]); for (let i = 0; i < 5; i++) s = B.promote(times(7, B.cover, s)); assert.equal(B.RANKS[s.rank], 'Horse'); assert.deepEqual(B.readNap(JSON.stringify(s)), s); assert.deepEqual(B.readNap('{"rank":9}'), B.nap()); });
+test('the fifteenth sock is six grams over and sinks the Toad once', () => { let s = times(14, F.stow, F.ashore()); assert.ok(!F.over(s)); s = F.stow(s); assert.equal(F.grams(s), 885); assert.equal(s.sinkings, 1); assert.equal(F.stow(s), s); assert.deepEqual(F.bail(s), { socks: 0, sinkings: 1 }); assert.ok(F.union(new Date(2027, 0, 1, 2, 59)) && !F.union(new Date(2027, 0, 1, 14, 59))); assert.deepEqual(F.readFerry('{"socks":15,"sinkings":0}'), F.ashore()); });
+test('six districts is too much turtle, every Gary is worse, and praise fixes it', () => { let s = times(5, U.visit, U.fresh()); assert.ok(!U.relief(s)); assert.equal(U.help(s), s); s = U.visit(s); assert.equal(U.weight(s), 2682); assert.ok(U.relief(s)); let gain = 0; for (let i = 0; i < U.MOST; i++) { const n = U.help(s), g = U.weight(n) - U.weight(s); assert.ok(g > gain); gain = g; s = n; } assert.equal(U.help(s), s); assert.deepEqual(U.readTurtle(JSON.stringify(s)), s); assert.equal(U.weight(U.praise(s)), 0); });
+test('2-4-1-2 forgets, soup stops at twelve, and 24 is empty', () => { let t = '', done; for (const k of '92412') ({ typed: t, done } = S.press(t, k)); assert.ok(done); assert.ok(!S.press('24', '1').done); let s = times(20, S.miss, S.full()); assert.equal(s.soup, 12); assert.ok(!S.certified(times(23, S.forget, s)) && S.certified(times(24, S.forget, s))); assert.deepEqual(S.readSoup('{"forgot":1,"soup":13}'), S.full()); });
+test('each boxcar takes one stamp', () => { let d = []; for (const c of [0, 0, 3, 9, -1]) d = R.stamp(d, c); assert.deepEqual(d, [0, 3]); assert.equal(R.readReceipts('4'), 4); assert.equal(R.readReceipts('x'), 0); });
+test('the globe grows 33.05% and turns round, and the shredder pays 2.38 times', () => { let g = { dir: 1, size: 100, turns: 0 }; g = G.turn(g); assert.deepEqual([g.dir, g.size], [-1, 133.05]); assert.equal(times(20, G.turn, g).turns, G.TURNS); assert.match(G.invoice('hole'), /HOLE.*BEING ROLLED, 3,305 RALANDS/); assert.match(G.invoice('busy'), /7,865\.9/); assert.ok(G.touches(50, 50, 20, { left: 60, right: 90, top: 40, bottom: 60 })); assert.ok(!G.touches(50, 50, 20, { left: 80, right: 90, top: 40, bottom: 60 })); });

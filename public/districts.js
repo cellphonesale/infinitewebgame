@@ -25,6 +25,7 @@ export function setupDistricts({ store }) {
     });
   };
   const go = (id, top) => {
+    if (id !== now) dispatchEvent(new Event('districtchange'));
     now = id; fresh.delete(id); store.set('district', id); show(); dispatchEvent(new Event('resize')); tabs[DISTRICTS.findIndex(d => d.id === id)].scrollIntoView({ block: 'nearest', inline: 'center' });
     // Changing district halfway down a long one would otherwise leave you at the bottom of a short one.
     if (top && bar.getBoundingClientRect().top <= 1) shelf.scrollIntoView({ block: 'start' });
@@ -33,6 +34,7 @@ export function setupDistricts({ store }) {
   // Once you are looking at rooms, the puzzle lets go of the top of a phone screen.
   const browse = () => document.body.classList.toggle('browsing', shelf.getBoundingClientRect().top < innerHeight * 0.5);
   addEventListener('scroll', browse, { passive: true, capture: true }); addEventListener('resize', browse);
+  addEventListener('tired', e => tabs[0].classList.toggle('tt-help', e.detail));
   show(); browse();
   return { goTo: room => { const i = districtOf(room); if (i < 0) return; go(DISTRICTS[i].id); const el = at(room); el.scrollIntoView({ block: 'start' }); el.classList.add('here'); setTimeout(() => el.classList.remove('here'), 2500); } };
 }

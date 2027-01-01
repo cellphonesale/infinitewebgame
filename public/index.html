@@ -65,6 +65,7 @@
           <div id="copies" class="copies"></div>
           <p>It changes after every visitor, when you pull the lever, or when you press M.</p>
           <p>Bingus lives here, at 0 North 0 East. <span id="utah-state"></span> <button id="utah-out" class="plain" type="button"></button></p>
+          <div class="tt-strip"><button id="turtle" class="tt-him" type="button" aria-label="The Load-Bearing Turtle. Hold to say good turtle."><svg viewBox="0 0 120 64" aria-hidden="true"><g stroke="#2a1f3d" stroke-width="3" stroke-linejoin="round"><path fill="#6fae5a" d="M16 42h16v20H16zM76 42h16v20H76z"/><path fill="#6fae5a" d="M92 22h24v20H92z"/><path fill="#8a5a3c" d="M10 30h86v16H10zM22 16h62v14H22zM36 6h34v10H36z"/><path fill="none" d="M38 16v14M66 16v14M26 30v16M54 30v16M80 30v16"/></g><path class="tt-eye" fill="#2a1f3d" d="M105 27h5v6h-5z"/></svg></button><div><b id="turtle-says"></b><p id="turtle-under"></p><button id="turtle-gary" class="plain tt-gary" type="button" hidden></button></div></div>
           <button id="map-home" class="plain" type="button" hidden>Put the map back</button>
         </div>
       </div>
@@ -109,6 +110,8 @@
           <h2>NOBODY BUILT THIS GLOBE</h2>
           <p id="nobody-says" class="ledger"></p>
           <p>Buildings you have never visited walk toward it in their sleep. A click wakes them.</p>
+          <p id="globe-rolled"></p>
+          <button id="globe-out" class="plain" type="button">Leave the gate open</button>
         </div>
       </div>
       <div class="pair busy-pair" data-room="busy">
@@ -125,7 +128,8 @@
         <div class="ministry">
           <h2>RALAND INVOICE OFFICE 3905</h2>
           <p id="pocket" class="ledger"></p>
-          <div class="drift"><button id="drifter" class="drifter" type="button" aria-label="Catch a drifting Raland"><svg viewBox="0 0 80 64" aria-hidden="true"><g stroke="#2a1f3d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path fill="#9fd37a" d="M6 52Q2 20 34 14q36-4 40 26 2 14-8 16H14z"/><path fill="none" d="M22 34q6 5 12 0M46 34q6 5 12 0M34 44q6 4 12 0"/><path fill="#fff" d="M50 46h22v14H50z"/><path fill="none" stroke-width="2" d="M50 46l11 8 11-8"/></g></svg></button></div>
+          <div class="b3-row"><div class="drift"><button id="drifter" class="drifter" type="button" aria-label="Catch a drifting Raland"><svg viewBox="0 0 80 64" aria-hidden="true"><g stroke="#2a1f3d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path fill="#9fd37a" d="M6 52Q2 20 34 14q36-4 40 26 2 14-8 16H14z"/><path fill="none" d="M22 34q6 5 12 0M46 34q6 5 12 0M34 44q6 4 12 0"/><path fill="#fff" d="M50 46h22v14H50z"/><path fill="none" stroke-width="2" d="M50 46l11 8 11-8"/></g></svg></button></div>
+          <div class="b3-bed"><button id="b362" class="b3-button" type="button" aria-label="Button 362, resting. Poke it."><svg viewBox="0 0 130 70" aria-hidden="true"><g stroke="#2a1f3d" stroke-width="3" stroke-linejoin="round"><path fill="#f7efe0" d="M4 40h122v26H4z"/><path fill="#9fc6e8" d="M20 30q0-20 45-20t45 20v22H20z"/><path fill="none" stroke="#fff" d="M34 16v35M50 12v39M66 11v40M82 12v39M98 17v34"/><path fill="#ffe9c9" d="M34 24q0-16 31-16t31 16-31 14-31-14z"/><path fill="none" stroke-linecap="round" d="M48 23q5 4 10 0M58 31q7 3 14 0"/><path class="b3-shut" fill="none" stroke-linecap="round" d="M72 23q5 4 10 0"/><path fill="#d96a8a" d="M40 12Q50-4 84 6q16 4 18 16-10-6-20-8-22-6-42-2z"/></g><circle class="b3-eye" cx="77" cy="22" r="4"/><path class="b3-ears" fill="#8a5a3c" stroke="#2a1f3d" stroke-width="2.5" d="M44 12l2-12 8 9zM76 9l8-9 2 12z"/></svg></button><div><b id="b362-rank"></b><p id="b362-says"></p><button id="b362-pay" class="plain" type="button" hidden></button></div></div></div>
           <div id="washing" class="washing" hidden></div>
           <p id="washing-says"></p>
           <p id="solvency" class="solvency" hidden><b>CERTIFICATE OF FOOT SOLVENCY</b>The bearer owns eight left socks and owes nobody a right one. Signed, the Toad.</p>
@@ -144,6 +148,8 @@
           <p id="spa-guests" class="ledger"></p>
           <p id="spa-says">Click a building once. Leave it alone. It will know.</p>
           <p id="spa-count"></p>
+          <p id="train-says"></p>
+          <button id="train-flag" class="plain" type="button">Flag down the train</button>
         </div>
       </div>
       <div class="pair drain-pair" data-room="drain">
@@ -487,6 +493,9 @@
   <div id="tide" class="tide" aria-hidden="true" hidden><div id="tide-names"></div></div>
   <div id="blanket" class="blanket" hidden><button id="kick" class="go" type="button">KICK IT OFF</button></div>
   <p id="utah-says" class="map-says utah-says" aria-hidden="true" hidden>SORRY. BINGUS ROLLED OVER.</p>
+  <button id="toad" class="tf-toad" type="button"><span id="toad-load" class="tf-load"></span><svg viewBox="0 0 90 60" aria-hidden="true"><g stroke="#2a1f3d" stroke-width="3" stroke-linejoin="round"><path fill="#5f9e4a" d="M6 50Q4 22 28 20q2-14 14-10 6 4 8 0 14-4 14 10 22 4 20 30-8 8-39 8T6 50z"/><path fill="#c9e3a8" d="M24 46q21 12 42 0-4 10-21 10t-21-10z"/><circle cx="35" cy="16" r="6" fill="#fff"/><circle cx="57" cy="16" r="6" fill="#fff"/><path fill="none" d="M26 36q19 9 38 0"/></g><circle cx="36" cy="17" r="2.5"/><circle cx="56" cy="17" r="2.5"/></svg><b id="toad-says"></b><small id="toad-log"></small></button>
+  <div id="train" class="tr-train" hidden><div></div><p id="train-horse" class="tr-horse" hidden></p></div>
+  <button id="loose" class="gl-ball" type="button" hidden><span><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#8fd0ee" stroke="#2a1f3d" stroke-width="3"/><path fill="#5fa05a" stroke="#2a1f3d" stroke-width="2" d="M14 34q18-26 38-16-2 22-24 26zM56 52q26-12 32 6-10 26-26 20zM24 66q12-4 18 8-8 10-14 6z"/></svg></span><b id="loose-print"></b><em>NOT MY GLOBE</em></button>
   <p id="map-says" class="map-says" aria-hidden="true" hidden></p>
   <p id="usher" class="bulletin" hidden>THE OFFICE HAS JUST BEEN RESET. PLEASE DO NOT SIT ON THE HORSE. EVERYBODY MOVE ONE SEAT.</p>
   <button id="cloud" class="cloud" type="button" aria-label="Appeal against the rain" hidden><svg viewBox="0 0 64 50" aria-hidden="true"><path d="M18 36l-4 11M32 36l-4 11M46 36l-4 11" stroke="#3b82b8" stroke-width="4" stroke-linecap="round"/><path fill="#9a9da8" stroke="#2a1f3d" stroke-width="3" d="M14 36q-12-2-10-12 3-8 12-6 4-14 17-13 12 1 14 12 13-1 13 10-1 9-12 9z"/></svg></button>
@@ -512,6 +521,7 @@
       <div id="crumb-radio" class="slip"><b>1158 AM CRUMB</b><p id="forecast" class="shout"></p><p id="tide-level"></p><button id="radio" class="plain" type="button"></button></div>
       <div id="phonein" class="slip"><b>RADIO CRUMB PHONE-IN: IS THE MAP A MAP?</b><p id="pi-caller" class="shout"></p><p id="pi-lines"></p><button id="pi-go" class="plain" type="button" hidden>Take me there</button><button id="pi-answer" class="plain" type="button">ANSWER</button><button id="pi-hang" class="plain" type="button">HANG UP</button></div>
       <div id="suits" class="slip" hidden><b>BUILDINGS v. BUILDINGS</b><p id="suits-says"></p><ul id="grudges" class="wool-list"></ul></div>
+      <div id="soupline" class="slip" hidden><b>555-BURP HOTLINE</b><p id="sl-says" class="shout"></p><div id="sl-keys" class="sl-keys" hidden><button type="button" data-key="1">1</button><button type="button" data-key="2">2</button><button type="button" data-key="3">3</button><button type="button" data-key="4">4</button><button type="button" data-key="5">5</button><button type="button" data-key="6">6</button></div><p id="sl-count"></p><p id="sl-form" class="framed" hidden>CERTIFIED EMPTY. Form 2412-B. Friday, 3:27 AM. Signed, a ladle.</p></div>
       <div id="court-slip" class="slip" hidden><p>Snooze Court is in night session. All globes must attend.</p><button id="court-open" class="plain" type="button">Enter Snooze Court</button></div>
       <p id="jar" class="slip" hidden><span id="jar-says"></span></p>
       <div id="hearing" class="slip" hidden><p id="hearing-says"></p><button id="rule" class="plain" type="button"></button></div>
@@ -705,6 +715,12 @@
   <script type="module" src="districts.js"></script>
   <script type="module" src="shredder238.js"></script>
   <script type="module" src="bathbill.js"></script>
+  <script type="module" src="button362.js"></script>
+  <script type="module" src="toadferry.js"></script>
+  <script type="module" src="turtle.js"></script>
+  <script type="module" src="soupline.js"></script>
+  <script type="module" src="invoicetrain.js"></script>
+  <script type="module" src="globeloose.js"></script>
   <script type="module" src="main.js"></script>
 </body>
 </html>
