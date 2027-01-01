@@ -514,7 +514,7 @@ dialog { border: 7px solid var(--poo); border-radius: 44px 58px 40px 64px / 56px
 
 .receipt { position: fixed; left: 0; top: 0; z-index: 14; width: 88px; min-height: fit-content; pointer-events: none; background: #fff; color: #17121f; border: 2px solid var(--ink); border-bottom: 5px dotted var(--ink); font: 10px/1.25 "Courier New", monospace; padding: 5px; display: flex; flex-direction: column; gap: 2px; text-align: center; transition: transform .35s ease-out; }
 .receipt .face { font-size: 14px; } .receipt strong { color: #d3222a; border: 2px solid #d3222a; rotate: -6deg; }
-.feed-me { position: fixed; z-index: 17; translate: -50% -50%; rotate: -3deg; background: #ffe94d; color: #17121f; border: 3px dashed var(--ink); font: inherit; font-weight: 700; padding: 8px; cursor: pointer; }
+.feed-me { position: fixed; width: max-content; left: 0; top: 0; z-index: 17; translate: -50% -50%; rotate: -3deg; background: #ffe94d; color: #17121f; border: 3px dashed var(--ink); font: inherit; font-weight: 700; padding: 8px; cursor: pointer; }
 .sedated .receipt { display: none; }
 @media (prefers-reduced-motion: reduce) { .receipt { transition: none; } }
 
@@ -524,8 +524,28 @@ dialog { border: 7px solid var(--poo); border-radius: 44px 58px 40px 64px / 56px
 
 .debate-pair > .ministry { background: #c9b6e0; }
 /* --- left-handed mode: the root is mirrored and the body does the scrolling ---- */
-html.left-handed { transform: scaleX(-1); height: 100dvh; overflow: hidden; }
+html.left-handed { transform: scaleX(-1); height: 100dvh; overflow: hidden; contain: paint; }
 html.left-handed body { height: 100dvh; min-height: 0; box-sizing: border-box; overflow: hidden auto; }
 /* Dialogs are drawn outside the page, so they need their own. The quiet room stays readable. */
 html.left-handed dialog:not(#quiet) { scale: -1 1; }
 .left-hand { position: fixed; z-index: 18; background: #7be0d0; color: #17121f; border: 4px solid var(--ink); border-radius: 30px 12px 34px 16px; font: inherit; font-weight: 700; padding: 10px 16px; min-height: 48px; cursor: pointer; rotate: -4deg; }
+
+.do-not-row { display: flex; gap: 12px; align-items: center; margin-top: 10px; } .do-not { flex: none; width: 92px; min-height: 48px; background: #fff; color: #b3161c; border: 4px double #b3161c; font: 700 .78rem/1.1 "Courier New", monospace; rotate: -5deg; cursor: pointer; } .do-not:active { transform: translateY(4px) scale(.95); }
+
+.tiny-house { position: fixed; z-index: 13; width: 54px; translate: -50% -50%; pointer-events: none; } .tiny-house svg { display: block; }
+.tiny-house small { position: absolute; top: 100%; left: 50%; translate: -50% 0; width: 170px; background: #fff3df; color: #17121f; border: 2px solid var(--ink); padding: 4px 6px; font-size: .68rem; text-align: center; } .tiny-house small:empty { display: none; }
+.towed { position: fixed; left: 8px; bottom: 62px; z-index: 13; margin: 0; background: #fff; color: #a93a26; border: 3px solid #a93a26; padding: 4px 8px; font-weight: 700; font-size: .72rem; rotate: -4deg; pointer-events: none; }
+.witness { position: fixed; z-index: 14; display: flex; align-items: center; gap: 6px; background: #dcdce2; color: #17121f; border: 3px outset #b6b6c0; font: 600 .85rem system-ui, sans-serif; min-height: 44px; padding: 6px 12px; cursor: pointer; transition: left .25s, top .25s; } .witness svg { width: 20px; }
+.moustache { display: inline-block; width: 24px; height: 9px; background: radial-gradient(circle at 25% 20%, #2a1f3d 55%, transparent 58%) 0 0 / 50% 100% no-repeat, radial-gradient(circle at 75% 20%, #2a1f3d 55%, transparent 58%) 100% 0 / 50% 100% no-repeat; }
+
+.sulk { position: fixed; right: 34px; bottom: 66px; z-index: 14; width: 236px; display: grid; grid-template-columns: 46px 1fr; gap: 6px 10px; background: #fff3df; color: #17121f; border: 4px solid var(--ink); border-radius: 22px 10px 26px 12px; padding: 10px; font-size: .84rem; animation: sulk .6s ease-out; } .sulk p { margin: 2px 0; } .sulk button { grid-column: 1 / -1; min-height: 44px; } #ticking { color: #b3161c; display: block; line-height: 1.1; }
+@keyframes sulk { from { transform: translateX(120%); } }
+.forgiven { position: fixed; right: 34px; bottom: 62px; z-index: 12; margin: 0; background: #fffdf6; color: #1e6b3c; border: 3px double #1e6b3c; padding: 5px 9px; font-weight: 700; font-size: .68rem; max-width: 190px; rotate: 2deg; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .sulk { animation: none; } }
+
+.tagged { position: relative; } .tagged::after { content: "Feed me (deductible)"; position: absolute; inset: 0; display: grid; place-content: center; text-align: center; background: #9ad0e6; color: #17121f; border: 3px dashed var(--ink); border-radius: inherit; font-weight: 700; font-size: .85rem; line-height: 1.1; text-shadow: none; }
+.hatchling { position: fixed; left: 8px; bottom: 64px; z-index: 13; display: flex; align-items: center; gap: 6px; pointer-events: none; } .hatchling svg { width: 46px; } .hatchling p { margin: 0; max-width: 130px; background: #fff; color: #17121f; border: 2px solid var(--ink); border-radius: 10px; padding: 4px 8px; font-size: .7rem; }
+.blink { transform-origin: 25px 20px; animation: blink 3s infinite; } @keyframes blink { 0%, 92%, 100% { transform: none; } 96% { transform: scaleY(.1); } }
+.hatchling.staring svg { scale: 1.5; transform-origin: 0 100%; } .hatchling.staring .blink { animation: none; } .hatchling.leaving { transform: translateX(-260px); transition: transform 4s 1s ease-in; }
+.audit { position: fixed; left: 8px; bottom: 120px; z-index: 13; margin: 0; max-width: 170px; background: #fff; color: #b3161c; border: 2px dashed #b3161c; padding: 6px 9px; font: 700 .72rem/1.3 "Courier New", monospace; pointer-events: none; }
+.sedated :is(.hatchling, .blink) { animation: none; } @media (prefers-reduced-motion: reduce) { .blink { animation: none; } .hatchling.leaving { transition: none; } }

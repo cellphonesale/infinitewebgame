@@ -28,7 +28,11 @@ export function setupReceipt({ store, say, burp }) {
     if (!target) return;
     const r = target.getBoundingClientRect();
     if (!r.width || r.bottom < 0 || r.top > innerHeight) return peel();
-    Object.assign(sticker.style, { left: `${r.left + r.width / 2}px`, top: `${r.top + r.height / 2}px`, minWidth: `${Math.min(r.width, 220)}px`, minHeight: `${Math.min(r.height, 120)}px` });
+    Object.assign(sticker.style, { minWidth: `${Math.min(r.width, 220)}px`, minHeight: `${Math.min(r.height, 120)}px` });
+    // Look at where the sticker landed and shift it by the difference. This works even when the page is mirrored.
+    const s = sticker.getBoundingClientRect(), way = document.documentElement.classList.contains('left-handed') ? -1 : 1;
+    sticker.style.left = `${(parseFloat(sticker.style.left) || 0) + way * (r.left + r.width / 2 - s.left - s.width / 2)}px`;
+    sticker.style.top = `${(parseFloat(sticker.style.top) || 0) + r.top + r.height / 2 - s.top - s.height / 2}px`;
   };
   const print = () => { if (fed === null) { fed = 0; store.set('receipt', 0); seconds = 0; show('I am a receipt. I am alive.'); follow(); say('The Sock Casino printed a receipt, and it is alive.'); } };
   for (const e of ['pointermove', 'pointerdown']) addEventListener(e, ev => { at = { x: ev.clientX, y: ev.clientY }; if (fed !== null) follow(); }, { passive: true });
