@@ -1,3 +1,4 @@
+import { openStore } from './store.js';
 import { makeRound, check, sizeFor, shuffle } from './rules.js';
 import { THINGS, makeGuest, drawGuest, guestShapes, drawBranch, drawGlobe, countryX, GLOBE_WRAP } from './art.js';
 import { savedTwigs, isAlarmTime } from './branch.js';
@@ -124,10 +125,7 @@ const CUP = '<svg viewBox="0 0 24 20" aria-hidden="true"><path d="M3 4h14v6a6 6 
 const PLACES = ['in another county', 'past the quarry', 'at the far roundabout', 'at the end of the road', 'passing the neighbours', 'at the gate', 'on the path', 'on the step'];
 const TITLES = ['Something is coming.', 'Something else is coming.', 'Something else entirely is coming.', 'Something else again is coming.'];
 
-const store = {
-  get(k) { try { return localStorage.getItem('coming.' + k); } catch { return null; } },
-  set(k, v) { try { localStorage.setItem('coming.' + k, v); } catch { /* private mode: just don't remember */ } },
-};
+const store = openStore();
 
 let round = 0, composure = MAX, lodgers = [], guest, items, rules, at, got, picked = null;
 let elapsed = 0, limit = 60, wander = 0, running = false;

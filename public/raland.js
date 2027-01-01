@@ -1,4 +1,4 @@
-import { claims, AWAY_MS } from './hooks.js';
+import { claims, shared, AWAY_MS } from './hooks.js';
 // Raland Invoice Office 3905. Totals are BigInt, so there is no most. The account only holds what you owe, in tenths.
 export const FIRST = 3905n, PRINT = 3n, BACK = 4n, TOWEL = 5, LIMIT = 8n, SELF = 8930, WAITING = 99, INBOX = 12, PULL_MS = 150, MAIL_S = 8;
 export const open = () => ({ pocket: 0n, owed: 0, mails: 0, printed: 0n, waiting: [], settled: 0, letters: 0, inbox: [] });
@@ -58,7 +58,7 @@ export function setupRaland({ store, say, burp }) {
     $('print-all').textContent = s.pocket >= PRINT ? `FEED EVERYTHING: ${short(s.pocket / PRINT)} 发票` : 'FEED EVERYTHING';
     $('settle').textContent = s.waiting.length ? `Feed ${s.waiting[0]}: pay a towel invoice (${s.waiting.length} waiting)` : 'No towel invoices'; $('settle').disabled = !s.waiting.length || s.pocket < BigInt(s.waiting[0]);
   };
-  globalThis.addEventListener('storage', e => { if (e.key === 'coming.raland' && e.newValue) { s = readOffice(e.newValue); show(); mailbox(); } });
+  shared('raland', raw => { s = readOffice(raw); show(); mailbox(); });
   const mailbox = () => {
     const fresh = s.inbox.filter(m => !m.opened).length; $('inbox-says').textContent = s.inbox.length ? `Inbox: ${fresh} unopened` : 'Inbox: empty. Print an invoice.';
     $('emails').replaceChildren(...s.inbox.map(({ id, opened }) => {

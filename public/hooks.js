@@ -10,7 +10,8 @@ export function send(id) { const now = Date.now(); level = louder(hum(now), id =
 // Takes some of the hum away, and says how much there was to take.
 export function drain(n) { const now = Date.now(), h = hum(now), took = Math.min(n, h); level = h - took; at = now; return took; }
 // Two tabs of the same town. When the other one saves, this one reads, so an old tab never writes an old town back.
-export const shared = (key, read) => globalThis.addEventListener?.('storage', e => { if (e.key === `coming.${key}` && e.newValue !== null) read(e.newValue); });
+export const heard = new Set();   // what this tab follows live, so it never has to load again for it
+export const shared = (key, read) => (heard.add(key), globalThis.addEventListener?.('storage', e => { if (e.key === `coming.${key}` && e.newValue !== null) read(e.newValue); }));
 // What the hum is worth, from ×1 in silence to ×2 at full volume.
 export const lift = (h = hum()) => 1 + h / 100;
 
