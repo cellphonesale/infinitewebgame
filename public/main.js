@@ -1,0 +1,227 @@
+import { makeRound, check, sizeFor, shuffle } from './rules.js';
+import { THINGS, makeGuest, drawGuest, guestShapes } from './art.js';
+
+const $ = id => document.getElementById(id);
+const MAX = 5;
+const CUP = '<svg viewBox="0 0 24 20" aria-hidden="true"><path d="M3 4h14v6a6 6 0 01-6 6H9a6 6 0 01-6-6zM17 6h2a3 3 0 010 6h-2M4 19h12" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+const PLACES = ['in another county', 'past the quarry', 'at the far roundabout', 'at the end of the road', 'passing the neighbours', 'at the gate', 'on the path', 'on the step'];
+const TITLES = ['Something is coming.', 'Something else is coming.', 'Something else entirely is coming.', 'Something else again is coming.'];
+
+const store = {
+  get(k) { try { return localStorage.getItem('coming.' + k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem('coming.' + k, v); } catch { /* private mode: just don't remember */ } },
+};
+
+let round = 0, composure = MAX, lodgers = [], guest, items, rules, at, got, picked = null;
+let elapsed = 0, limit = 60, wander = 0, running = false;
+let best = Number(store.get('best')) || 0;
+
+// --- sound -------------------------------------------------------------
+let audio;
+function beep(notes) {
+  if (!$('sound').checked) return;
+  audio ??= new AudioContext();
+  audio.resume();
+  notes.forEach(([f, t, d]) => {
+    const o = audio.createOscillator(), g = audio.createGain(), s = audio.currentTime + t;
+    o.type = 'triangle'; o.frequency.value = f;
+    g.gain.setValueAtTime(0.12, s); g.gain.exponentialRampToValueAtTime(0.001, s + d);
+    o.connect(g).connect(audio.destination); o.start(s); o.stop(s + d);
+  });
+}
+
+// --- setting up a round ------------------------------------------------
+const titleFor = n => TITLES[n] ?? `Something number ${n + 1} is coming.`;
+
+function startRound() {
+  const size = sizeFor(round);
+  const visitors = shuffle(lodgers.slice(-6)).slice(0, round < 1 ? 0 : round < 4 ? 1 : 2);
+  items = shuffle([...visitors, ...shuffle(THINGS).slice(0, size.items - visitors.length)]);
+  rules = makeRound(items, size.rules).rules;
+  guest = makeGuest(round + 1, lodgers.map(l => l.label));
+  at = Object.fromEntries(items.map(i => [i.id, null]));
+  got = 0; picked = null; elapsed = 0; wander = 12;
+  limit = 40 + rules.length * 12;
+  $('title').textContent = titleFor(round);
+  $('walker').innerHTML = guestShapes(guest, true);
+  $('telegrams').replaceChildren();
+  $('tray').replaceChildren(...items.map(i => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'thing'; b.dataset.id = i.id;
+    b.innerHTML = i.svg + '<span class="name"></span>';
+    b.lastChild.textContent = i.label;
+    b.onclick = () => { picked = picked === i.id ? null : i.id; draw(); };
+    return b;
+  }));
+  nextTelegram(); nextTelegram();
+  running = true;
+  draw(); drawRoad();
+}
+
+function nextTelegram() {
+  if (got >= rules.length) return;
+  const r = rules[got++], li = document.createElement('li');
+  li.className = 'telegram new';
+  li.innerHTML = '<i class="mark" aria-hidden="true"></i><div><strong></strong><span></span><b class="sr"></b></div>';
+  li.querySelector('strong').textContent = r.text;
+  li.querySelector('span').textContent = r.why;
+  $('telegrams').prepend(li);
+  r.li = li;
+  $('live').textContent = `New telegram. ${r.text}`;
+  beep([[880, 0, 0.06], [880, 0.1, 0.06], [660, 0.2, 0.1]]);
+}
+
+// --- the room ----------------------------------------------------------
+const cells = Array.from({ length: 9 }, (_, c) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'cell';
+  b.onclick = () => tapCell(c);
+  $('room').append(b);
+  return b;
+});
+const inCell = c => items.find(i => at[i.id] === c);
+const spot = c => `${['back', 'middle', 'front'][Math.floor(c / 3)]} ${['left', 'centre', 'right'][c % 3]}`;
+
+function tapCell(c) {
+  const here = inCell(c);
+  if (!picked) picked = here?.id ?? null;
+  else if (here?.id === picked) { at[picked] = null; picked = null; }   // tap twice: back to the hall
+  else {
+    if (here) at[here.id] = at[picked];                                 // swap places
+    at[picked] = c; picked = null;
+    beep([[220, 0, 0.08]]);
+  }
+  draw();
+}
+
+function draw() {
+  cells.forEach((b, c) => {
+    const i = inCell(c), key = i?.id ?? '';
+    if (b.dataset.id !== key) {
+      b.dataset.id = key;
+      b.innerHTML = i ? i.svg + '<span class="name"></span>' : '';
+      if (i) b.lastChild.textContent = i.label;
+    }
+    b.classList.toggle('picked', !!i && picked === i.id);
+    b.setAttribute('aria-label', `${spot(c)}: ${i ? i.label : 'empty'}${i && picked === i.id ? ', picked up' : ''}`);
+  });
+  for (const b of $('tray').children) {
+    b.hidden = at[b.dataset.id] != null;
+    b.classList.toggle('picked', picked === b.dataset.id);
+    b.setAttribute('aria-pressed', picked === b.dataset.id);
+  }
+  $('room').classList.toggle('holding', !!picked);
+  for (const r of rules.slice(0, got)) {
+    const ready = r.items.every(i => at[i] != null), ok = check(r, at);
+    r.li.classList.toggle('met', ok);
+    r.li.classList.toggle('broken', ready && !ok);
+    r.li.querySelector('.sr').textContent = ok ? 'Done.' : 'Not done.';
+  }
+  const waiting = rules.length - got;
+  $('next').hidden = !waiting;
+  $('next').textContent = `Read the next one now (${waiting} to come)`;
+  $('open').hidden = !!waiting;
+  $('composure').innerHTML = `<span class="cups" role="img" aria-label="Composure ${composure} of ${MAX}">${Array.from({ length: MAX }, (_, i) => `<span class="${i < composure ? '' : 'gone'}">${CUP}</span>`).join('')}</span>Composure`;
+}
+
+function progress() {
+  return $('calm').checked ? 0.85 * got / rules.length : Math.min(1, elapsed / limit);
+}
+function drawRoad() {
+  const p = progress(), size = 0.05 + 1.05 * p * p;
+  $('walker').setAttribute('transform', `translate(${200 - 50 * size} ${78 + 50 * p - 106 * size + (p > 0.9 ? 4 : 0)}) scale(${size})`);
+  const place = PLACES[Math.min(PLACES.length - 1, Math.floor(p * PLACES.length))];
+  const left = Math.max(0, Math.ceil(limit - elapsed));
+  $('where').textContent = $('calm').checked ? `It is ${place}, waiting politely` : `It is ${place}. ${left}s`;
+  $('door').textContent = `The door is on this side${$('calm').checked ? '' : ` (${left}s)`}`;
+  document.title = running ? `(${place}) ${titleFor(round)}` : titleFor(round);
+}
+
+// Lodgers will not sit still. They stop near the end, so a finished room stays finished.
+function maybeWander(dt) {
+  wander -= dt;
+  if (wander > 0 || limit - elapsed < 10) return;
+  wander = 12 + Math.random() * 6;
+  const moves = items.filter(i => i.guest && at[i.id] != null && picked !== i.id).flatMap(i => {
+    const c = at[i.id];
+    return [0, 1, 2, 3, 4, 5, 6, 7, 8]
+      .filter(n => Math.abs(n % 3 - c % 3) + Math.abs(Math.floor(n / 3) - Math.floor(c / 3)) === 1)
+      .filter(n => !inCell(n)).map(n => [i, n]);
+  });
+  if (!moves.length) return;
+  const [i, n] = moves[Math.floor(Math.random() * moves.length)];
+  at[i.id] = n;
+  $('live').textContent = `${i.label} has wandered to the ${spot(n)}.`;
+  draw();
+}
+
+let last = performance.now();
+setInterval(() => {
+  const now = performance.now(), dt = Math.min(0.5, (now - last) / 1000);
+  last = now;
+  if (!running || document.hidden || $('calm').checked) return;
+  elapsed += dt;
+  // The last telegram lands a little after halfway, leaving time to act on it.
+  while (got < rules.length && elapsed > limit * 0.6 * (got - 1) / (rules.length - 2 || 1)) { nextTelegram(); draw(); }
+  maybeWander(dt);
+  drawRoad();
+  if (elapsed >= limit) arrive();
+}, 100);
+
+// --- arrivals ----------------------------------------------------------
+function card(html, label, then) {
+  $('card-body').innerHTML = html + `<button class="go" type="button">${label}</button>`;
+  $('card').oncancel = e => e.preventDefault();
+  $('card-body').querySelector('.go').onclick = () => { $('card').close(); then(); };
+  $('card').showModal();
+  $('card').scrollTop = 0;
+}
+
+function arrive() {
+  if (!running) return;
+  running = false;
+  while (got < rules.length) nextTelegram();
+  draw();
+  const wrong = rules.filter(r => !check(r, at)).map(r => r.text);
+  if (items.some(i => at[i.id] == null)) wrong.push('You left things in the hall. It had to climb over them.');
+  const before = composure;
+  composure = Math.max(0, Math.min(MAX, composure - wrong.length + (wrong.length ? 0 : 1)));
+  beep([[659, 0, 0.5], [523, 0.35, 0.8]]);
+  draw();
+  const list = wrong.length ? `<p>It noticed:</p><ul>${wrong.map(w => `<li>${w}</li>`).join('')}</ul>` : '';
+  const who = `<div class="who">${drawGuest(guest)}</div>`;
+  lodgers.push(guest);
+  if (composure > 0) {
+    const cups = n => `${n} ${n === 1 ? 'cup' : 'cups'}`;
+    const note = wrong.length ? `You lose ${cups(before - composure)} of composure.`
+      : composure > before ? 'The room is perfect. You regain 1 cup of composure.' : 'The room is perfect. You remain completely composed.';
+    return card(`${who}<h2 id="card-title">It was ${guest.says}.</h2><p>${guest.line}</p>${list}<p>${note}</p>
+      <p>${guest.label} lives here now.${round === 0 ? ' Lodgers count as furniture, and they wander.' : ''}</p>`,
+      titleFor(round + 1), () => { round++; startRound(); });
+  }
+  const hosted = round + 1;
+  if (hosted > best) { best = hosted; store.set('best', best); }
+  card(`${who}<h2 id="card-title">It was ${guest.says}, and you have lost your composure.</h2>${list}
+    <p>${guest.label} will be doing the hosting from now on. You have been asked to wait outside, far away, and then approach slowly.</p>
+    <p><strong>You let in ${hosted}.</strong> Your most is ${best}.</p>`,
+    'You are coming.', () => { round = 0; composure = MAX; lodgers = []; startRound(); });
+}
+
+// --- controls ----------------------------------------------------------
+$('next').onclick = () => { nextTelegram(); draw(); drawRoad(); if ($('next').hidden) $('open').focus(); };
+$('open').onclick = arrive;
+$('calm').checked = store.get('calm') === '1';
+$('sound').checked = store.get('sound') === '1';
+$('calm').onchange = e => { store.set('calm', e.target.checked ? '1' : '0'); drawRoad(); };
+$('sound').onchange = e => { store.set('sound', e.target.checked ? '1' : '0'); beep([[660, 0, 0.15]]); };
+
+startRound();
+running = false;
+drawRoad();
+card(`<h2 id="card-title">Something is coming.</h2>
+  <p>You are the host. It has never been to a house before, but it has opinions.</p>
+  <ul><li>Tap a thing, then tap a place in the parlour. Everything in the hall must go in.</li>
+  <li>It will send telegrams. Do what they say. “Touching” means side by side or front to back, not diagonal.</li>
+  <li>Each demand you miss costs a cup of composure. You have five.</li></ul>
+  <p>There is always at least one correct room.</p>`,
+  'Prepare the parlour', () => { running = true; drawRoad(); });
