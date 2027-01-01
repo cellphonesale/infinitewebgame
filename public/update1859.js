@@ -1,3 +1,4 @@
+import { interrupting } from './bigshow.js';
 // Update 1859. The town needs it. It always has.
 export const UPDATE = 1859, AFTER = 151, TOWN = 12;
 export const laters = n => Math.min(8, 2 ** n);
@@ -37,7 +38,7 @@ export function setupUpdate({ store, say, burp }) {
   setInterval(() => {
     if (shown || document.hidden) return;
     clear = document.querySelector('dialog[open]') ? 0 : clear + 1;   // never straight after another room, least of all the quiet one
-    if (++seconds >= AFTER && clear >= 10 && !['sedated', 'wiring', 'pinning'].some(c => document.body.classList.contains(c))) open();   // nor while your hands are full
+    if (++seconds >= AFTER && clear >= 10 && !document.body.classList.contains('sedated') && !interrupting() && store.get('update-day') !== new Date().toDateString()) { store.set('update-day', new Date().toDateString()); open(); }   // once a day, by itself. The chip opens it as often as you like.
   }, 1000);
   $('update-chip').hidden = false; show();
 }

@@ -1,3 +1,4 @@
+import { send } from './hooks.js';
 // The Portrait of a door accepts one (1) horse.
 export const FIRST_HORSES = 2235;
 const WALK_MS = 4200;
@@ -91,7 +92,7 @@ export function setupHorse({ store, say }) {
     await cross(4, false);
     count = Math.max(count, savedHorses(store.get('horses'))) + 1;
     store.set('horses', count);
-    plaque(); dispatchEvent(new CustomEvent('horsed'));
+    plaque(); dispatchEvent(new CustomEvent('horsed')); send('horsein');
     if (comesBack(count)) { plaque('THE MINISTRY IS AWARE.'); await cross(3, true); }
     out = false;
   }

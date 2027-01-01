@@ -1,3 +1,4 @@
+import { send } from './hooks.js';
 import { NAMES } from './visits.js';
 // Sock Tax 3263. Everybody is served. Everybody is fine afterwards.
 export const FIRST = 3263, EVERY_MS = 23800, SHRED_MS = 4000, MOST = 7;
@@ -22,7 +23,7 @@ export function setupShredder({ say, calm, goTo }) {
     const el = at(room), no = s.ticket[room]; busy = true; $('tax-go').hidden = false; $('tax-go').onclick = () => goTo(room); $('tax-serving').textContent = `NOW SERVING ${no}`; $('busy-says').textContent = `${NAMES[room]} is being shredded. He has never been served himself.`;
     const ribbons = document.createElement('div'); ribbons.className = 'ribbons'; el.classList.add('hopping'); el.append(ribbons);
     setTimeout(() => {
-      ribbons.remove(); el.classList.remove('hopping'); s = serve(s, room); tag(room); busy = false; const n = s.socks[room], d = document.createElement('div');
+      ribbons.remove(); el.classList.remove('hopping'); s = serve(s, room); tag(room); busy = false; dispatchEvent(new CustomEvent('shredded')); send('shred'); const n = s.socks[room], d = document.createElement('div');
       d.className = 'tax-sock'; d.innerHTML = SOCK(COLOURS[n - 1]); d.style.left = `${4 + (n - 1) * 11}%`; el.append(d);
       $('busy-says').textContent = isFoot(s, room) ? `${NAMES[room]} has seven socks. It is now a FOOT.` : `${NAMES[room]} is fine. Socks: ${n}. New ticket: ${s.ticket[room]}.`; if (isFoot(s, room)) say($('busy-says').textContent);
     }, SHRED_MS);
