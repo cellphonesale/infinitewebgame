@@ -5,17 +5,21 @@ export const deducted = meals => meals * MEAL;
 export const dollars = cents => `$${(cents / 100).toFixed(2)}`;
 export const overfed = meals => deducted(meals) - ALLOWED;
 export const PATIENCE_S = 20;
-// Puts the sign on one button at a time. Only the look and the spoken description change, so the button keeps its own label and its own job.
+export const SAYS = 'Feed me (deductible)';
+// Puts the sign on one button at a time. Only the look and the spoken name change, and the button's real label becomes its description,
+// so everybody hears what everybody sees and can still find out what it does. The label and the job underneath are never touched.
 export function tagger(eaten) {
-  let on = null, was = null;
-  const off = () => {
-    if (!on) return; const b = on; on = null; b.classList.remove('tagged'); b.removeEventListener('click', bite);
-    if (was === null) b.removeAttribute('aria-describedby'); else b.setAttribute('aria-describedby', was);
-  };
+  const KEYS = ['aria-label', 'aria-description']; let on = null, was = {};
+  const set = (b, k, v) => { if (v === null) b.removeAttribute(k); else if (b.getAttribute(k) !== v) b.setAttribute(k, v); };
+  const speak = () => { set(on, 'aria-label', SAYS); set(on, 'aria-description', (was['aria-label'] ?? on.textContent ?? '').trim().replace(/\s+/g, ' ')); };
+  const off = () => { if (!on) return; const b = on; on = null; b.classList.remove('tagged'); b.removeEventListener('click', bite); if (b.getAttribute('aria-label') !== SAYS) was['aria-label'] = b.getAttribute('aria-label'); for (const k of KEYS) set(b, k, was[k]); };
   function bite() { off(); eaten(); }
-  const put = b => { if (b === on) return; off(); if (!b) return; on = b; was = b.getAttribute('aria-describedby'); b.setAttribute('aria-describedby', was ? `${was} tagged-says` : 'tagged-says'); b.classList.add('tagged'); b.addEventListener('click', bite); };
-  // A button that redrew itself gets the sign back. One that was thrown away or switched off loses it.
-  const check = seen => { if (!on) return; if (!on.isConnected || on.disabled || !seen(on)) off(); else if (!on.classList.contains('tagged')) on.classList.add('tagged'); };
+  const put = b => { if (b === on) return; off(); if (!b) return; on = b; was = Object.fromEntries(KEYS.map(k => [k, b.getAttribute(k)])); speak(); b.classList.add('tagged'); b.addEventListener('click', bite); };
+  // A button that redrew or renamed itself gets the sign back, and its newest name is the one it goes home with. A dead button loses the sign.
+  const check = seen => {
+    if (!on) return; if (!on.isConnected || on.disabled || !seen(on)) return off();
+    if (!on.classList.contains('tagged')) on.classList.add('tagged'); const now = on.getAttribute('aria-label'); if (now !== SAYS) was['aria-label'] = now; speak();
+  };
   return { put, off, check, get on() { return on; } };
 }
 // The words go on two lines, or on one if the button is long and thin.
