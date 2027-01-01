@@ -1,5 +1,5 @@
 import { pick, rnd } from './endless.js';
-import { send, shared, claims } from './hooks.js';
+import { send, shared } from './hooks.js';
 import { draw, KINDS, kindName } from './mailroom.js';
 import { drawCase } from './suitcase.js';
 // Five Ralands that do not come often. One at a time, and each one is paid for once.
@@ -26,7 +26,7 @@ export function picture(key, left = RARE[key].hits) {
   return `<span class="rr-case${left < 2 ? ' rr-ajar' : ''}">${drawCase({ depth: 0, press: 0 })}${svg(70, `${BODY(28, 4, '#f2d15c', 0.66)}`)}</span>`;
 }
 export function setupRare({ store, say, burp, office, company, tabs, force = '' }) {
-  const $ = id => document.getElementById(id), hold = claims(); let s = readRare(store.get('rare')), shown = '', word = '';
+  const $ = id => document.getElementById(id); let s = readRare(store.get('rare')), shown = '', word = '';
   const save = next => { s = next; store.set('rare', JSON.stringify(s)); draw_(); }, tell = t => { word = t; $('rr-says').textContent = t; say(t); }, tray = k => dispatchEvent(new CustomEvent('tray', { detail: k }));
   function draw_() {
     const b = $('rr-fly'), key = s.out ? `${s.out}/${s.left}` : ''; b.hidden = !s.out; if (key !== shown) { const same = shown.split('/')[0] === s.out; shown = key; if (s.out) { b.innerHTML = picture(s.out, s.left); b.dataset.is = s.out; b.setAttribute('aria-label', `Catch the ${RARE[s.out].name}`); if (!same) { b.style.animation = 'none'; void b.offsetWidth; b.style.animation = ''; } } }
@@ -36,20 +36,20 @@ export function setupRare({ store, say, burp, office, company, tabs, force = '' 
   }
   // Counted first, paid for second. Nothing below can run twice for the same one.
   const DONE = {
-    cake() { company.gift(600); dispatchEvent(new CustomEvent('scatter')); return 'The last tier fell off. It is married now. 5 Ralands. My Company had cake for ten minutes, and three crumbs got away.'; },
-    fax() { save({ ...s, awake: true }); return 'It fed itself into the invoice machine. 2 Ralands. The beeping woke the two staff at the waiting room desk.'; },
-    horse() { dispatchEvent(new CustomEvent('newruling', { detail: { text: 'A Raland rode past on a horse. The horse says this is normal.', yes: true } })); return 'It got off the horse. 3 Ralands. The 41 horses are voting on whether that was one of them.'; },
+    cake() { company.gift(600); dispatchEvent(new CustomEvent('scatter')); return 'The last tier fell off. It is married now. 5 Ralands. My Company had cake for ten minutes, and three crumbs got away, loose under More.'; },
+    fax() { save({ ...s, awake: true }); return 'It fed itself into the invoice machine. 2 Ralands. The beeping woke the two staff on the Night Shift, on Home.'; },
+    horse() { dispatchEvent(new CustomEvent('newruling', { detail: { text: 'A Raland rode past on a horse. The horse says this is normal.', yes: true } })); return 'It got off the horse. 3 Ralands. In the Court on Home, the 41 horses are voting on whether that was one of them.'; },
     wet() { company.gift(120); return 'Wrung out. The map is dry. 2 Ralands, both damp. My Company mopped for two minutes.'; },
-    case() { dispatchEvent(new CustomEvent('unpacked')); const k = total(s) * 3; for (let i = 0; i < 3; i++) tray((k + i * 7) % KINDS); return `It was full of tiny Ralands. The suitcase at the bottom of Home clicked by itself. Three are in your tray: ${[0, 1, 2].map(i => kindName((k + i * 7) % KINDS)).join(', ')}.`; },
+    case() { dispatchEvent(new CustomEvent('unpacked')); const k = total(s) * 3; for (let i = 0; i < 3; i++) tray((k + i * 7) % KINDS); return `It was full of tiny Ralands. The suitcase under More clicked by itself. Three are in your tray: ${[0, 1, 2].map(i => kindName((k + i * 7) % KINDS)).join(', ')}.`; },
   };
   const finish = key => { const words = DONE[key](); dispatchEvent(new CustomEvent('rarebill', { detail: key })); office.earn(BigInt(RARE[key].pay), `${RARE[key].name.toUpperCase()} → YOU: for catching me. ${RARE[key].pay} Raland${RARE[key].pay === 1 ? '' : 's'}.`); burp(2); tell(words); send('rare'); };
   const HALF = { cake: ['', 'Two tiers gone. The last one is load-bearing.', 'One tier gone. The couple is pretending not to see.'], case: ['', 'The latch is open. Something in there said hello.'] };
-  const rest = key => { if (!hold.take(key)) return false; setTimeout(() => hold.free(key), 140); return true; };   // one touch, one tier
-  $('rr-fly').onclick = () => { if (!s.out || !rest('hit')) return; const was = s.out, [next, done] = strike(s); save(next); if (done === 'dripping') { burp(1); dispatchEvent(new CustomEvent('soak')); tell('It slipped through your fingers and landed on the map. It dripped on a podium in court on the way.'); } else if (done) finish(done); else { burp(1); tell(HALF[was][next.left]); } };
-  $('rr-wring').onclick = () => { if (!s.wet || !rest('wring')) return; const [next, done] = wring(s); save(next); if (done) finish(done); else tell(['', 'Nearly dry. It asks you not to stop.', 'That was somebody’s lake.', 'It is mostly soup.'][next.wet]); };
+  // Every press counts, however quick. What stops a second payout is the count itself, which is saved before anything is paid.
+  $('rr-fly').onclick = () => { if (!s.out) return; const was = s.out, [next, done] = strike(s); save(next); if (done === 'dripping') { burp(1); dispatchEvent(new CustomEvent('soak')); tell('It slipped through your fingers and landed on the map. It dripped on a podium in the Court on the way.'); } else if (done) finish(done); else { burp(1); tell(HALF[was][next.left]); } };
+  $('rr-wring').onclick = () => { if (!s.wet) return; const [next, done] = wring(s); save(next); if (done) finish(done); else tell(['', 'Nearly dry. It asks you not to stop.', 'That was somebody’s lake.', 'It is mostly soup.'][next.wet]); };
   $('rr-desk').onclick = () => { if (!s.awake) return say('They are asleep. Only a fax is loud enough.'); save({ ...s, awake: false }); company.gift(60); say('You sang to them. They are asleep again. They did one minute of work first.'); };
   addEventListener('ralcaught', () => { const was = s.out; word = ''; save(catchOne(s)); if (!was && s.out) { tell(`Something rare is drifting past: ${RARE[s.out].name}.`); } });
-  addEventListener('wirehit', e => { if (e.detail.el.closest('#rr-fly') && s.out) { $('rr-fly').click(); e.detail.words = word; } });
+  addEventListener('wirehit', e => { if (e.detail.el.closest('#rr-fly') && s.out) { $('rr-fly').click(); e.detail.words = word; } else if (e.detail.el.closest('#rr-wring') && s.wet) { $('rr-wring').click(); e.detail.words = word; } });
   shared('rare', raw => { s = readRare(raw); word = ''; draw_(); });
   if (force && !s.out && !s.wet) s = bring(s, force); draw_(); return { bring: key => save(bring(s, key)), out: () => s.out };
 }
