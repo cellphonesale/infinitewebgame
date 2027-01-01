@@ -412,3 +412,11 @@ dialog { border: 7px solid var(--poo); border-radius: 44px 58px 40px 64px / 56px
 .sedated .lump { animation: none; }
 @media (prefers-reduced-motion: reduce) { .lump { animation: none; } }
 #feed span:last-child { font-size: .72rem; }
+
+.deposit-pair > .ministry { background: #f2dc9a; }
+.stowaways { position: fixed; left: 2px; top: 60px; bottom: 130px; width: 20px; z-index: 14; pointer-events: none; display: flex; flex-direction: column; }
+.stowaways span { flex: 0 1 21px; min-height: 0; }
+.stowaways svg, .burped svg { display: block; width: 20px; height: 20px; }
+.burped { position: fixed; z-index: 18; pointer-events: none; }
+.slip { min-height: 44px; padding: 8px 12px; background: #fff; color: var(--red); border: 3px dashed var(--red); font-weight: 700; rotate: -1.5deg; justify-self: start; }
+@media (max-width: 760px) { .stowaways { left: 0; width: 13px; } .stowaways span { flex-basis: 14px; } .stowaways svg { width: 13px; height: 13px; } }

@@ -171,6 +171,18 @@
           <p id="hole-says"></p>
         </div>
       </div>
+      <div class="pair deposit-pair">
+        <div class="portrait">
+          <svg viewBox="0 0 90 74" aria-hidden="true"><g stroke="#2a1f3d" stroke-width="2.5" stroke-linejoin="round"><path fill="#e0a95a" d="M45 3l40 20H5z"/><path fill="#fff6e6" d="M12 23h66v40H12z"/><path fill="#a8704a" d="M18 27h9v32h-9zM63 27h9v32h-9z"/><path fill="#2a1f3d" d="M34 38h22v8H34z"/><path fill="#8a5a3c" d="M5 63h80v8H5z"/></g></svg>
+          <span>Policy 542</span>
+        </div>
+        <div class="ministry">
+          <h2>Main Branch Night Deposit</h2>
+          <p id="balance" class="ledger"></p>
+          <p id="deposit-says"></p>
+          <button id="slip" class="slip" type="button" hidden>HELD UNTIL 1:18. STILL BEING PROCESSED.</button>
+        </div>
+      </div>
       <div class="pair quiet-pair">
         <button id="quiet-door" class="portrait" type="button">
           <svg viewBox="0 0 48 60" aria-hidden="true"><path fill="#fff" stroke="#3b4a4a" stroke-width="2" d="M8 4h32v52H8z"/><circle cx="33" cy="31" r="2" fill="#3b4a4a"/></svg>
@@ -204,6 +216,7 @@
     <summary aria-label="Corner clock and complaints"><span>FRI <b id="corner-time">1:51</b> AM</span> <span id="complaint-count" class="complaint-count"></span></summary>
     <div><strong>Complaints from rooms you left</strong><ol id="complaints"></ol><button id="room-sorry" class="plain" type="button">APOLOGISE TO ROOM</button></div>
   </details>
+  <div id="stowaways" class="stowaways" aria-hidden="true"></div>
   <aside id="hoof" class="hoof" aria-hidden="true" hidden><strong id="hoof-head"></strong><ol id="hoof-shelf"></ol></aside>
   <p id="organ" class="organ" aria-hidden="true"></p>
   <p id="mutter" class="mutter" aria-hidden="true" hidden></p>
@@ -258,6 +271,7 @@
   <script type="module" src="friday.js"></script>
   <script type="module" src="hole.js"></script>
   <script type="module" src="suitcase.js"></script>
+  <script type="module" src="deposit.js"></script>
   <script type="module" src="main.js"></script>
 </body>
 </html>

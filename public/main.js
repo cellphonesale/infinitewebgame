@@ -18,8 +18,9 @@ import { setupBazaar } from './bazaar.js';
 import { setupStare } from './stare.js';
 import { setupHole } from './hole.js';
 import { setupSuitcase } from './suitcase.js';
+import { setupDeposit } from './deposit.js';
 import { setupFriday } from './friday.js';
-import { organAt } from './gut.js';
+import { organAt, ORGANS } from './gut.js';
 
 const $ = id => document.getElementById(id);
 const MAX = 5;
@@ -103,7 +104,9 @@ setupStare({ store, say });
 setupHole({ store, say });
 setupSuitcase({ store, say });
 const unwell = setupUnwell({ store, say, pictures: THINGS.map(t => t.svg) });
-const corner = setupFriday({ store, organ: () => organAt(scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)) });
+const organ = () => organAt(scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight));
+const corner = setupFriday({ store, organ });
+setupDeposit({ store, say, section: () => ORGANS.indexOf(organ()) });
 const formOpen = () => !!document.querySelector('dialog[open]');   // the clock waits while you fill things in
 const socks = setupSocks({ store, say, furniture: () => items.filter(i => !i.guest) });
 
