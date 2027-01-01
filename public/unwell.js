@@ -139,7 +139,7 @@ export function setupUnwell({ store, say, pictures }) {
   addEventListener('pointermove', e => { aim.x = e.clientX; aim.y = e.clientY; }, { passive: true });
   addEventListener('pointerdown', e => {
     aim.x = e.clientX; aim.y = e.clientY;
-    if (sedated) return;
+    if (sedated || e.target.closest?.('#quiet, #quiet-door')) return;
     view.pokes.shift(); view.pokes.push({ x: e.clientX, y: e.clientY, born: performance.now() });
     drop(e.clientX, e.clientY);
   }, { passive: true });

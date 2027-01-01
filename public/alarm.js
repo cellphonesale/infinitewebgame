@@ -30,7 +30,7 @@ export function setupAlarm({ store, say }) {
   $('snooze').onclick = () => add(SNOOZE, minutes >= OWED ? 'Night Manager Gerald has made a note of that.' : 'Of course. Nine more minutes. Take your time.');
   document.addEventListener('click', e => {
     const button = e.target.closest?.('button');
-    if (button && button.id !== 'snooze' && minutes < OWED) add(1);
+    if (button && !button.closest('#quiet') && button.id !== 'snooze' && minutes < OWED) add(1);
   });
   show(minutes >= OWED ? 'Gerald is Night Manager. It is 1:18.' : 'It is 1:18. Somebody is taking the minutes.');
 }

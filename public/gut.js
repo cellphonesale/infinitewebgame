@@ -67,9 +67,9 @@ export function setupGut({ store, say, flushPage, isSedated }) {
   };
   $('flush').onclick = $('big-flush').onclick = flush;
 
-  addEventListener('pointerdown', e => { if (!isSedated() && !e.target.closest?.('#flush, #big-flush, #sedate')) deposit(e.clientX, e.clientY); }, { passive: true });
+  addEventListener('pointerdown', e => { if (!isSedated() && !e.target.closest?.('#flush, #big-flush, #sedate, #quiet, #quiet-door')) deposit(e.clientX, e.clientY); }, { passive: true });
   // It also does this on its own.
-  setInterval(() => { if (!document.hidden && !isSedated() && pile.length < FULL / 2 && !body.classList.contains('episode-flush')) deposit(Math.random() * innerWidth, innerHeight * 0.4); }, 7000);
+  setInterval(() => { if (!document.hidden && !isSedated() && !$('quiet').open && pile.length < FULL / 2 && !body.classList.contains('episode-flush')) deposit(Math.random() * innerWidth, innerHeight * 0.4); }, 7000);
   setInterval(() => {
     if (document.hidden || isSedated() || document.querySelector('dialog[open]')) return;
     if (!mutterDeck.length) mutterDeck = [...MUTTERS].sort(() => Math.random() - 0.5);

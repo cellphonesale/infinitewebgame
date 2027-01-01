@@ -339,3 +339,30 @@ dialog { border: 7px solid var(--poo); border-radius: 44px 58px 40px 64px / 56px
 }
 .sedated :is(.thing, .main, .nurse #flush) { animation: none; }
 @media (prefers-reduced-motion: reduce) { .thing, .main, .mutter, .nurse #flush { animation: none !important; } }
+
+/* --- the horse museum ------------------------------------------------ */
+.hoof { position: fixed; left: 12px; top: 12px; z-index: 22; width: min(330px, 80vw); pointer-events: none; background: #d9a93c; color: var(--ink); border: 4px double var(--ink); padding: 10px 14px; font-family: Georgia, serif; box-shadow: 5px 6px 0 #2a1f3dcc; animation: slide-in .4s ease-out; }
+.hoof ol { list-style: none; margin: 6px 0 0; padding: 6px 0 0; border-top: 1px solid var(--ink); font-size: .75rem; }
+.hoof ol:empty { display: none; }
+@keyframes slide-in { from { transform: translateX(-110%); } }
+
+/* --- the quiet room: everything above stops at this door ------------- */
+.pair.quiet-pair { rotate: none; box-shadow: none; animation: none; justify-self: center; border-radius: 8px; }
+.pair.quiet-pair > * { background: #eef3f1; color: #22302f; border-color: #3b4a4a; border-width: 2px; border-radius: 0; font-family: system-ui, sans-serif; }
+.quiet-pair h2 { font-family: inherit; }
+#quiet, #quiet * { cursor: auto; font-family: system-ui, sans-serif; text-shadow: none; animation: none; }
+#quiet { background: #f6f9f8; color: #22302f; border: 1px solid #b9c7c4; border-radius: 8px; outline: 0; width: min(620px, calc(100vw - 24px)); padding: 26px 28px; line-height: 1.5; }
+#quiet::backdrop { background: #dfe8e5; }
+#quiet h2 { font-size: 1.4rem; margin-bottom: 10px; }
+#quiet h3 { font-size: 1.25rem; margin: 18px 0 8px; outline: 0; }
+#quiet p { margin: 0 0 14px; }
+#quiet a { color: #0b5a63; font-weight: 600; }
+.quiet-help { background: #e2edea; border-radius: 6px; padding: 10px 14px; }
+#quiet fieldset { border: 0; padding: 0; margin: 0 0 20px; gap: 2px; }
+#quiet legend { font-weight: 600; padding: 0; margin-bottom: 6px; }
+#quiet label { justify-content: flex-start; align-items: flex-start; min-height: 36px; padding: 6px 0; gap: 10px; }
+#quiet input { width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: #0b5a63; }
+.quiet-row { display: flex; flex-wrap: wrap; gap: 10px; }
+#quiet button { min-height: 46px; padding: 8px 20px; border-radius: 6px; border: 1px solid #0b5a63; background: #fff; color: #0b5a63; font-weight: 600; cursor: pointer; }
+#quiet button[type=submit] { background: #0b5a63; color: #fff; }
+#quiet :focus-visible { outline: 3px solid #0b5a63; }

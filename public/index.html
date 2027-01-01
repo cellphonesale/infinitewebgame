@@ -123,6 +123,16 @@
           <p id="alarm-says"></p>
         </div>
       </div>
+      <div class="pair quiet-pair">
+        <button id="quiet-door" class="portrait" type="button">
+          <svg viewBox="0 0 48 60" aria-hidden="true"><path fill="#fff" stroke="#3b4a4a" stroke-width="2" d="M8 4h32v52H8z"/><circle cx="33" cy="31" r="2" fill="#3b4a4a"/></svg>
+          <span>Go in</span>
+        </button>
+        <div class="ministry">
+          <h2>The quiet room</h2>
+          <p>A short check-in about mood and bipolar disorder. It is calm in here, and it is not a joke.</p>
+        </div>
+      </div>
     </section>
     <section class="exit">
       <h2>The exit</h2>
@@ -134,6 +144,7 @@
   </main>
   <p id="bulletin" class="bulletin" aria-hidden="true" hidden></p>
   <div class="nurse"><button id="episode" type="button">Have an episode</button><button id="sedate" type="button">Sedate the page</button><button id="flush" type="button">FLUSH <span id="gut-gauge"></span></button></div>
+  <aside id="hoof" class="hoof" aria-hidden="true" hidden><strong id="hoof-head"></strong><ol id="hoof-shelf"></ol></aside>
   <p id="organ" class="organ" aria-hidden="true"></p>
   <p id="mutter" class="mutter" aria-hidden="true" hidden></p>
   <p id="live" class="sr" role="status"></p>
@@ -145,6 +156,25 @@
     <button id="release" class="go" type="button">This is a horse</button>
     <div class="actions"><button id="draw-it" class="plain" type="button">Draw it for me</button><button id="rub-out" class="plain" type="button">Rub it out</button><button id="keep" class="plain" type="button">No horse</button></div>
   </div></dialog>
+  <dialog id="quiet" aria-labelledby="quiet-title">
+    <h2 id="quiet-title">The quiet room</h2>
+    <p class="quiet-help">If you might hurt yourself, or you feel unsafe, please contact someone now. In the US, call or text <a href="tel:988">988</a>. Anywhere else, <a href="https://findahelpline.com" target="_blank" rel="noopener noreferrer">findahelpline.com</a> lists free lines by country. In an emergency, call your local emergency number.</p>
+    <form id="quiet-form">
+      <p>These questions are about changes that can happen in bipolar disorder. This is not a medical test and cannot tell you whether you have it. It can help you work out what to say to someone who can. Nothing you choose is saved or sent.</p>
+      <fieldset><legend>Has there been a stretch of several days or more when you were clearly not your usual self, and any of these were true?</legend><div id="quiet-signs"></div></fieldset>
+      <fieldset><legend>Did several of those happen during the same stretch of time?</legend><label><input type="radio" name="together" value="yes"> Yes</label><label><input type="radio" name="together" value="no"> No</label><label><input type="radio" name="together" value="unsure"> Not sure, or none apply</label></fieldset>
+      <fieldset><legend>How much trouble did they cause, for example with work, money, family or the law?</legend><label><input type="radio" name="trouble" value="none"> None</label><label><input type="radio" name="trouble" value="minor"> A little</label><label><input type="radio" name="trouble" value="moderate"> A fair amount</label><label><input type="radio" name="trouble" value="serious"> A lot</label></fieldset>
+      <fieldset><legend>Have you also had two weeks or more of feeling low or empty, or losing interest in things, most of the day?</legend><label><input type="radio" name="low" value="yes"> Yes</label><label><input type="radio" name="low" value="no"> No</label><label><input type="radio" name="low" value="unsure"> Not sure</label></fieldset>
+      <div class="quiet-row"><button type="submit">See what this might mean</button><button type="button" class="quiet-leave">Leave</button></div>
+    </form>
+    <div id="quiet-result" hidden>
+      <h3 id="quiet-head" tabindex="-1"></h3>
+      <p id="quiet-body"></p>
+      <p>A doctor can go through this properly, often starting with a real screening form such as the Mood Disorder Questionnaire. It helps to tell them when the changes happened, how long they lasted, how you slept, and whether anyone in your family has had something similar.</p>
+      <p>Your answers were not saved.</p>
+      <div class="quiet-row"><button type="button" class="quiet-leave">Go back to the game</button></div>
+    </div>
+  </dialog>
   <dialog id="pond" aria-labelledby="pond-title"><form id="form-3695" class="stable">
     <h2 id="pond-title">Form 3695: Application to Move Gravity</h2>
     <fieldset><legend>Motion</legend><label><input type="radio" name="motion" value="float" checked> Float</label><label><input type="radio" name="motion" value="sink"> Sink</label></fieldset>
@@ -161,6 +191,7 @@
   <script type="module" src="nobody.js"></script>
   <script type="module" src="alarm.js"></script>
   <script type="module" src="gut.js"></script>
+  <script type="module" src="hoof.js"></script>
   <script type="module" src="main.js"></script>
 </body>
 </html>
