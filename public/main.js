@@ -285,7 +285,7 @@ setupPhoneIn({ store, say, burp, goTo: districts.goTo });
 setupSnooze({ store, say, burp, calm: unwell.quiet });
 setupDisco({ store, say, burp, calm: unwell.quiet });
 const tabs = setupTabs({ store });
-setupAtlas({ goTo: room => { tabs.show('home'); districts.goTo(room); }, say, calm: unwell.quiet });
+setupAtlas({ store, goTo: room => { tabs.show('home'); districts.goTo(room); }, say, calm: unwell.quiet });
 const company = setupCompany({ store, say, tabs });
 setupMailroom({ store, say, burp, office, tabs, filed: company.file });
 $('map-change').onclick = () => $('map-lever').click();
