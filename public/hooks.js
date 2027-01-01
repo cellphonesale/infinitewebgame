@@ -1,0 +1,9 @@
+// The one place where features tell each other things. send('name') from anywhere; listen for "idle" from anywhere.
+// Everything that happens also makes the town hum, and the hum changes everything else: pay, prices, lights and speed.
+export const FADE_S = 45, GIVE = 9;
+export const louder = (h, same) => Math.min(100, h + (same ? GIVE / 3 : GIVE)), fade = (h, s) => Math.max(0, h * 0.5 ** (s / FADE_S));
+let level = 0, at = 0, last = '';
+export const hum = (now = Date.now()) => fade(level, Math.max(0, (now - at) / 1000));
+export function send(id) { const now = Date.now(); level = louder(hum(now), id === last); at = now; last = id; dispatchEvent(new CustomEvent('idle', { detail: id })); }
+// What the hum is worth, from ×1 in silence to ×2 at full volume.
+export const lift = (h = hum()) => 1 + h / 100;

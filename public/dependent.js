@@ -57,6 +57,7 @@ export function setupDependent({ say, burp }) {
   // With two hungry things in town, only one button is ever renamed.
   const look = (where, pressed) => { if (!$('feed-me').hidden) return; const b = choose([...where.querySelectorAll('button')].filter(edible), pressed); sign.put(b, b ? lineAt(b) : SAYS); };
   const arrive = pressed => { full = false; idle = 0; sign.off(); if (!awake || !room) return; room.append(rider); look(room, pressed); const mine = aside(room.dataset.room); tell(sign.on ? `${mine} ${lineAt(sign.on)}` : [...room.querySelectorAll('button')].some(b => b.offsetParent) ? mine : `${mine} There is nothing to eat in here. I will wait.`); };
+  addEventListener('roomopen', e => { if (e.detail === room) return; room = e.detail; last = null; arrive(null); });
   addEventListener('click', e => {
     const to = e.target.closest?.('.shelf > [data-room]'); if (!to || to === room || to.matches('.quiet-pair')) return;
     room = to; last = e.target.closest('button'); arrive(last);

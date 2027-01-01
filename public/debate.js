@@ -59,6 +59,8 @@ export function setupDebate({ store, say, burp }) {
   };
   // Pressing again while they are talking does nothing, so a double press cannot skip or stack a motion.
   $('wd-go').onclick = () => { if (next === null) play(script(MOTIONS[motion])); };
+  // The wet podium can be wrung out, for as long as it is raining on it.
+  let cups = 0; $('wd-wring').onclick = () => { if (stage.dataset.prop !== 'rain') return; cups++; const b = $('wd-wring'); b.classList.remove('wd-squelch'); void b.offsetWidth; b.classList.add('wd-squelch'); line.textContent = `You wring out the podium. ${cups} ${cups === 1 ? 'cup' : 'cups'} of weather. ${['AGAINST says it is sweat.', 'FOR drinks it.', 'The cup has asked for a lawyer.'][cups % 3]}`; say(line.textContent); };
   // If you leave in the middle, the court waits and starts that motion again.
   addEventListener('districtchange', () => { if (next !== null) rest('You left. They will start that one again.'); else stage.dataset.prop = ''; });
   rest('FOR and AGAINST are ready.');

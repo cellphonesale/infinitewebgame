@@ -13,7 +13,7 @@ export function nearest(boxes, p) {
 }
 
 // Two hungry things stick signs on buttons. Neither may cover these: choices you have to see, the tabs, and the quiet room.
-export const NEVER = '.quiet-pair, .tally-pair, .ring, .wait-row, #districts, .atlas, .nurse, dialog';
+export const NEVER = '.quiet-pair, .tally-pair, .ring, .wait-row, #districts, .atlas, .nurse, .town, .doors, .wire-bar, .tabview, .tabbar, dialog';
 // Buttons that bet, pay, spend or cost you something. A joke on one of these could make somebody do it by accident, so neither hungry thing signs them.
 export const SPENDS = '#bet-final, #bet-not, #pay-sock, #np-lump, #b362, #b362-pay, #print, #print-all, #settle, #bath-hold, #pay, .tal-half, .tal-burn';
 // True when the sign would touch something it must never cover.

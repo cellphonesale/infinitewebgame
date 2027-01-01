@@ -30,7 +30,7 @@ test('every hidden fixture has its own round, in order, and the quiet room is ne
   const html = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
   const rounds = [...new Set([...html.matchAll(/data-grow="(\d+)"/g)].map(m => Number(m[1])))].sort((a, b) => a - b);
   assert.deepEqual(rounds, rounds.map((_, i) => i + 1));
-  assert.ok(rounds.length >= 10);
+  assert.ok(rounds.length >= 3); assert.ok(!/data-room="[a-z]+"[^>]* hidden/.test(html), 'every room is open from the first visit');
   for (const c of ['quiet-pair', 'casino-pair', 'repo-pair', 'arcade-pair']) assert.ok(!new RegExp(`class="pair ${c}"[^>]*data-grow`).test(html), c);
   const ids = [...html.matchAll(/ id="([^"]+)"/g)].map(m => m[1]);
   assert.equal(new Set(ids).size, ids.length, 'duplicate ids');

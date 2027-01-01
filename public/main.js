@@ -65,10 +65,17 @@ import { setupGooseCopier } from './goosecopier.js';
 import { setupToaster } from './toaster.js';
 import { setupUtah } from './utahgrid.js';
 import { setupDistricts } from './districts.js';
-import { setupAtlas } from './atlas.js';
+import { setupAtlas, nameOf } from './atlas.js';
 import { setupTabs } from './tabs.js';
-import { setupCompany } from './company.js';
-import { setupMailroom } from './mailroom.js';
+import { setupTown, ART } from './town.js';
+import { setupWires } from './wires.js';
+import { hum } from './hooks.js';
+import { setupLetGo } from './letgo.js';
+import { setupParlour } from './parlour.js';
+import { setupWorld as setupGlobeWorld } from './globeworld.js';
+import { setupMarket } from './market.js';
+import { setupCompany, floorName } from './company.js';
+import { setupMailroom, newestMail } from './mailroom.js';
 import { setupSleepwalk } from './sleepwalk.js';
 import { setupShredder } from './shredder.js';
 import { setupRaland } from './raland.js';
@@ -241,7 +248,7 @@ setupToiletCentral({ store, say, burp });
 setupCustoms({ store, say, burp });
 setupUpdate({ store, say, burp });
 setupVisits();
-const districts = setupDistricts({ store });
+const districts = setupDistricts({ store, nameOf });
 setupLunchbox({ store, say, burp, calm: unwell.quiet });
 setupSecession({ store, say, burp });
 setupTide({ store, say, calm: unwell.quiet });
@@ -285,9 +292,17 @@ setupPhoneIn({ store, say, burp, goTo: districts.goTo });
 setupSnooze({ store, say, burp, calm: unwell.quiet });
 setupDisco({ store, say, burp, calm: unwell.quiet });
 const tabs = setupTabs({ store });
-setupAtlas({ store, goTo: room => { tabs.show('home'); districts.goTo(room); }, say, calm: unwell.quiet });
+const things = setupParlour({ store, say, office, things: THINGS, newest: () => newestMail(store.get('mailroom')) });
+const world = setupGlobeWorld({ store, say, burp, toBazaar: () => market.open() }), market = setupMarket({ store, say, burp, office, toGlobe: () => world.open() });
+const town = setupTown({ store, say, goTo: districts.goTo, windows: { world: world.open, market: market.open, things: () => things.open() } });
+$('globe').onclick = world.open;
+setupAtlas({ store, goTo: room => { tabs.show('home'); town.inside(false); districts.goTo(room); }, say, calm: unwell.quiet });
 const company = setupCompany({ store, say, tabs });
 setupMailroom({ store, say, burp, office, tabs, filed: company.file });
+const pins = setupWires({ store, say, beep, calm: unwell.quiet, sourceName: id => (id.startsWith('floor:') ? floorName(Number(id.slice(6))) : 'Something'), artOf: id => ART[{ globe: 'world', soup: 'things', goose: 'goose', alarm: 'alarm', socks: 'ministry', crash: 'map' }[id]], pay: company.crumb });
+company.plug(pins);
+setupLetGo({ store, say, beep, tabs });
+setInterval(() => { const h = Math.round(hum()), text = `${h > 2 ? `Hum ${h}%. ` : ''}${company.purse()} crumbs`; if (document.documentElement.dataset.hum !== String(h)) { document.documentElement.dataset.hum = h; document.documentElement.style.setProperty('--hum', h); } if ($('wire-purse').textContent !== text) $('wire-purse').textContent = text; }, 500);
 $('map-change').onclick = () => $('map-lever').click();
 const map = setupWorld({ store, say, paintAs: unwell.paintAs, quiet: unwell.quiet });
 setupUsher({ say });
@@ -298,7 +313,7 @@ const crumbs = setupCrumb({ store, say, burp });
 const growth = setupUnlock({ store });
 setInterval(() => { if (!document.hidden && !document.querySelector('dialog[open]')) burp(1 + Math.floor(Math.random() * 7)); }, 13000);
 setupDeposit({ store, say, section: () => ORGANS.indexOf(organ()) });
-const formOpen = () => document.body.dataset.tab !== 'home' || !!document.querySelector('dialog[open]');   // the clock waits while you fill things in
+const formOpen = () => document.body.dataset.tab !== 'home' || document.body.dataset.in !== 'parlour' || !!document.querySelector('dialog[open]');   // the clock waits while you fill things in
 const socks = setupSocks({ store, say, furniture: () => items.filter(i => !i.guest) });
 
 // --- the globe ---------------------------------------------------------
@@ -561,12 +576,12 @@ drawTheBranch();
 startRound();
 running = false;
 drawRoad();
-card(`<h2 id="card-title">Something is coming.</h2>
+town.begin(() => card(`<h2 id="card-title">Something is coming.</h2>
   <p>You are the host. It has never been to a house before, but it has opinions.</p>
   <ul><li>Tap a thing, then tap a place in the parlour. Everything in the hall must go in.</li>
   <li>It will send telegrams. Do what they say. “Touching” means side by side or front to back, not diagonal.</li>
   <li>Each demand you miss costs a cup of composure. You have five.</li></ul>
   <p>There is always at least one correct room. The page is also unwell. If it fills up, flush it.</p>`,
-  'Prepare the parlour', () => { running = true; drawRoad(); });
+  'Prepare the parlour', () => { running = true; drawRoad(); }));
 tabs.show(store.get('tab'));
 document.documentElement.dataset.open = '1';   // the last line: everything above it worked
