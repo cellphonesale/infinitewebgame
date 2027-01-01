@@ -1,7 +1,7 @@
 // Everything the nine complainers mention can be pressed, inside the sentence that mentions it.
 // A thing that exists takes you to it. A thing that does not exist says something for itself.
 const PLACES = {
-  'thing:soup': ['the soup', 'soup', 'spoon'], 'thing:clock': ['the clock'], 'room:goose': ['the goose'], 'thing:fern': ['the fern', 'leaf', 'leaves', 'plant'], 'thing:trombone': ['the trombone', 'b flat', 'note', 'house'], 'thing:cabinet': ['the filing cabinet', 'drawers', 'drawer', 'folder', 'slips', 'slip'], 'room:ladle': ['spill'],
+  'thing:soup': ['the soup', 'soup', 'spoon'], 'thing:clock': ['the clock'], 'thing:lamp': ['the lamp', 'flicker'], 'thing:chair': ['seat'], 'room:customs': ['weighed'], 'thing:stair': ['the one stair'], 'thing:portrait': ['the portrait of a door'], 'room:goose': ['the goose'], 'thing:fern': ['the fern', 'leaf', 'leaves', 'plant'], 'thing:trombone': ['the trombone', 'b flat', 'note', 'house'], 'thing:cabinet': ['the filing cabinet', 'drawers', 'drawer', 'folder', 'slips', 'slip'], 'room:ladle': ['spill'],
   'room:ministry': ['envelopes', 'envelope', 'horses', 'horse', 'portrait', 'plaque', 'door'], 'room:stairs': ['small doors'], 'room:waitroom': ['that clock', '2:05', 'minute', 'friday'], 'tab:company': ['floors', 'floor', 'prints', 'my copy', 'copy'],
 };
 const SAYS = {

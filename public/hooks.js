@@ -2,6 +2,7 @@
 // Everything that happens also makes the town hum, and the hum changes everything else: pay, prices, lights and speed.
 // Who has given up on you, by kind, with their name. Kept by the post office, and read by the company, the map and the pins.
 export const sulking = new Map(), softened = new Set();   // softened: the ones who saw you look
+export const slighted = new Map();   // Lamp, Chair and Ham count what you do to them. Once one has counted anything, it can be pinned.
 export const FADE_S = 45, GIVE = 9;
 export const louder = (h, same) => Math.min(100, h + (same ? GIVE / 3 : GIVE)), fade = (h, s) => Math.max(0, h * 0.5 ** (s / FADE_S));
 let level = 0, at = 0, last = '';
