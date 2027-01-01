@@ -16,6 +16,8 @@ import { setupHoof } from './hoof.js';
 import { setupWarning } from './warning.js';
 import { setupBazaar } from './bazaar.js';
 import { setupStare } from './stare.js';
+import { setupHole } from './hole.js';
+import { setupSuitcase } from './suitcase.js';
 import { setupFriday } from './friday.js';
 import { organAt } from './gut.js';
 
@@ -98,6 +100,8 @@ setupHoof({ store });
 setupWarning({ store, say });
 setupBazaar({ store, say });
 setupStare({ store, say });
+setupHole({ store, say });
+setupSuitcase({ store, say });
 const unwell = setupUnwell({ store, say, pictures: THINGS.map(t => t.svg) });
 const corner = setupFriday({ store, organ: () => organAt(scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)) });
 const formOpen = () => !!document.querySelector('dialog[open]');   // the clock waits while you fill things in
