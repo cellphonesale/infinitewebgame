@@ -46,7 +46,7 @@ export function setupHoof({ store }) {
   };
   setInterval(() => {
     if (document.hidden || $('quiet').open) { moved = true; return; }
-    const button = x < 0 ? null : document.elementFromPoint(x, y)?.closest('button') ?? null;
+    const button = x < 0 ? null : document.elementFromPoint(x, y)?.closest('button:not(#friday *)') ?? null;
     const event = watch(button, moved || x < 0);
     moved = false;
     if (event === 'hoof') {

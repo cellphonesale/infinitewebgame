@@ -148,6 +148,18 @@
           <p id="receipt" class="stamp" hidden>RECEIPT No. 3903: ONE CRUMB</p>
         </div>
       </div>
+      <div class="pair booth-pair">
+        <button id="repay" class="portrait" type="button">
+          <svg id="booth" viewBox="0 0 110 80" aria-hidden="true"><g stroke="#2a1f3d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><g class="ball"><path fill="#fff6e6" d="M4 42Q55-16 106 42 55 98 4 42z"/><circle cx="55" cy="41" r="21" fill="#4f9d8b"/><circle class="pupil" cx="55" cy="41" r="9" fill="#2a1f3d"/><circle cx="48" cy="34" r="4" fill="#fff" stroke="none"/></g><path class="lash" fill="none" d="M4 42q51 30 102 0M20 52l-6 9M55 58v11M90 52l6 9"/><g class="sweat" fill="#8fd0ee" stroke-width="2"><path d="M14 8q-7 11 0 14 8-3 0-14zM97 4q-7 11 0 14 8-3 0-14zM84 62q-6 10 0 13 7-3 0-13z"/></g></g></svg>
+          <span>REPAY STARE (hold)</span>
+        </button>
+        <div class="ministry">
+          <h2>The Staring Booth</h2>
+          <p id="stare-debt" class="plaque"></p>
+          <p id="stare-says"></p>
+          <p id="iou" class="stamp" hidden></p>
+        </div>
+      </div>
       <div class="pair quiet-pair">
         <button id="quiet-door" class="portrait" type="button">
           <svg viewBox="0 0 48 60" aria-hidden="true"><path fill="#fff" stroke="#3b4a4a" stroke-width="2" d="M8 4h32v52H8z"/><circle cx="33" cy="31" r="2" fill="#3b4a4a"/></svg>
@@ -169,6 +181,10 @@
   </main>
   <p id="bulletin" class="bulletin" aria-hidden="true" hidden></p>
   <div class="nurse"><button id="episode" type="button">Have an episode</button><button id="sedate" type="button">Sedate the page</button><button id="flush" type="button">FLUSH <span id="gut-gauge"></span></button></div>
+  <details id="friday" class="friday-corner">
+    <summary aria-label="Corner clock and complaints"><span>FRI <b id="corner-time">1:51</b> AM</span> <span id="complaint-count" class="complaint-count"></span></summary>
+    <div><strong>Complaints from rooms you left</strong><ol id="complaints"></ol><button id="room-sorry" class="plain" type="button">APOLOGISE TO ROOM</button></div>
+  </details>
   <aside id="hoof" class="hoof" aria-hidden="true" hidden><strong id="hoof-head"></strong><ol id="hoof-shelf"></ol></aside>
   <p id="organ" class="organ" aria-hidden="true"></p>
   <p id="mutter" class="mutter" aria-hidden="true" hidden></p>
@@ -219,6 +235,8 @@
   <script type="module" src="hoof.js"></script>
   <script type="module" src="warning.js"></script>
   <script type="module" src="bazaar.js"></script>
+  <script type="module" src="stare.js"></script>
+  <script type="module" src="friday.js"></script>
   <script type="module" src="main.js"></script>
 </body>
 </html>

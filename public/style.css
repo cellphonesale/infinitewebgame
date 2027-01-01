@@ -375,3 +375,26 @@ dialog { border: 7px solid var(--poo); border-radius: 44px 58px 40px 64px / 56px
 #stall.wobbling { animation: wobble .6s ease-out; }
 @keyframes wobble { 20% { transform: skewX(13deg); } 45% { transform: skewX(-10deg); } 70% { transform: skewX(6deg); } 88% { transform: skewX(-3deg); } }
 @media (prefers-reduced-motion: reduce) { #stall.wobbling { animation: none; } }
+
+.booth-pair > .ministry { background: #b9dce0; }
+#repay { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+#booth .lash, #booth .sweat { visibility: hidden; }
+#booth .pupil { transition: r 3s linear; }
+#booth.staring .pupil { r: 17px; }
+#booth.sweating .sweat, #booth.shut .lash { visibility: visible; }
+#booth.shut .ball { visibility: hidden; }
+
+/* --- the corner, where it is Friday ---------------------------------- */
+.friday-corner { position: absolute; right: 6px; top: 6px; z-index: 15; background: var(--ink); color: var(--cream); border: 2px solid var(--gold); font-size: .72rem; max-width: 270px; }
+.friday-corner summary { list-style: none; cursor: inherit; min-height: 32px; padding: 6px 8px; text-align: right; }
+.friday-corner summary::-webkit-details-marker { display: none; }
+.complaint-count { background: #f2c230; color: var(--ink); font-weight: 700; padding: 0 5px; border-radius: 9px; }
+.complaint-count:empty { display: none; }
+.friday-corner > div { background: var(--cream); color: var(--ink); padding: 10px 12px; }
+.friday-corner ol { list-style: none; margin: 6px 0 10px; padding: 0; display: grid; gap: 5px; }
+.friday-corner .forgiven { opacity: .7; }
+.friday-corner button { min-height: 44px; padding: 6px 12px; }
+.friday-corner.rung summary, .friday-corner.panic summary { animation: shake .16s linear infinite; }
+.friday-corner.panic { border-color: #ff8d75; }
+@media (min-width: 1180px) { .friday-corner { position: fixed; } }
+@media (prefers-reduced-motion: reduce) { .friday-corner summary { animation: none !important; } }

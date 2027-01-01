@@ -15,6 +15,9 @@ import { setupQuiet } from './quiet.js';
 import { setupHoof } from './hoof.js';
 import { setupWarning } from './warning.js';
 import { setupBazaar } from './bazaar.js';
+import { setupStare } from './stare.js';
+import { setupFriday } from './friday.js';
+import { organAt } from './gut.js';
 
 const $ = id => document.getElementById(id);
 const MAX = 5;
@@ -94,7 +97,9 @@ setupQuiet();
 setupHoof({ store });
 setupWarning({ store, say });
 setupBazaar({ store, say });
+setupStare({ store, say });
 const unwell = setupUnwell({ store, say, pictures: THINGS.map(t => t.svg) });
+const corner = setupFriday({ store, organ: () => organAt(scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)) });
 const formOpen = () => !!document.querySelector('dialog[open]');   // the clock waits while you fill things in
 const socks = setupSocks({ store, say, furniture: () => items.filter(i => !i.guest) });
 
@@ -340,7 +345,7 @@ function arrive() {
   card(`${who}<h2 id="card-title">It was ${guest.says}, and you have lost your composure.</h2>${list}
     <p>${guest.label} will be doing the hosting from now on. You have been asked to wait outside, far away, and then approach slowly.</p>
     <p><strong>You let in ${hosted}.</strong> Your most is ${best}.</p>${twig}`,
-    'You are coming.', () => { round = 0; composure = MAX; lodgers = []; startRound(); });
+    'You are coming.', () => { round = 0; composure = MAX; lodgers = []; corner.reset(); startRound(); });
 }
 
 // --- controls ----------------------------------------------------------
