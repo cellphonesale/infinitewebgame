@@ -1,6 +1,6 @@
 import { rnd, pick, combine, critter } from './endless.js';
 import { ODD, isOdd, oddEmail, RULE, FOUND, KEPT, surface, reply, unsubscribe, dispute, shut, reopen, readOdds, thread, picture } from './oddmail.js';
-import { send, shared } from './hooks.js';
+import { send, shared, claims, AWAY_MS } from './hooks.js';
 import { garble } from './pokes.js';
 import { jobAt } from './jobs.js';
 // The Raland post office. An email arrives, you catch the Raland it wants, feed it to the machine, and keep the invoice.
@@ -63,8 +63,7 @@ export function readRoom(raw) {
 export const newestMail = raw => { const s = readRoom(raw), id = s.inbox[0] ?? 1, m = email(id); return { id, from: m.from, text: m.en }; };
 const clock = ms => { const t = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; };
 const YOU = '<svg viewBox="0 0 80 66" aria-hidden="true"><g stroke="#17121f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path fill="#cfd6e6" d="M8 8h64v40H8zM30 48h20v8H30zM22 58h36"/><path fill="#ffd9b0" d="M28 48q-2-26 12-26t12 26z"/><path fill="none" d="M34 34v2M46 34v2M36 42h8"/></g></svg>';
-// One bounce of a thumb is one Raland, not two.
-export const BOUNCE_MS = 160;
+const sky = claims();
 export function setupMailroom({ store, say, burp, office, tabs, filed, goTo }) {
   let picked = 0, answer = '';
   const $ = id => document.getElementById(id), still = matchMedia('(prefers-reduced-motion: reduce)').matches; let s = tidy(readRoom(store.get('mailroom'))), held = null, closed = false, seen = 0, note = '', secs = 0, flock = [], word = '';
@@ -73,7 +72,7 @@ export function setupMailroom({ store, say, burp, office, tabs, filed, goTo }) {
   const tell = text => { word = text; $('mr-says').textContent = text; };
   // The Raland that is wanted is always somewhere in the flock.
   const herd = () => { const m = s.open && email(s.open); while (flock.length < 5) flock.push(Math.floor(Math.random() * KINDS)); if (m && m.want >= 0 && m.twist !== 'none' && !flock.includes(m.want) && !s.stock.includes(m.want)) flock[Math.floor(Math.random() * 5)] = m.want; [...$('mr-sky').children].forEach((b, i) => { if (b.dataset.kind === String(flock[i])) return; b.dataset.kind = flock[i]; b.innerHTML = draw(flock[i]); b.setAttribute('aria-label', `Catch the ${kindName(flock[i])}`); }); };
-  for (let i = 0; i < 5; i++) { const b = document.createElement('button'); b.type = 'button'; b.className = 'mr-fly'; b.style.setProperty('--i', i); let got = 0; b.onclick = () => { if (Date.now() - got < BOUNCE_MS) return; got = Date.now(); const n = flock[i]; flock[i] = (n + 1 + Math.floor(Math.random() * (KINDS - 1))) % KINDS; const treat = s.treat; office.earn(treat === 2 ? 2n : 1n); s = { ...s, treat: 0 }; if (treat) filed(); held = n; burp(1); if (s.stock.length >= STOCK) tell(`Caught. The tray was full, so the ${kindName(s.stock[0])} went home.`); else tell(treat === 2 ? `Caught: ${kindName(n)}. It heard about the ruling and brought a friend. 2 Ralands. My Company framed them both.` : treat === 1 ? `Caught: ${kindName(n)}. It gave you half, then felt bad and gave you the other half. My Company framed the apology.` : `Caught: ${kindName(n)}.`); put(caught(s, n)); }; $('mr-sky').append(b); }
+  for (let i = 0; i < 5; i++) { const b = document.createElement('button'); b.type = 'button'; b.className = 'mr-fly'; b.style.setProperty('--i', i); b.onclick = () => { if (!sky.take(i)) return; b.classList.add('mr-gone'); setTimeout(() => { sky.free(i); b.classList.remove('mr-gone'); }, AWAY_MS); const n = flock[i]; flock[i] = (n + 1 + Math.floor(Math.random() * (KINDS - 1))) % KINDS; const treat = s.treat; office.earn(treat === 2 ? 2n : 1n); s = { ...s, treat: 0 }; if (treat) filed(); held = n; burp(1); if (s.stock.length >= STOCK) tell(`Caught. The tray was full, so the ${kindName(s.stock[0])} went home.`); else tell(treat === 2 ? `Caught: ${kindName(n)}. It heard about the ruling and brought a friend. 2 Ralands. My Company framed them both.` : treat === 1 ? `Caught: ${kindName(n)}. It gave you half, then felt bad and gave you the other half. My Company framed the apology.` : `Caught: ${kindName(n)}.`); put(caught(s, n)); }; $('mr-sky').append(b); }
   // The odd ones are answered inside the letter, where the answer appears.
   function answers(m) {
     const yes = $('mr-yes'), no = $('mr-no'), list = $('mr-thread'), strange = !!m && isOdd(m.id), out = !!s.machine?.out; $('mr-odd').hidden = !strange; if (!strange) return;

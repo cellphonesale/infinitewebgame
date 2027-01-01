@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { claims, onetap } from '../public/hooks.js';
+import * as M from '../public/mailroom.js';
+import * as B from '../public/ballot.js';
+import { empty, pin, swap } from '../public/wires.js';
+const twenty = f => { let n = 0; for (let i = 0; i < 20; i++) if (f(i)) n++; return n; };
+test('one Raland hit twenty times, by finger and wire together, is claimed once', () => { const c = claims(); assert.equal(twenty(() => c.take('a')), 1); c.free('a'); assert.equal(twenty(() => c.take('a')), 1); });
+test('two Ralands in one place are two claims, so one tap takes only the one it hit', () => { const c = claims(); assert.equal(c.take(1), true); assert.equal(c.take(1), false); assert.equal(c.take(2), true); });
+test('twenty quick taps are one tap, and a later one counts again', () => { const t = onetap(400); assert.equal(twenty(i => t(1000 + i * 90)), 1); assert.equal(t(1000 + 19 * 90 + 400), true); });
+test('an invoice is collected once out of twenty', () => { let s = { ...M.begin(), inbox: [3], next: 4, machine: { mail: 3, ready: 0, left: 0, late: false, out: true } }; const kept = []; for (let i = 0; i < 20; i++) { s = M.collect(s); kept.push(s.kept); } assert.equal(new Set(kept).size, 1); });
+test('a vote settles once and a seat is swapped once out of twenty', () => { let v = B.ruled(B.fresh(), 'a', true); assert.equal(twenty(() => { const was = v; v = B.settle(v, '41'); return v !== was; }), 1); assert.equal(v.all, 1); let s = empty(); for (let i = 0; i < 5; i++) s = pin(s, `floor:${i}`, 'F'); assert.equal(twenty(() => { const was = s; s = swap(s, 'floor:1', 'judge', 'J'); return s !== was; }), 1); });

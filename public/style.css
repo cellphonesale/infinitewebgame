@@ -997,3 +997,5 @@ body:has(.play[open]) #burps, .play .burped, .play .burp { display: none !import
 .mr-album li.mr-wordy { padding-bottom: 54px; } .mr-album .mr-wordy i { max-width: calc(100% - 14px); font-size: .8rem; line-height: 1.1; text-align: center; rotate: -5deg; } .tw-mark .tw-af-prints { bottom: 34px; z-index: 2; } @media (max-width: 480px) { .tw-mark .tw-af-prints { bottom: 40px; } }
 .bt-herd { width: 100%; max-width: 300px; min-height: 120px; padding: 4px; background: #cfe9b8; border: 3px solid #17121f; border-radius: 10px; } .bt-herd svg { display: block; width: 100%; height: auto; } .bt-box button { justify-self: stretch; } .b3-button { min-height: 44px; }
 @media (max-height: 480px) { .bt-herd { max-width: 230px; } }
+/* Caught. The spot stays solid, so the same tap cannot fall through to the one behind. */
+.mr-gone { opacity: 0; transition: opacity .12s; }

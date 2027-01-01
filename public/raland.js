@@ -1,3 +1,4 @@
+import { claims, AWAY_MS } from './hooks.js';
 // Raland Invoice Office 3905. Totals are BigInt, so there is no most. The account only holds what you owe, in tenths.
 export const FIRST = 3905n, PRINT = 3n, BACK = 4n, TOWEL = 5, LIMIT = 8n, SELF = 8930, WAITING = 99, INBOX = 12, PULL_MS = 150, MAIL_S = 8;
 export const open = () => ({ pocket: 0n, owed: 0, mails: 0, printed: 0n, waiting: [], settled: 0, letters: 0, inbox: [] });
@@ -81,7 +82,7 @@ export function setupRaland({ store, say, burp }) {
     say(s.settled > was.settled ? 'Ka-chunk. Towel invoice collected.' : `Ka-chunk. ${short(s.printed)} invoices. ${short(s.pocket)} Ralands.`);
   };
   $('raland').onclick = () => put(click(s), letter(s.mails + 1));
-  const drifter = $('drifter'); drifter.onclick = () => { put(caught(s)); drifter.style.top = `${Math.round(Math.random() * 44)}px`; say('Caught a Raland.'); };
+  const drifter = $('drifter'), drift = claims(); drifter.onclick = () => { if (!drift.take(0)) return; drifter.classList.add('mr-gone'); setTimeout(() => { drift.free(0); drifter.classList.remove('mr-gone'); }, AWAY_MS); put(caught(s)); drifter.style.top = `${Math.round(Math.random() * 44)}px`; say('Caught a Raland.'); };
   $('print').onclick = () => pull(x => print(x)); $('print-all').onclick = () => pull(printAll); $('settle').onclick = () => pull(settle);
   // The post only arrives while somebody is looking at the office.
   new IntersectionObserver(e => { near = e.at(-1).isIntersecting; }).observe(card);

@@ -1,4 +1,4 @@
-import { shared } from './hooks.js';
+import { shared, onetap } from './hooks.js';
 import { combine, critter, pick, rnd } from './endless.js';
 import { garble } from './pokes.js';
 // Pins and wires. One system for the whole game: anything that idles can be pinned, and a pinned thing can be wired to anything else.
@@ -100,6 +100,8 @@ export function setupWires({ store, say, beep, calm, sourceName, artOf, pay, rea
   }, true);
   addEventListener('keydown', e => { if (e.key === 'Escape' && from) { from = null; draw(); toast('You put the wire down.'); } });
   addEventListener('idle', e => { if (e.detail === 'reborn') draw(); if (!has(e.detail)) return; if (!chain) pulse(e.detail); else if (again(chain, e.detail)) pulse(e.detail, chain.hops, chain.trail); });
+  // The list moves up when a pin leaves, so a second quick tap would land on the wrong one.
+  const first = onetap(400); $('wire-panel').addEventListener('click', e => { if (e.target.closest('.wire-add, .wire-off, .wire-cut') && !first(Date.now())) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
   $('wire-open').onclick = () => { open = !open; want = null; draw(); }; $('wire-pinany').onclick = () => { open = false; draw(); document.body.classList.add('pinning'); toast('Touch anything to pin it. It will fire whenever it is pressed or hit.'); const take = e => { if (e.target.closest('.tabbar')) return; e.preventDefault(); e.stopImmediatePropagation(); removeEventListener('click', take, true); document.body.classList.remove('pinning'); const el = touched(e.target), path = el.closest(DRY) ? null : pathOf(el); if (!path || find(path) !== el) return toast('That cannot be pinned. Try another.'); add(`el:${path}`, label(el)); }; setTimeout(() => addEventListener('click', take, true)); };
   // Time away does not count. Every clock on the bar carries on from where it stopped, so nothing has piled up.
   let ticked = Date.now(); setInterval(() => { const now = Date.now(), gap = now - ticked, paused = document.hidden || !!document.querySelector('dialog[open]'); ticked = now; for (const id of keys(due)) due[id] = resume(due[id], gap, paused); hang(); if (paused) return; for (const p of s.pins) { const t = every(p.id); if (!t) continue; due[p.id] ??= now + t; const chip = [...$('wire-chips').children].find(c => c.dataset.pin === p.id)?.querySelector('.wire-clock'); if (chip) chip.style.setProperty('--k', Math.max(0, Math.min(1, 1 - (due[p.id] - now) / t)).toFixed(2)); if (now >= due[p.id]) pulse(p.id); } }, 250);

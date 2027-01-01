@@ -11,3 +11,9 @@ export function drain(n) { const now = Date.now(), h = hum(now), took = Math.min
 export const shared = (key, read) => globalThis.addEventListener?.('storage', e => { if (e.key === `coming.${key}` && e.newValue !== null) read(e.newValue); });
 // What the hum is worth, from ×1 in silence to ×2 at full volume.
 export const lift = (h = hum()) => 1 + h / 100;
+
+// Whatever is caught is claimed first and paid for second. Until it is let go, nobody else can claim it, finger or wire.
+export function claims() { const held = new Set(); return { take: key => (held.has(key) ? false : (held.add(key), true)), free: key => held.delete(key) }; }
+// A run of quick taps is one tap. Each one pushes the end of the run back.
+export function onetap(ms) { let last = -Infinity; return now => { const first = now - last >= ms; last = now; return first; }; }
+export const AWAY_MS = 800;   // how long before the next one drifts into the same spot
