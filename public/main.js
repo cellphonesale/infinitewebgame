@@ -73,6 +73,7 @@ import { hum } from './hooks.js';
 import { setupLetGo } from './letgo.js';
 import { setupSpat, PEOPLE } from './spat.js';
 import { setupDepth } from './depth.js';
+import { setupJudge } from './judge.js';
 import { setupAftermath, FACES } from './aftermath.js';
 import { setupParlour } from './parlour.js';
 import { setupWorld as setupGlobeWorld } from './globeworld.js';
@@ -305,7 +306,8 @@ setupMailroom({ store, say, burp, office, tabs, goTo: room => districts.goTo(roo
 const loosened = setupLetGo({ store, say, beep, tabs });
 const spat = setupSpat({ store, say, burpLine, mark: town.mark, windows, company, office, goTo: districts.goTo, nameOf, swallowed: loosened.all, landed: loosened.add, settle: loosened.stop, loose: () => loosened.on });
 setupDepth({ store, say, burp, office, burpLine, calm: unwell.quiet, goTo: districts.goTo });
-const wreck = setupAftermath({ store, say, burp, goTo: districts.goTo, calm: unwell.quiet, office, company, burpLine });
+const judge = setupJudge({ store, say, burp, office, nameOf });
+const wreck = setupAftermath({ judge, store, say, burp, goTo: districts.goTo, calm: unwell.quiet, office, company, burpLine });
 const pins = setupWires({ ready: id => spat.has(id) || wreck.has(id), store, say, beep, calm: unwell.quiet, sourceName: id => (id.startsWith('floor:') ? floorName(Number(id.slice(6))) : 'Something'), artOf: id => PEOPLE[id]?.art ?? FACES[id] ?? ART[{ globe: 'world', soup: 'things', goose: 'goose', alarm: 'alarm', socks: 'ministry', crash: 'map' }[id]], pay: company.crumb });
 company.plug(pins);
 setInterval(() => { const h = Math.round(hum()), text = `${h > 2 ? `Hum ${h}%. ` : ''}${company.purse()} crumbs`; if (document.documentElement.dataset.hum !== String(h)) { document.documentElement.dataset.hum = h; document.documentElement.style.setProperty('--hum', h); } if ($('wire-purse').textContent !== text) $('wire-purse').textContent = text; }, 500);

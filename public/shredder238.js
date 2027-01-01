@@ -5,9 +5,11 @@ export const ankle = n => (n === 1 ? 61 : 12 + (n * 37) % 87);
 export const notice = (n, invoice) => `THE TOAD → YOU: Sock Notice ${FIRST + n - 1}. A photocopy of invoice ${invoice} has been eaten. Your invoice is now ${ankle(n)}% ankle.`;
 export const shred = s => (s.line.length >= PEGS ? s : { ...s, notices: s.notices + 1, line: [...s.line, s.notices + 1] });
 export const unpeg = (s, id) => (s.line.includes(id) ? { ...s, line: s.line.filter(x => x !== id), lefts: s.lefts + 1 } : s);
+// The judge kept one. It is written off, and the line says so for good.
+export const lose = (s, id) => (s.line.includes(id) ? { ...s, line: s.line.filter(x => x !== id), lost: (s.lost ?? 0) + 1 } : s);
 export const solvent = s => s.lefts >= GOAL;
 export function readLine(raw) {
-  try { const s = JSON.parse(raw), n = x => Number.isSafeInteger(x) && x >= 0; if (n(s.notices) && n(s.lefts) && Array.isArray(s.line) && s.line.length <= PEGS && new Set(s.line).size === s.line.length && s.line.every(x => n(x) && x > 0 && x <= s.notices) && s.lefts + s.line.length === s.notices) return { notices: s.notices, line: s.line, lefts: s.lefts }; } catch {}
+  try { const s = JSON.parse(raw), n = x => Number.isSafeInteger(x) && x >= 0; if (n(s.notices) && n(s.lefts) && Array.isArray(s.line) && s.line.length <= PEGS && new Set(s.line).size === s.line.length && s.line.every(x => n(x) && x > 0 && x <= s.notices) && (s.lost === undefined || n(s.lost)) && s.lefts + s.line.length + (s.lost ?? 0) === s.notices) return { notices: s.notices, line: s.line, lefts: s.lefts, ...(s.lost ? { lost: s.lost } : {}) }; } catch {}
   return dry();
 }
 const COLOURS = [['#d3222a', '#ffe94d'], ['#3b5ba8', '#fff6e6'], ['#4c9a52', '#f2b3bd'], ['#8a4fb0', '#9fd37a'], ['#e07b1f', '#2a1f3d'], ['#2b8f8f', '#fff6e6'], ['#d96a8a', '#3b5ba8']];
@@ -21,7 +23,7 @@ export function setupShredder238({ store, say, burp, office, calm }) {
   let s = readLine(store.get('washing')), seconds = 0;
   const show = text => {
     row.replaceChildren(...s.line.map(id => { const b = document.createElement('button'); b.type = 'button'; b.className = 'peg-sock'; b.dataset.sock = id; b.setAttribute('aria-label', `Sock ${FIRST + id - 1}. Pay 3 Ralands.`); b.innerHTML = drawSock(id); return b; }));
-    row.hidden = !s.line.length; $('washing-says').textContent = text ?? (s.notices ? `Left socks: ${s.lefts}${solvent(s) ? '' : ` of ${GOAL}`}. A sock costs 3 Ralands.` : 'The Toad’s washing line is empty. Print an invoice and wait.');
+    row.hidden = !s.line.length; $('washing-says').textContent = text ?? (s.notices ? `Left socks: ${s.lefts}${solvent(s) ? '' : ` of ${GOAL}`}. A sock costs 3 Ralands.${s.lost ? ` Kept by the judge: ${s.lost}.` : ''}` : 'The Toad’s washing line is empty. Print an invoice and wait.');
     $('solvency').hidden = !solvent(s);
   };
   const save = () => store.set('washing', JSON.stringify(s));
@@ -33,5 +35,7 @@ export function setupShredder238({ store, say, burp, office, calm }) {
     const text = solvent(s) && !was ? 'Eight left socks! The Toad has printed your certificate.' : `It came back as a LEFT sock. It is always left. Left socks: ${s.lefts}.`; show(text); say(text);
   };
   setInterval(() => { if (calm() || document.hidden || document.querySelector('dialog[open]') || !office.newest() || ++seconds < EVERY_S) return; seconds = 0; eat(); }, 1000);
+  addEventListener('exhibit', e => { const was = s; s = lose(s, e.detail.id); if (s === was) return; e.detail.taken = true; save(); show(); });
+  addEventListener('socked', e => { const was = s; s = unpeg(s, e.detail.id); if (s === was) return; save(); show(`The judge returned one. Left socks: ${s.lefts}.`); });
   show(); return { eat };
 }
