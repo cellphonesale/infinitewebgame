@@ -5,5 +5,7 @@ export const louder = (h, same) => Math.min(100, h + (same ? GIVE / 3 : GIVE)), 
 let level = 0, at = 0, last = '';
 export const hum = (now = Date.now()) => fade(level, Math.max(0, (now - at) / 1000));
 export function send(id) { const now = Date.now(); level = louder(hum(now), id === last); at = now; last = id; dispatchEvent(new CustomEvent('idle', { detail: id })); }
+// Takes some of the hum away, and says how much there was to take.
+export function drain(n) { const now = Date.now(), h = hum(now), took = Math.min(n, h); level = h - took; at = now; return took; }
 // What the hum is worth, from ×1 in silence to ×2 at full volume.
 export const lift = (h = hum()) => 1 + h / 100;

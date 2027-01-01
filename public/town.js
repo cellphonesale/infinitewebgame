@@ -43,5 +43,5 @@ export function setupTown({ store, say, goTo, windows }) {
   // The parlour is a house in the town. Its clock only runs while you are in it.
   const inside = on => { body.dataset.in = on ? 'parlour' : 'town'; store.set('inside', on ? '1' : '0'); (document.documentElement.classList.contains('left-handed') ? body : document.scrollingElement).scrollTop = 0; dispatchEvent(new Event('resize')); say(on ? 'You are in the parlour. Something is coming.' : 'You are in the town.'); if (on) first?.(); first = null; };
   let first = null; $('tw-out').onclick = () => inside(false);
-  return { inside, begin: f => { first = f; if (store.get('inside') === '1') inside(true); else body.dataset.in = 'town'; } };
+  return { mark, inside, begin: f => { first = f; if (store.get('inside') === '1') inside(true); else body.dataset.in = 'town'; } };
 }

@@ -59,7 +59,7 @@ export function setupStaff({ get, set, rate, say, box }) {
   return {
     woke: ({ lump, secs }, naps) => { if (secs) { napSays = `They slept for ${secs < 90 ? `${Math.round(secs)} seconds` : `${Math.floor(secs / 60)} minutes`} and dreamt of ${dream(naps)}. You get ${money(lump)}.`; say(napSays); } },
     draw(now) {
-      const s = get(), r = rate(s), up = opened(s), soon = OFFERS.find(o => !s[o.id] && up < o.floors); box.hidden = up < 1 && !OFFERS.some(o => s[o.id]);
+      const s = get(), r = rate(s), up = opened(s), soon = OFFERS.find(o => !s[o.id] && up < o.floors); box.hidden = up < 1 && !OFFERS.some(o => s[o.id]) && !box.querySelector('.st-town');
       for (const o of OFFERS) {
         const own = s[o.id], locked = !own && up < o.floors; if (!own && locked && o !== soon) { cards.get(o.id)?.li.remove(); cards.delete(o.id); continue; } if (!cards.has(o.id)) cards.set(o.id, card(o)); const c = cards.get(o.id), key = `${locked}/${!!own}/${o.id === 'nap' ? own?.naps : ''}`;
         if (c.pic && c.key !== key) { c.key = key; c.pic.innerHTML = art(o.id, s); c.pic.setAttribute('aria-label', o.id === 'moth' ? 'Take the invoice back' : 'Look at the sleepers'); } c.li.classList.toggle('st-locked', locked); c.li.classList.toggle('st-own', !!own); c.buy.hidden = !!own || locked; c.buy.setAttribute('aria-disabled', s.purse < o.cost - 1e-9); if (c.pic) c.pic.disabled = !own;
@@ -69,7 +69,7 @@ export function setupStaff({ get, set, rate, say, box }) {
         if (o.id === 'boss') { const b = own ?? { one: 1, two: 2, ask: '' }; for (const seat of ['one', 'two']) { const q = c.seat[seat], id = b[seat]; if (q.id !== id) { q.id = id; q.pic.innerHTML = portrait(id); } text(q.who, id ? person(id) : 'Vacant'); q.b.hidden = !own || !id; q.b.setAttribute('aria-label', id ? `Fire ${person(id)}, ${seat === 'one' ? 'Manager' : 'Second Manager'}` : 'Fire'); q.d.classList.toggle('st-busy', !!own && !!id && (b.did >= 0) === (seat === 'one')); } c.yes.hidden = c.no.hidden = !b.ask;
           if (own) text(c.line, b.ask ? `${person(b[b.ask === 'one' ? 'two' : 'one'])} applies to be the ${b.ask === 'one' ? '' : 'Second '}Manager${b.ask === 'two' ? ' as well' : ''}.` : b.one && b.one === b.two ? 'They hire somebody, then tell themselves off. Two bills.' : !b.one ? 'Nothing to undo. They bill you for waiting.' : !b.two ? (b.did >= 0 ? 'Hired one more. Nobody has undone it.' : 'Thinking about hiring.') : `${b.did >= 0 ? 'Hired somebody for' : 'Un-hired somebody from'} the top floor.${b.bill === 2 ? ' You cannot pay. They sighed.' : ' You were billed.'}`); }
       }
-      const order = OFFERS.map(o => cards.get(o.id)?.li).filter(Boolean); if (order.some((x, i) => x !== box.children[i])) box.append(...order);
+      const order = OFFERS.map(o => cards.get(o.id)?.li).filter(Boolean); if (order.some((x, i) => x !== box.children[i])) box.prepend(...order);
     },
   };
 }
