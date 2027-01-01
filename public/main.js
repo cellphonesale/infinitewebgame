@@ -1,5 +1,7 @@
 import { makeRound, check, sizeFor, shuffle } from './rules.js';
-import { THINGS, makeGuest, drawGuest, guestShapes } from './art.js';
+import { THINGS, makeGuest, drawGuest, guestShapes, drawBranch, drawGlobe, countryX, GLOBE_WRAP } from './art.js';
+import { savedTwigs, isAlarmTime } from './branch.js';
+import { savedCountries, countryName, newStare, stare } from './globe.js';
 
 const $ = id => document.getElementById(id);
 const MAX = 5;
@@ -29,6 +31,106 @@ function beep(notes) {
     o.connect(g).connect(audio.destination); o.start(s); o.stop(s + d);
   });
 }
+
+// --- the Main Branch ---------------------------------------------------
+let twigs = savedTwigs(store.get('twigs')), alarm = false, speechEnds = 0, nextScream = 0;
+function drawTheBranch() {
+  $('branch').innerHTML = drawBranch(twigs, alarm);
+  $('branch').setAttribute('aria-label', `The Main Branch, ${twigs} twigs${alarm ? ', screaming, in a nightcap' : ''}`);
+  $('branch').classList.toggle('alarm', alarm);
+}
+function growTwig() {
+  twigs = Math.max(twigs, savedTwigs(store.get('twigs'))) + 1;   // another tab may have grown it too
+  store.set('twigs', twigs);
+  drawTheBranch();
+}
+function branchSays(text) {
+  $('branch-says').textContent = text;
+  $('branch-says').hidden = !text;
+}
+$('branch').onclick = () => {
+  const text = `NO FORCE. ONLY PUSH. ${twigs} twigs.`;
+  branchSays(text); $('live').textContent = text;
+  speechEnds = performance.now() + 4000;
+};
+// Runs all the time, whether or not anything is coming.
+function tendBranch() {
+  const now = performance.now(), ringing = isAlarmTime(new Date());
+  if (ringing !== alarm) {
+    alarm = ringing; drawTheBranch();
+    if (alarm) $('live').textContent = 'It is 1:18. The Main Branch is screaming.';
+    else if (!speechEnds) branchSays('');
+  }
+  if (speechEnds && now > speechEnds) { speechEnds = 0; branchSays(''); }
+  if (alarm && !speechEnds && $('branch-says').hidden) branchSays('AAAAAAAAA! 1:18!');
+  if (alarm && !document.hidden && now > nextScream) {
+    nextScream = now + 1000;
+    beep([[1180, 0, 0.18], [890, 0.2, 0.18], [1180, 0.4, 0.18], [890, 0.6, 0.18]]);
+  }
+}
+
+// --- the globe ---------------------------------------------------------
+// It only watches where the pointer is. It has no handlers of its own, so it cannot block a click.
+let countries = savedCountries(store.get('countries')), spin = 0, spun = performance.now(), captionEnds = 0;
+let pointer = null;
+const contest = newStare(), stillness = matchMedia('(prefers-reduced-motion: reduce)');
+function drawTheGlobe() {
+  $('globe').innerHTML = drawGlobe(countries);
+  $('globe').setAttribute('aria-label', countries ? `A globe with ${countries} ${countries === 1 ? 'country' : 'countries'} of yours` : "Nobody's Globe");
+  turnGlobe();
+}
+const turnGlobe = () => $('globe').querySelector('.land').setAttribute('transform', `translate(${spin} 0)`);
+function globeSays(text, ms) {
+  $('globe-says').textContent = text;
+  $('globe-says').hidden = false;
+  captionEnds = ms ? performance.now() + ms : Infinity;
+}
+function setCountries(change) {
+  countries = Math.max(0, savedCountries(store.get('countries') ?? countries) + change);
+  store.set('countries', countries);
+}
+function tendGlobe() {
+  const now = performance.now(), dt = Math.min(100, now - spun);
+  spun = now;
+  if (captionEnds && now > captionEnds) { captionEnds = 0; $('globe-says').hidden = true; $('globe').classList.remove('blink'); }
+  if ($('card').open || document.hidden) {          // called away: nobody wins, nobody loses
+    if (contest.state === 'staring') { captionEnds = 1; $('globe').classList.remove('staring'); }
+    contest.state = 'away';
+    return;
+  }
+  const box = $('globe').getBoundingClientRect(), r = box.width * 0.38;
+  const away = pointer ? Math.hypot(pointer.x - box.x - box.width / 2, pointer.y - box.y - box.height * 0.42) : Infinity;
+  const event = stare(contest, away <= r, pointer?.x ?? 0, pointer?.y ?? 0, now);
+  $('globe').classList.toggle('staring', contest.state === 'staring');
+  if (event === 'start') {
+    $('globe').classList.remove('blink');
+    globeSays(countries ? 'Staring contest. Hold still.' : "Nobody's Globe. Hold still.");
+  } else if (event === 'win') {
+    setCountries(1);
+    spin = (50 - countryX(countries - 1) + GLOBE_WRAP) % GLOBE_WRAP;   // turn the new country to the front
+    drawTheGlobe();
+    $('globe').classList.add('blink');
+    setTimeout(() => $('globe').classList.remove('blink'), 450);
+    globeSays(`Welcome, ${countryName(countries - 1)}. Population: 3783.`, 5000);
+    $('live').textContent = $('globe-says').textContent;
+  } else if (event === 'twitch') {
+    const lost = countries ? countryName(countries - 1) : '';
+    if (lost) setCountries(-1);
+    drawTheGlobe();
+    globeSays(`You twitched. ${lost ? `${lost} is confiscated.` : 'You had no country to lose.'}${countries ? '' : " Nobody's Globe."}`, 5000);
+    $('live').textContent = $('globe-says').textContent;
+  }
+  if (away > r * 4 && !stillness.matches) { spin = (spin + dt * 0.02) % GLOBE_WRAP; turnGlobe(); }
+}
+const track = e => { pointer = { x: e.clientX, y: e.clientY }; tendGlobe(); };
+const untrack = () => { pointer = null; tendGlobe(); };
+addEventListener('pointermove', track, { passive: true });
+addEventListener('pointerdown', track, { passive: true });
+addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') untrack(); });
+addEventListener('pointercancel', untrack);
+document.documentElement.addEventListener('pointerleave', untrack);
+drawTheGlobe();
+(function frame() { tendGlobe(); requestAnimationFrame(frame); })();
 
 // --- setting up a round ------------------------------------------------
 const titleFor = n => TITLES[n] ?? `Something number ${n + 1} is coming.`;
@@ -159,6 +261,8 @@ let last = performance.now();
 setInterval(() => {
   const now = performance.now(), dt = Math.min(0.5, (now - last) / 1000);
   last = now;
+  tendBranch();
+  tendGlobe();
   if (!running || document.hidden || $('calm').checked) return;
   elapsed += dt;
   // The last telegram lands a little after halfway, leaving time to act on it.
@@ -180,6 +284,7 @@ function card(html, label, then) {
 function arrive() {
   if (!running) return;
   running = false;
+  growTwig();
   while (got < rules.length) nextTelegram();
   draw();
   const wrong = rules.filter(r => !check(r, at)).map(r => r.text);
@@ -189,6 +294,7 @@ function arrive() {
   beep([[659, 0, 0.5], [523, 0.35, 0.8]]);
   draw();
   const list = wrong.length ? `<p>It noticed:</p><ul>${wrong.map(w => `<li>${w}</li>`).join('')}</ul>` : '';
+  const twig = `<p>The Main Branch has grown a twig. It has ${twigs}.</p>`;
   const who = `<div class="who">${drawGuest(guest)}</div>`;
   lodgers.push(guest);
   if (composure > 0) {
@@ -196,14 +302,14 @@ function arrive() {
     const note = wrong.length ? `You lose ${cups(before - composure)} of composure.`
       : composure > before ? 'The room is perfect. You regain 1 cup of composure.' : 'The room is perfect. You remain completely composed.';
     return card(`${who}<h2 id="card-title">It was ${guest.says}.</h2><p>${guest.line}</p>${list}<p>${note}</p>
-      <p>${guest.label} lives here now.${round === 0 ? ' Lodgers count as furniture, and they wander.' : ''}</p>`,
+      <p>${guest.label} lives here now.${round === 0 ? ' Lodgers count as furniture, and they wander.' : ''}</p>${twig}`,
       titleFor(round + 1), () => { round++; startRound(); });
   }
   const hosted = round + 1;
   if (hosted > best) { best = hosted; store.set('best', best); }
   card(`${who}<h2 id="card-title">It was ${guest.says}, and you have lost your composure.</h2>${list}
     <p>${guest.label} will be doing the hosting from now on. You have been asked to wait outside, far away, and then approach slowly.</p>
-    <p><strong>You let in ${hosted}.</strong> Your most is ${best}.</p>`,
+    <p><strong>You let in ${hosted}.</strong> Your most is ${best}.</p>${twig}`,
     'You are coming.', () => { round = 0; composure = MAX; lodgers = []; startRound(); });
 }
 
@@ -215,6 +321,7 @@ $('sound').checked = store.get('sound') === '1';
 $('calm').onchange = e => { store.set('calm', e.target.checked ? '1' : '0'); drawRoad(); };
 $('sound').onchange = e => { store.set('sound', e.target.checked ? '1' : '0'); beep([[660, 0, 0.15]]); };
 
+drawTheBranch();
 startRound();
 running = false;
 drawRoad();

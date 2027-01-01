@@ -25,6 +25,20 @@ header { display: flex; justify-content: space-between; align-items: center; gap
 .window svg { display: block; width: 100%; height: 130px; }
 .where { position: absolute; left: 8px; top: 8px; background: var(--ink); color: var(--cream); padding: 2px 8px; font-size: .85rem; }
 
+.window .branch { position: absolute; right: 2px; bottom: 0; height: 100%; aspect-ratio: 5 / 6; padding: 0; border: 0; background: none; transform-origin: 50% 100%; }
+.window .branch svg { height: 100%; width: 100%; overflow: visible; }
+.branch.alarm { animation: shake .16s linear infinite; }
+@keyframes shake { 25% { transform: rotate(-5deg); } 75% { transform: rotate(5deg); } }
+.globe { position: absolute; left: 6px; bottom: 2px; height: 90px; aspect-ratio: 5 / 6; pointer-events: none; }
+.window .globe svg { height: 100%; width: 100%; }
+.globe .eye, .globe .lid { visibility: hidden; }
+.globe.staring .eye, .globe.blink .lid { visibility: visible; }
+.window { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.globe-says { left: 88px; }
+.globe-says:not([hidden]) ~ .branch-says { display: none; }
+.branch-says { right: 112px; }
+.says { pointer-events: none; position: absolute; bottom: 8px; max-width: 190px; background: var(--cream); color: var(--ink); border: 2px solid var(--ink); padding: 4px 10px; font-weight: 700; font-size: .9rem; }
+
 .room { display: grid; grid-template-columns: repeat(3, 1fr); border: 3px solid var(--ink); margin-top: 12px; }
 .cell { height: 92px; padding: 4px; border: 1px dashed #2a1f3d66; background: var(--floor); color: var(--ink); display: grid; grid-template-rows: 1fr auto; justify-items: center; align-items: center; min-width: 0; border-radius: 0; }
 .cell:nth-child(even) { background: var(--floor-alt); }
@@ -75,9 +89,13 @@ dialog::backdrop { background: #2a1f3dcc; }
   .door-note { position: sticky; top: 240px; z-index: 2; margin: -10px auto 0; }
   .window svg { height: 84px; }
   .where { left: 4px; top: 4px; }
+  .says { bottom: 4px; font-size: .8rem; }
+  .branch-says { right: 76px; }
+  .globe { height: 54px; left: 2px; }
+  .globe-says { left: 52px; }
   .cell { height: 78px; }
   .cell svg, .thing svg { height: 42px; width: 46px; }
   .thing { width: 78px; min-height: 72px; }
   .tray { min-height: 72px; gap: 6px; }
 }
-@media (prefers-reduced-motion: reduce) { .new { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .new, .branch.alarm { animation: none; } }

@@ -89,3 +89,49 @@ export function guestShapes(g, dark) {
     <g fill="${fill}">${BODIES[g.body]}</g><g fill="${dark ? INK : '#f4b942'}">${HATS[g.hat]}</g>${eyes}${mouth}</g>`;
 }
 export const drawGuest = (g, dark) => `<svg viewBox="0 0 100 110" aria-hidden="true">${guestShapes(g, dark)}</svg>`;
+
+// Every twig is really drawn. Twig i never depends on the total, so growing only ever adds.
+const LIMBS = [[50, 92, 16, 62], [51, 80, 86, 50], [51, 66, 20, 34], [52, 54, 82, 24], [52, 42, 36, 12], [51, 62, 53, 14]];
+export function twigPath(count) {
+  let d = '';
+  for (let i = 0; i < count; i++) {
+    const [x1, y1, x2, y2] = LIMBS[i % LIMBS.length];
+    const t = 0.25 + 0.75 * ((i * 0.618034) % 1), turn = ((i * 0.414214) % 1 - 0.5) * 3.4;
+    const angle = Math.atan2(y2 - y1, x2 - x1) + turn, len = 4 + 7 * ((i * 0.732051) % 1);
+    const x = x1 + (x2 - x1) * t, y = y1 + (y2 - y1) * t;
+    d += `M${x.toFixed(1)} ${y.toFixed(1)}l${(Math.cos(angle) * len).toFixed(1)} ${(Math.sin(angle) * len).toFixed(1)}`;
+  }
+  return d;
+}
+export function drawBranch(count, screaming) {
+  const limbs = LIMBS.map(([a, b, c, e]) => `M${a} ${b}L${c} ${e}`).join('');
+  const mouth = screaming ? `<ellipse cx="50" cy="101" rx="4" ry="6" fill="${INK}"/>` : '<path d="M46 99h8"/>';
+  const cap = screaming ? '<g class="nightcap"><path fill="#7f9fd6" d="M38 20C42 2 62-4 80 14c-8-3-13 0-15 7z"/><path fill="#fff6e6" d="M35 18l32 1v6l-32-1z"/><circle cx="81" cy="17" r="5" fill="#fff6e6"/></g>' : '';
+  return `<svg viewBox="0 0 100 120" aria-hidden="true"><g stroke="${INK}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path stroke="#8a5a3c" stroke-width="3.5" d="${limbs}"/><path class="twigs" stroke="#c3d67f" stroke-width=".7" d="${twigPath(count)}"/>
+    <path fill="#a8704a" d="M41 119l4-45h12l4 45z"/><circle cx="46" cy="88" r="4" fill="#fff6e6"/><circle cx="56" cy="88" r="4" fill="#fff6e6"/>
+    <circle cx="46" cy="89" r="1.2" fill="${INK}"/><circle cx="56" cy="89" r="1.2" fill="${INK}"/>${mouth}${cap}</g></svg>`;
+}
+
+// The land is a strip that repeats every 160 units and slides behind a round window.
+export const GLOBE_WRAP = 160;
+export const countryX = i => (i * 61.8) % GLOBE_WRAP;
+const LAND = ['#86a341', '#d9a320', '#d96a8a', '#e0762f', '#b9a1dc'];
+export function drawGlobe(countries) {
+  let land = '';
+  for (let i = Math.max(0, countries - 40); i < countries; i++) {   // older ones are underneath by now
+    const y = 30 + (i * 23) % 44, w = 11 + (i * 5) % 8, h = 8 + (i * 7) % 6;
+    for (const lap of [-1, 0, 1]) {
+      const x = countryX(i) + lap * GLOBE_WRAP;
+      land += `<path fill="${LAND[i % LAND.length]}" d="M${x - w} ${y}l${w * 0.6} ${-h}l${w * 0.9} 3l${w * 0.5} ${h * 0.8}l${-w * 0.7} ${h}l${-w * 0.9} -2z"/>`;
+    }
+  }
+  const lines = [-160, -120, -80, -40, 0, 40, 80, 120, 160, 200, 240].map(x => `M${x} 8v88`).join('');
+  return `<svg viewBox="0 0 100 120" aria-hidden="true"><defs><clipPath id="globe-clip"><circle cx="50" cy="50" r="38"/></clipPath></defs>
+    <g stroke="${INK}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none">
+    <path fill="#8a5a3c" d="M46 92h8v14h16v10H30v-10h16z"/><circle cx="50" cy="50" r="38" fill="#6fb3c4"/>
+    <g clip-path="url(#globe-clip)"><g class="land" stroke-width="1.2"><path stroke="#4d8ea0" d="${lines}"/>${land}</g><path stroke="#4d8ea0" stroke-width="1.2" d="M8 50h84"/></g>
+    <circle cx="50" cy="50" r="38"/><path d="M50 6a44 44 0 010 88"/>
+    <g class="eye"><path fill="#fff6e6" d="M26 50q24-26 48 0-24 26-48 0z"/><circle cx="50" cy="50" r="9" fill="#a93a26"/><circle cx="50" cy="50" r="4" fill="${INK}"/></g>
+    <path class="lid" fill="#6fb3c4" d="M26 50q24-26 48 0-24 26-48 0zM26 50q24 14 48 0"/></g></svg>`;
+}
