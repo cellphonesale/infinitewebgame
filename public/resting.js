@@ -1,6 +1,6 @@
 // Statute 2379. A mouse is asleep. It ages one year for every 2379 pixels yours has to walk.
 export const YEAR = 2379, RETIRES = 65, BELLY = 5;
-const LOOT = { casino: 'a warm chip', repo: 'a sock', arcade: 'one damp feather', ministry: 'a HOOF', stairs: 'a stair', ducks: 'a feather (falling)', plaza: 'a lanyard', signin: 'a signature', alarm: 'the number 18', warning: 'half a sock', bazaar: 'a wobble', booth: 'an eyelash', hole: 'a crumb', deposit: 'a deposit slip', meter: 'a loose 19', bulge: 'a soggy letter', waitroom: 'ticket 3290', museum: 'a visitor’s hat', lostproperty: 'Row 19', debate: 'a gavel', night: 'a payslip', ubend: 'a wet word' };
+const LOOT = { casino: 'a warm chip', repo: 'a sock', arcade: 'one damp feather', ministry: 'a HOOF', stairs: 'a stair', ducks: 'a feather (falling)', plaza: 'a lanyard', signin: 'a signature', alarm: 'the number 18', warning: 'half a sock', bazaar: 'a wobble', booth: 'an eyelash', hole: 'a crumb', deposit: 'a deposit slip', meter: 'a loose 19', bulge: 'a soggy letter', waitroom: 'ticket 3290', museum: 'a visitor’s hat', lostproperty: 'Row 19', debate: 'a gavel', night: 'a payslip', ubend: 'a wet word', utah: 'an ear cushion', station: 'a tiny timetable' };
 export const loot = room => LOOT[room] ?? 'a crumb';
 export const roman = n => [[10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']].reduce((s, [v, r]) => { while (n >= v) { s += r; n -= v; } return s; }, '');
 export const name = n => (n > 1 ? `Gerald ${roman(n)}` : 'Gerald');

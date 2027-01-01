@@ -292,6 +292,22 @@
           <p>Every button you press still works. Its words come down here.</p>
         </div>
       </div>
+      <div class="pair utah-pair" data-room="utah" data-grow="21" data-name="Utah, in 2016" hidden>
+        <button id="utah-open" class="portrait" type="button"><svg viewBox="0 0 90 70" aria-hidden="true"><g stroke="#2a1f3d" stroke-width="2.5" stroke-linejoin="round"><path fill="#d98a5a" d="M4 30h24v38H4z"/><path fill="#8fb0c9" d="M31 14h28v54H31z"/><path fill="#c9a03a" d="M62 36h24v32H62z"/></g><path fill="none" stroke="#2a1f3d" stroke-width="8" d="M30 26V20Q30 4 45 4t15 16v6"/><path fill="none" stroke="#dcc7a0" stroke-width="4" d="M30 26V20Q30 4 45 4t15 16v6"/></svg><span>Enter Utah</span></button>
+        <div class="ministry">
+          <h2>Municipal Headphones (1)</h2>
+          <p id="utah-door" class="ledger"></p>
+          <p>One pair. Twelve buildings. It is still 2016. Due back never.</p>
+        </div>
+      </div>
+      <div class="pair station-pair" data-room="station" data-grow="22" data-name="a railway station, made of toilets" hidden>
+        <button id="station-open" class="portrait" type="button"><svg viewBox="0 0 90 70" aria-hidden="true"><g stroke="#2a1f3d" stroke-width="2.5" stroke-linejoin="round"><path fill="#17121f" d="M6 4h78v26H6z"/><path fill="#fffdf6" d="M14 36h16v16H14zM26 46h42q-2 14-16 14H38q-10 0-12-14z"/><circle cx="36" cy="63" r="5" fill="#a93a26"/><circle cx="56" cy="63" r="5" fill="#a93a26"/></g><text x="45" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#f2c230">2:29 AM</text></svg><span>All aboard</span></button>
+        <div class="ministry">
+          <h2>TOILET CENTRAL</h2>
+          <p id="station-door" class="ledger"></p>
+          <p>The toilets are trains now. They always were.</p>
+        </div>
+      </div>
       <p id="growing" class="growing"></p>
       <div class="pair quiet-pair" data-room="quiet">
         <button id="quiet-door" class="portrait" type="button">
@@ -365,6 +381,8 @@
       <p id="dozer" class="slip dozer" hidden><svg viewBox="0 0 80 40" aria-hidden="true"><g stroke="#2a1f3d" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path fill="none" d="M62 30q18 4 14-12"/><path fill="#b9bcc4" d="M8 32q0-22 26-22 28 0 30 22z"/><circle cx="24" cy="12" r="7" fill="#f2a6bd"/><path fill="none" d="M14 25q3 3 6 0M4 30l6-1"/></g></svg><span id="dozer-says"></span></p>
       <div id="rinse" class="slip rinse" hidden><svg viewBox="0 0 100 100" aria-hidden="true"><g stroke="#2a1f3d" stroke-width="3" stroke-linejoin="round"><path fill="#fffdf6" d="M8 6h84v90H8z"/><path fill="#b9bcc4" d="M8 6h84v16H8z"/><circle cx="50" cy="58" r="32" fill="#8fd0ee"/></g><text x="50" y="18" text-anchor="middle" font-size="10" font-weight="700" fill="#17121f">RINSE 3203</text><g id="drum-socks"></g><g class="suspect" stroke="#2a1f3d" stroke-width="2.5" stroke-linejoin="round"><path fill="#8a5a3c" d="M40 36l5-8 5 7q14 2 15 18l6 14q-2 10-13 8l-8-10-4 12H32q-4-26 8-41z"/><circle cx="52" cy="48" r="4" fill="#fff"/><path fill="#8fd0ee" d="M30 38q-5 8 0 9 5-1 0-9zM70 40q-5 8 0 9 5-1 0-9z"/></g></svg><p id="rinse-says"></p><p id="antique" class="antique" hidden></p></div>
       <div id="booth-pass" class="slip" hidden><p>One browser is waiting for its passport.</p><button id="pass-open" class="plain" type="button">Go to the booth</button></div>
+      <div id="lectern" class="slip lectern" hidden><b>FORM 1732</b><p>THE OFFICE HAS JUST BEEN RESET. PLEASE DO NOT</p><div class="wheels"><select id="order-verb" aria-label="Verb"></select><select id="order-noun" aria-label="Noun"></select></div><button id="order-sign" class="plain" type="button">Finish the sentence</button><p id="violation" class="violation" hidden></p><p id="orders-mood" class="mood" hidden>WE ARE NOT ANGRY. THE HORSE IS.</p><ul id="orders"></ul></div>
+      <div id="hair-tally" class="slip" hidden><b id="hair-says" class="hair-says"></b><button id="hair-go" class="plain" type="button" hidden>Attend the hearing</button><p id="hair-frame" class="framed" hidden></p></div>
       <p id="jar" class="slip" hidden><span id="jar-says"></span></p>
       <div id="hearing" class="slip" hidden><p id="hearing-says"></p><button id="rule" class="plain" type="button"></button></div>
       <p id="lodger" class="slip" hidden><span id="lodger-says"></span></p>
@@ -413,6 +431,26 @@
     </div>
     <p id="pass-says" class="lobby-says"></p>
     <button id="stamp-it" class="go" type="button">STAMP</button>
+  </dialog>
+  <dialog id="utah" aria-labelledby="utah-name">
+    <div class="lobby-top"><h2 id="utah-name">UTAH, 2016</h2><b id="utah-list" class="purse"></b><button id="utah-leave" class="plain" type="button">Leave</button></div>
+    <p id="heard" class="heard">CLICK A BUILDING TO LEND IT THE HEADPHONES.</p>
+    <div id="city" class="city"></div>
+    <div class="lending"><div id="bingus" class="bingus" aria-hidden="true"><i></i><i></i><b></b><span>LENT</span></div><p><strong>Bingus, Municipal Lending Officer</strong><br><span id="utah-year"></span></p></div>
+  </dialog>
+  <dialog id="hair-court" aria-labelledby="court-title">
+    <h2 id="court-title">THE MUSEUM v. YOU (AND A SECOND HORSE)</h2>
+    <svg viewBox="0 0 160 110" aria-hidden="true"><g stroke="#2a1f3d" stroke-width="3" stroke-linejoin="round"><path fill="#e9dcc0" d="M20 46h120v60H20z"/><path fill="#c9a03a" d="M12 46L80 8l68 38z"/><path fill="#fff6e6" d="M34 56h12v50H34zM114 56h12v50h-12z"/><circle cx="68" cy="68" r="9" fill="#fff"/><circle cx="92" cy="68" r="9" fill="#fff"/><path fill="none" d="M56 54l16 6M104 54l-16 6M66 92q14-10 28 0"/></g><circle cx="69" cy="70" r="4" fill="#2a1f3d"/><circle cx="91" cy="70" r="4" fill="#2a1f3d"/><text x="80" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#2a1f3d">ONE (1)</text></svg>
+    <p id="court-line" class="court-line"></p>
+    <div class="court-row"><button id="comb" class="go" type="button"></button><button id="deny-horse" class="go" type="button"></button></div>
+    <p id="court-award" class="framed" hidden>TWO (2) HORSE MUSEUM, AGAINST OUR WILL.</p>
+    <button id="court-leave" class="plain" type="button">Leave the court</button>
+  </dialog>
+  <dialog id="station" aria-labelledby="station-name">
+    <div class="lobby-top"><h2 id="station-name">TOILET CENTRAL</h2><b class="purse">Friday 2:29 AM</b><button id="station-leave" class="plain" type="button">Leave</button></div>
+    <p id="station-says" class="station-says">ALL TOILETS ARE RUNNING. PLEASE STAND CLEAR OF THE SEATS.</p>
+    <ul id="departures" class="departures"></ul>
+    <p id="station-sums"></p>
   </dialog>
   <dialog id="quiet" aria-labelledby="quiet-title">
     <h2 id="quiet-title">The quiet room</h2>
@@ -483,6 +521,10 @@
   <script type="module" src="resting.js"></script>
   <script type="module" src="rinse.js"></script>
   <script type="module" src="browserpass.js"></script>
+  <script type="module" src="headphones.js"></script>
+  <script type="module" src="reset.js"></script>
+  <script type="module" src="horsehair.js"></script>
+  <script type="module" src="toiletcentral.js"></script>
   <script type="module" src="main.js"></script>
 </body>
 </html>

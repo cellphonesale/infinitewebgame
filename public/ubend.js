@@ -3,6 +3,10 @@ export const UNLOCK = 694, PER_LETTER = 6, MOST = 200;
 export const letters = word => (word.match(/\p{L}/gu) ?? []).length;
 export const litres = words => words.reduce((t, w) => t + letters(w) * PER_LETTER, 0);
 export const tidy = text => text.replace(/\s+/g, ' ').trim().slice(0, 40);
+export function labelOf(button) {
+  const copy = button.cloneNode(true); copy.querySelectorAll('svg, [hidden]').forEach(x => x.remove());
+  return tidy([...copy.childNodes].map(n => n.textContent).join(' '));
+}
 export function readBowl(raw) {
   try { const s = JSON.parse(raw); if (Array.isArray(s.words) && s.words.every(w => typeof w === 'string') && Number.isSafeInteger(s.gone) && s.gone >= 0) return { words: s.words.map(tidy).slice(-MOST), gone: s.gone }; } catch {}
   return { words: [], gone: 0 };
@@ -24,8 +28,7 @@ export function setupUbend({ store, say, burp }) {
   addEventListener('click', e => {
     const b = e.target.closest?.('button');
     if (!b || b.closest('#ubend, #quiet, .quiet-pair')) return;
-    const copy = b.cloneNode(true); copy.querySelectorAll('svg, [hidden]').forEach(x => x.remove());
-    const word = tidy([...copy.childNodes].map(n => n.textContent).join(' ')); if (!letters(word)) return;
+    const word = labelOf(b); if (!letters(word)) return;
     s.words = [...s.words, word].slice(-MOST); save(); show();
   }, true);
   // "Records were reset" on the tannoy. The only record it can reach is this one.
