@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as R from '../public/props.js';
+import { KINDS, PAYFACE } from '../public/payoff.js';
+import { SOURCES } from '../public/wires.js';
+import { file, fresh, readDepth } from '../public/depth.js';
+test('all five are kept, each with its own glow, its own art and its own beat on the bar', () => { assert.deepEqual([...R.KEPT].sort(), [...KINDS].sort()); assert.equal(new Set(Object.values(R.GLOW)).size, 5); assert.equal(new Set(R.KEPT.map(k => R.propArt(k, 1))).size, 5); assert.equal(new Set(R.KEPT.map(k => SOURCES[`prop-${k}`].every)).size, 5); assert.equal(SOURCES['prop-clock'].every, 125000); for (const k of R.KEPT) assert.ok(PAYFACE[`prop-${k}`].startsWith('<svg')); });
+test('two workers the first time, one more each time after, and never more than five', () => { assert.deepEqual([0, 1, 2, 4, 5, 900].map(R.crewOf), [0, 2, 3, 5, 5, 5]); for (const k of R.KEPT) assert.equal(R.propArt(k, 900).split('pr-man').length - 1, 5); });
+test('one job for each time it happened, five for ever, whatever you tap', () => { let j = R.readJobs(null), mine, got = 0; for (const happened of [0, 1, 1, 1, 2, 3, 900, 900, 900, 900, 900]) { [j, mine] = R.takeJob(j, 'clock', happened); got += mine; j = R.readJobs(JSON.stringify(j)); } assert.equal(got, 5); assert.deepEqual(R.readJobs('{"clock":-1,"lid":"x","goose":1e99,"horse":77}'), { horse: 5, lid: 0, goose: 0, clock: 0, globe: 0 }); });
+test('the workers mind from the third poke, three ways in turn', () => assert.deepEqual([1, 2, 3, 4, 5, 6].map(R.moodOf), [0, 0, 1, 2, 3, 1]));
+test('the court takes each case once, and it survives a reload', () => { let s = fresh(); const c = { kind: 'horse', who: 'THE FLOOR', by: 'FRIDAY' }; s = file(file(s, c), c); assert.equal(s.docket.length, 1); assert.deepEqual(readDepth(JSON.stringify(s)).docket, [c]); });

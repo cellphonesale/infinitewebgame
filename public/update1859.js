@@ -37,7 +37,7 @@ export function setupUpdate({ store, say, burp }) {
   setInterval(() => {
     if (shown || document.hidden) return;
     clear = document.querySelector('dialog[open]') ? 0 : clear + 1;   // never straight after another room, least of all the quiet one
-    if (++seconds >= AFTER && clear >= 10 && !document.body.classList.contains('sedated')) open();
+    if (++seconds >= AFTER && clear >= 10 && !['sedated', 'wiring', 'pinning'].some(c => document.body.classList.contains(c))) open();   // nor while your hands are full
   }, 1000);
   $('update-chip').hidden = false; show();
 }
