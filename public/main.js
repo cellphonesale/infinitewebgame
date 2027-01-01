@@ -285,7 +285,7 @@ setInterval(() => {
   last = now;
   tendBranch();
   tendGlobe();
-  if (!running || document.hidden || formOpen() || $('calm').checked) return;
+  if (!running || document.hidden || formOpen() || document.body.classList.contains('episode-flush') || $('calm').checked) return;
   elapsed += dt;
   // The last telegram lands a little after halfway, leaving time to act on it.
   while (got < rules.length && elapsed > limit * 0.6 * (got - 1) / (rules.length - 2 || 1)) { nextTelegram(); draw(); }
@@ -352,5 +352,5 @@ card(`<h2 id="card-title">Something is coming.</h2>
   <ul><li>Tap a thing, then tap a place in the parlour. Everything in the hall must go in.</li>
   <li>It will send telegrams. Do what they say. “Touching” means side by side or front to back, not diagonal.</li>
   <li>Each demand you miss costs a cup of composure. You have five.</li></ul>
-  <p>There is always at least one correct room.</p>`,
+  <p>There is always at least one correct room. The page is also unwell. If it fills up, flush it.</p>`,
   'Prepare the parlour', () => { running = true; drawRoad(); });

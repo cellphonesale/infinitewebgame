@@ -1,3 +1,5 @@
+import { setupGut } from './gut.js';
+
 // The page itself is not well. None of this touches the game: it only moves what you are looking at.
 export const EPISODES = [
   { id: 'over', says: 'THE PAGE HAS TURNED OVER IN ITS SLEEP' },
@@ -8,6 +10,8 @@ export const EPISODES = [
   { id: 'watch', says: 'THE WALLPAPER WOULD LIKE A WORD' },
   { id: 'adrift', says: 'THE PAGE IS ON ITS LUNCH BREAK' },
   { id: 'jelly', says: 'THE PAGE HAS BEEN JELLY THE WHOLE TIME' },
+  { id: 'cramp', says: 'THE PAGE HAS A CRAMP. IT WILL PASS. SO WILL YOU' },
+  { id: 'flush', says: 'THE WEBSITE HAS BEEN FLUSHED', ms: 4600 },
 ];
 export const EPISODE_MS = 8000, GAP_MS = 22000;
 
@@ -26,7 +30,7 @@ export function episodeDealer(rnd = Math.random) {
 
 const VERTEX = 'attribute vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }';
 const WALLPAPER = `precision highp float;
-uniform vec2 size, eye; uniform float t, mood, watch, tunnel; uniform vec3 poke[5];
+uniform vec2 size, eye; uniform float t, mood, watch, tunnel, depth; uniform vec3 poke[5];
 float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 vec3 paint(float k){
   k = fract(k) * 6.;
@@ -42,13 +46,23 @@ void main(){
     p += q / l * sin((l - w) * .055) * 30. * exp(-abs(l - w) * .018) * exp(-poke[i].z * 1.3);
   }
   vec2 c = p - size * .5;
-  p = mix(p, vec2(atan(c.y, c.x) * 8. * 56. / 3.14159, 60000. / (length(c) + 60.) + t * 130.), tunnel);
+  p = mix(p, vec2(abs(atan(c.y, c.x)) * 285., 60000. / (length(c) + 60.) + t * 130.), tunnel);
   p.x += sin(p.y * .010 + t * .7) * (16. + 46. * mood) + sin(p.y * .027 - t * .5) * (5. + 14. * mood);
   p.y += sin(p.x * .008 - t * .45) * (14. + 44. * mood);
-  float stripe = smoothstep(-.1, .1, sin(p.x * 6.28318 / 56.)), slow = t * .018 + p.y * .00045;
-  vec3 col = mix(paint(slow) * .62, paint(slow + .22 + .2 * mood), stripe);
-  vec2 m = vec2(fract(p.x / 56. - .25) - .5, fract(p.y / 56.) - .5) * 56.;
-  col = mix(col, paint(slow + .55), (1. - smoothstep(4., 5.5, abs(m.x) + abs(m.y))) * .8);
+  // Intestines: winding tubes, lit from above, squeezing their contents along.
+  float v = p.y + sin(p.x * .0085 + 1.3) * 62. + sin(p.x * .021 - t * .22) * 20. + sin(p.y * .012 + p.x * .004) * 34.;
+  float lane = floor(v / 74.), across = (fract(v / 74.) - .5) * 2., way = mod(lane, 2.) * 2. - 1.;
+  float push = p.x * way - t * (70. + 60. * mood);
+  float fat = .80 + .15 * sin(push * .026 + lane * 2.1), a = across / fat;
+  float high = sqrt(max(0., 1. - a * a)), ring = .5 + .5 * sin(p.x * .115 + lane + a * .9);
+  vec3 flesh = mix(vec3(.95,.50,.52), vec3(.80,.33,.36), smoothstep(0., .35, depth));
+  flesh = mix(flesh, vec3(.66,.42,.20), smoothstep(.3, .7, depth)); flesh = mix(flesh, vec3(.43,.26,.13), smoothstep(.7, 1., depth));
+  flesh = mix(flesh, vec3(.50,.62,.16), (.12 + .35 * mood) * smoothstep(.15, .9, sin(p.x * .0042 + lane * 1.9 + t * .09)));
+  vec3 col = flesh * (.34 + .74 * high) * (.84 + .16 * ring);
+  float meal = smoothstep(.45, .95, sin(push * .0135 + lane * 1.7)) * smoothstep(.15, .75, high);
+  col = mix(col, vec3(.33,.19,.09) * (.55 + .75 * high), meal * (.55 + .3 * depth));
+  col += vec3(1., .86, .80) * .55 * (1. - smoothstep(.05, .17, abs(a + .46))) * smoothstep(.25, .85, ring) * step(abs(a), 1.);
+  col = mix(vec3(.20, .07, .12), col, smoothstep(1.02, .93, abs(a)));
   vec2 g = p / vec2(168., 120.); g.x += .5 * mod(floor(g.y), 2.);
   vec2 id = floor(g), f = (fract(g) - .5) * vec2(168., 120.); float h = hash(id);
   float open = smoothstep(h - .06, h + .06, .10 + .45 * mood + watch) * (1. - smoothstep(.95, 1., sin(t * (.5 + h) + h * 50.)));
@@ -80,7 +94,7 @@ function makeWallpaper(canvas) {
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0); gl.bindAttribLocation(program, 0, 'a');
   gl.vertexAttribPointer(gl.getAttribLocation(program, 'a'), 2, gl.FLOAT, false, 0, 0);
-  const at = Object.fromEntries(['size', 'eye', 't', 'mood', 'watch', 'tunnel', 'poke'].map(n => [n, gl.getUniformLocation(program, n)]));
+  const at = Object.fromEntries(['size', 'eye', 't', 'mood', 'watch', 'tunnel', 'depth', 'poke'].map(n => [n, gl.getUniformLocation(program, n)]));
   return s => {
     const w = innerWidth, h = innerHeight, detail = 0.75;
     if (canvas.width !== Math.round(w * detail) || canvas.height !== Math.round(h * detail)) { canvas.width = Math.round(w * detail); canvas.height = Math.round(h * detail); }
@@ -88,7 +102,7 @@ function makeWallpaper(canvas) {
     // The shader works in canvas pixels, so positions are scaled to match.
     gl.uniform2f(at.size, canvas.width, canvas.height);
     gl.uniform2f(at.eye, s.x * detail, s.y * detail);
-    for (const k of ['t', 'mood', 'watch', 'tunnel']) gl.uniform1f(at[k], s[k]);
+    for (const k of ['t', 'mood', 'watch', 'tunnel', 'depth']) gl.uniform1f(at[k], s[k]);
     gl.uniform3fv(at.poke, s.pokes.flatMap(p => [p.x * detail, p.y * detail, Math.min(20, (s.now - p.born) / 1000)]));
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
@@ -101,7 +115,7 @@ export function setupUnwell({ store, say, pictures }) {
   const calmByDefault = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let sedated = (store.get('sedated') ?? (calmByDefault ? '1' : '0')) === '1';
   let current = null, started = 0, nextAt = performance.now() + 12000, had = 0, last = performance.now();
-  const view = { x: innerWidth * 0.7, y: innerHeight * 0.3, t: 40, mood: 0.12, watch: 0, tunnel: 0, now: 0, pokes: Array.from({ length: 5 }, () => ({ x: 0, y: 0, born: -1e5 })) };
+  const view = { x: innerWidth * 0.7, y: innerHeight * 0.3, t: 40, mood: 0.12, watch: 0, tunnel: 0, depth: 0, now: 0, pokes: Array.from({ length: 5 }, () => ({ x: 0, y: 0, born: -1e5 })) };
   const aim = { x: view.x, y: view.y };
   const draw = () => { view.now = performance.now(); paint?.(view); };
 
@@ -150,6 +164,7 @@ export function setupUnwell({ store, say, pictures }) {
     $('bulletin').hidden = true; $('episode').disabled = false;
     current = null; nextAt = performance.now() + GAP_MS;
   };
+  const length = () => current.ms ?? EPISODE_MS;
   const start = (episode = deal()) => {
     stop();
     current = episode; started = performance.now(); had++;
@@ -160,9 +175,10 @@ export function setupUnwell({ store, say, pictures }) {
     say(episode.says);
     if (episode.id === 'parade') parade();
   };
+  const gut = setupGut({ store, say, isSedated: () => sedated, flushPage: () => start(EPISODES.find(e => e.id === 'flush')) });
   const sedate = yes => {
     sedated = yes; store.set('sedated', yes ? '1' : '0');
-    if (yes) { stop(); document.querySelectorAll('.marcher, .debris').forEach(el => { el.style.display = 'none'; }); view.watch = view.tunnel = 0; }
+    if (yes) { stop(); gut.hide(); document.querySelectorAll('.marcher, .debris').forEach(el => { el.style.display = 'none'; }); view.watch = view.tunnel = 0; }
     body.classList.toggle('sedated', yes);
     $('sedate').textContent = yes ? 'Wake the page' : 'Sedate the page';
     $('episode').hidden = yes;
@@ -177,18 +193,18 @@ export function setupUnwell({ store, say, pictures }) {
     const now = performance.now(), dt = Math.min(0.1, (now - last) / 1000);
     last = now;
     if (sedated || document.hidden) return;
-    if (current && now - started > EPISODE_MS) stop();
+    if (current && now - started > length()) stop();
     else if (!current && now > nextAt) { if (document.querySelector('dialog[open]')) nextAt = now + 3000; else start(); }
-    view.t += dt;
+    view.t += dt; view.depth = ease(view.depth, gut.depth(), dt, 4);
     view.x = ease(view.x, aim.x, dt, 7); view.y = ease(view.y, aim.y, dt, 7);
     view.mood = ease(view.mood, Math.min(1, 0.12 + had * 0.07), dt, 0.5);   // it does not get better
     view.watch = ease(view.watch, current?.id === 'watch' ? 1.2 : 0, dt, 2);
-    view.tunnel = ease(view.tunnel, current?.id === 'tunnel' ? 1 : 0, dt, 3);
-    if (current?.id !== 'tunnel' && view.tunnel < 0.03) view.tunnel = 0;       // no seam left behind
+    view.tunnel = ease(view.tunnel, current?.id === 'tunnel' || current?.id === 'flush' ? 1 : 0, dt, 3);
+    if (!['tunnel', 'flush'].includes(current?.id) && view.tunnel < 0.03) view.tunnel = 0;       // no seam left behind
     draw();
   };
   (function frame() { live(); requestAnimationFrame(frame); })();
-  setInterval(() => { if (current && performance.now() - started > EPISODE_MS) stop(); }, 250);
+  setInterval(() => { if (current && performance.now() - started > length()) stop(); }, 250);
   addEventListener('resize', draw);
   sedate(sedated);
   nextAt = performance.now() + 12000;
