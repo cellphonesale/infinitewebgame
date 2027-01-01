@@ -16,13 +16,30 @@
       <div id="doug" class="doug-box"></div>
       <div class="pitch">
         <p class="big">We made one game. It has not stopped.</p>
-        <a class="enter" href="/">Go into the game</a>
-        <p>It runs right here in your browser. No sign-up. Or take the stairs down and meet the staff.</p>
+        <div class="doorway"><a id="door" class="door" href="/"><svg viewBox="0 0 120 54" aria-hidden="true"><g stroke="#3a0f4a" stroke-width="4" stroke-linecap="round"><circle cx="40" cy="27" r="17" fill="#fff"/><circle cx="82" cy="27" r="17" fill="#fff"/><path class="brow" fill="none" d="M24 8l16-5M98 8L82 3"/></g><g class="pupils" fill="#3a0f4a"><circle cx="40" cy="29" r="6"/><circle cx="82" cy="29" r="6"/></g></svg><span>Go into the game</span><i class="knob"></i></a><p id="door-says" class="door-says" aria-live="polite">The door is a bit nervous.</p></div>
+        <p>It runs right here in your browser. No sign-up. Or scroll down. Scrolling throws the ball.</p>
       </div>
       <p class="who">Doug, our founder, has two heads. Neither has met the other.</p>
     </header>
 
-    <section class="floor f-office" aria-labelledby="t1">
+    <section id="f-lift" class="floor f-lift" aria-labelledby="t8">
+      <div class="say"><h2 id="t8" data-melt>The lift</h2>
+        <p>Nine floors. Each has its own law of nature, and they don’t talk to each other. Poke the passengers.</p>
+        <p id="law" class="fact" aria-live="polite"></p>
+        <div id="buttons" class="buttons" role="group" aria-label="Floors"></div>
+        <div class="row"><a id="get-off" class="get-off" href="#f-desk">Get off here</a><button id="lift-any" type="button" class="quiet">Press a random one</button></div></div>
+      <div id="shaft" class="stage shaft"><canvas id="cabin" width="800" height="520" aria-hidden="true"></canvas><i class="leaf"></i><i class="leaf right"></i></div>
+    </section>
+
+    <section id="f-desk" class="floor f-desk" aria-labelledby="t9">
+      <div class="say"><h2 id="t9" data-melt>Front desk</h2>
+        <p>Nothing here costs money. It all costs Ralands, which are pretend. The machine has been watching you scroll and has prepared some figures.</p>
+        <div class="row"><button id="bill" type="button">Print my bill</button></div></div>
+      <div class="stage till"><svg viewBox="0 0 300 130" aria-hidden="true"><g stroke="#3a0f4a" stroke-width="5" stroke-linejoin="round"><path fill="#7d6bd6" d="M30 126V50q0-34 34-34h172q34 0 34 34v76z"/><path fill="#b8ffe9" d="M60 36h100v38H60z"/><path fill="#3a0f4a" d="M54 104h192v10H54z"/><circle cx="200" cy="50" r="15" fill="#fff"/><circle cx="238" cy="50" r="15" fill="#fff"/></g><g class="pupils" fill="#3a0f4a"><circle cx="200" cy="52" r="6"/><circle cx="238" cy="52" r="6"/></g><text x="110" y="63" text-anchor="middle" font-family="monospace" font-weight="700" font-size="22" fill="#3a0f4a">HELLO</text></svg>
+        <div class="slot"><div id="receipt" class="receipt" hidden><p class="stub">Ticket <span id="receipt-no"></span></p><ol id="receipt-lines"></ol><p class="sum">Total <b id="receipt-total"></b></p><p>PAID. You turned up.</p><a class="get-off" href="/">Hand it in and enter</a></div></div></div>
+    </section>
+
+    <section id="f-office" class="floor f-office" aria-labelledby="t1">
       <div class="say"><h2 id="t1" data-melt>The smaller office</h2>
         <p>Nib runs the building. Nib’s assistant works behind that door, in an office a quarter of the size. That assistant has an assistant.</p>
         <p id="office-says" class="fact" aria-live="polite"></p>
@@ -30,7 +47,7 @@
       <div id="office-view" class="stage office-view"><svg viewBox="0 0 400 300" aria-hidden="true"><g id="office-art"></g></svg></div>
     </section>
 
-    <section class="floor f-press" aria-labelledby="t2">
+    <section id="f-press" class="floor f-press" aria-labelledby="t2">
       <h2 id="t2" data-melt>Head of press</h2>
       <div id="press" class="press"><div id="moth" class="moth" aria-hidden="true"></div>
         <p id="bio">Velma Dustwick has handled our words for eleven years. She is a moth. She joined as a coat-check assistant and rose quickly, towards the light. She reads everything we publish, closely, from the edges in. Her colleagues describe her as thorough. Her colleagues’ descriptions are missing. Please finish this paragraph soon.</p>
@@ -38,7 +55,7 @@
       <div class="row"><button id="lamp" type="button" aria-pressed="false">Turn on a lamp</button><p id="moth-says" class="fact"></p></div>
     </section>
 
-    <section id="stunt-floor" class="floor f-stunt" aria-labelledby="t3">
+    <section id="f-stunt" class="floor f-stunt" aria-labelledby="t3">
       <div id="stunt" class="stage stunt"><div id="plonk" class="plonk"></div></div>
       <div class="say"><h2 id="t3" data-melt>Stunts</h2>
         <p>Plonk does all our falling. He is an anvil and he is superb at it. What he cannot bear is the going up.</p>
@@ -46,14 +63,21 @@
         <div class="row"><button id="tie" type="button">Tie on a balloon</button><button id="untie" type="button" class="quiet">Take one off</button></div></div>
     </section>
 
-    <section class="floor f-music" aria-labelledby="t4">
+    <section id="f-music" class="floor f-music" aria-labelledby="t4">
       <h2 id="t4" data-melt>Music by furniture</h2>
       <p>The orchestra left. The chairs stayed, and had been listening. Press the squares to change the tune.</p>
       <div id="score" class="score"></div>
       <div class="row"><button id="play" type="button" aria-pressed="false">Play the furniture</button></div>
     </section>
 
-    <section class="floor f-intern" aria-labelledby="t5">
+    <section id="f-post" class="floor f-post" aria-labelledby="t10">
+      <h2 id="t10" data-melt>The post room</h2>
+      <p>Raland runs an office made of emails and invoices. It is open inside the game, in the Invoices district. Some of his post comes here by mistake.</p>
+      <div class="inbox"><p id="unread" class="fact"></p><div id="inbox-list"></div></div>
+      <div class="row"><button id="post-now" type="button">Shake the letterbox</button></div>
+    </section>
+
+    <section id="f-intern" class="floor f-intern" aria-labelledby="t5">
       <div class="say"><h2 id="t5" data-melt>The intern</h2>
         <p>This is Lag. He is keen and he learns by watching. He is you, six seconds ago. Move around his desk and stamp something.</p>
         <p id="lag-says" class="fact" aria-live="polite">He is watching your hand.</p>
@@ -61,14 +85,14 @@
       <div id="desk" class="stage desk"><div id="lag" class="lag"></div></div>
     </section>
 
-    <section class="floor f-mural" aria-labelledby="t6">
+    <section id="f-mural" class="floor f-mural" aria-labelledby="t6">
       <h2 id="t6" data-melt>The mural</h2>
       <p>We papered over it on the first day. Rub sideways to peel.</p>
       <div id="wall" class="stage wall"><div id="beast" class="beast"></div><canvas id="paint" class="paint"></canvas></div>
       <div class="row"><button id="peel" type="button">Peel some off</button><button id="repaint" type="button" class="quiet">Paper over it again</button><p id="wall-says" class="fact" aria-live="polite"></p></div>
     </section>
 
-    <section class="floor f-credits" aria-labelledby="t7">
+    <section id="f-credits" class="floor f-credits" aria-labelledby="t7">
       <h2 id="t7" data-melt>The credits</h2>
       <div id="credits" class="credits" tabindex="0" role="region" aria-label="Credits, without an end"><ol id="names"></ol></div>
       <div class="row"><button id="who-else" type="button">Who else?</button><p id="credits-says" class="fact"></p></div>
@@ -80,6 +104,14 @@
       <p>Everybody on this page is invented. Nothing you do here leaves your browser.</p>
     </footer>
   </main>
+  <div id="table" aria-hidden="true"></div><div id="weather" aria-hidden="true"></div><div id="dark" aria-hidden="true"></div>
+  <aside id="news" class="news" aria-label="The News At Again">
+    <div id="mort" class="mort"></div>
+    <div class="telly"><p class="show"><b>THE NEWS AT AGAIN</b> with Mort Gleam. Hits: <span id="hits">0</span></p><p id="headline" class="headline">Good evening. There is a ball in the building.</p></div>
+    <div class="knobs"><button id="launch" type="button">Launch</button><button id="park" type="button" aria-pressed="false">Park</button><button id="sound" type="button" aria-pressed="false">Sound</button></div>
+  </aside>
   <script type="module" src="studios.js"></script>
+  <script type="module" src="studios-news.js"></script>
+  <script type="module" src="studios-rooms.js"></script>
 </body>
 </html>

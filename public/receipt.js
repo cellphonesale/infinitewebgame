@@ -14,6 +14,8 @@ export function nearest(boxes, p) {
 
 // Two hungry things stick signs on buttons. Neither may cover these: choices you have to see, the tabs, and the quiet room.
 export const NEVER = '.quiet-pair, .tally-pair, .ring, .wait-row, #districts, .nurse, dialog';
+// Buttons that bet, pay, spend or cost you something. A joke on one of these could make somebody do it by accident, so neither hungry thing signs them.
+export const SPENDS = '#bet-final, #bet-not, #pay-sock, #np-lump, #b362, #b362-pay, #print, #print-all, #settle, #bath-hold, #pay, .tal-half, .tal-burn';
 // True when the sign would touch something it must never cover.
 export const blocked = (r, others) => others.some(o => r.left < o.right && o.left < r.right && r.top < o.bottom && o.top < r.bottom);
 
@@ -50,7 +52,7 @@ export function setupReceipt({ store, say, burp }) {
   for (const e of ['pointermove', 'pointerdown']) addEventListener(e, ev => { at = { x: ev.clientX, y: ev.clientY }; if (fed !== null) follow(); }, { passive: true });
   addEventListener('scroll', place, { passive: true }); addEventListener('resize', place);
   $('pay-sock').addEventListener('click', print); $('loan').addEventListener('click', print);
-  const allowed = b => !b.disabled && b.closest('.shelf > .pair') && !b.closest(NEVER) && !b.classList.contains('tagged');
+  const allowed = b => !b.disabled && b.closest('.shelf > .pair') && !b.closest(NEVER) && !b.matches(SPENDS) && !b.classList.contains('tagged');
   // When it is hungry it waits for you to walk into another room, and gets there first. A room with no button leaves it hungry.
   addEventListener('click', e => {
     const to = e.target.closest?.('.shelf > [data-room]'), pressed = e.target.closest?.('button'); if (!to || to.dataset.room === room || e.target === sticker) return;
