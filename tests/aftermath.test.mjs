@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as A from '../public/aftermath.js';
+import { fresh as depth, title } from '../public/depth.js';
+import { burpGood } from '../public/globeworld.js';
+test('sheets land on different roofs, and the pile stops growing', () => { let s = A.fresh(); for (let k = 1; k < 200; k++) { s = A.slap(s, k); assert.equal(new Set(s.sheets.map(p => p.on)).size, s.sheets.length); assert.ok(s.sheets.length <= A.SHEETS); assert.equal(s.sheets[0].no, k); } });
+test('the gavel never leans on the same building twice running', () => { let s = A.fresh(), was = ''; for (let k = 1; k < 200; k++) { s = A.knock(s, k); assert.ok(A.SLOTS.includes(s.tilt.on)); assert.notEqual(s.tilt.on, was); was = s.tilt.on; assert.deepEqual(A.readAfter(JSON.stringify(s)), s); } });
+test('only burps go on the pile, and every pile has three stages and no fourth', () => { assert.deepEqual(A.bottles([3, burpGood(1), 9, burpGood(2)]), [burpGood(1), burpGood(2)]); assert.deepEqual([0, 1, 9, 10, 49, 50, 1e6].map(A.stage), [0, 1, 1, 2, 2, 3, 3]); });
+test('a horse carries the same words the court will read', () => { const d = { ...depth(), heard: 3, docket: [{ kind: 'invoice', no: 1, who: 'x' }, { kind: 'horse', who: 'Left Sock', by: 'A Chair' }] }; assert.deepEqual(A.signs(d).map(x => x[1]), [title(d.docket[1], 4)]); });
+test('old and broken saves leave the town tidy', () => { for (const bad of [null, '{}', 'x', '{"sheets":[{"on":"moon","no":1}],"geese":-2,"tilt":{"on":"goose","by":900}}']) assert.deepEqual(A.readAfter(bad), A.fresh()); });

@@ -15,7 +15,7 @@ export function setupBurpLine({ store, say, burp, office }) {
     if (!call) return; const next = dial(call, key); call = next;
     if (!next.right) return show('WRONG KEY. Her invoice has shrunk by 33%.');
     burp(2); office.earn(1n); if (!next.done) return show('BURP. One Raland has gone into the machine.');
-    const price = next.price.toLocaleString('en'); calls++; store.set('burpline', calls); call = null; office.post(`555-BURP → YOU: 1 burp, held in queue. ${price} crumbs. Signed, Bingo Soup-Wife, ext. 3814.`);
+    const price = next.price.toLocaleString('en'); calls++; store.set('burpline', calls); dispatchEvent(new CustomEvent('burped')); call = null; office.post(`555-BURP → YOU: 1 burp, held in queue. ${price} crumbs. Signed, Bingo Soup-Wife, ext. 3814.`);
     const text = calls === UNION ? 'FOUR CALLS. The phone has unionized and would like a chair.' : `CONNECTED. Seven Ralands for you, and an invoice for ${price} crumbs.`; burp(calls === UNION ? 9 : 5); show(text); say(text); $('bl-pick').focus();
   };
   KEYS.forEach(k => { const b = document.createElement('button'); b.type = 'button'; b.textContent = k; b.onclick = () => press(k); keys.append(b); });
@@ -25,6 +25,6 @@ export function setupBurpLine({ store, say, burp, office }) {
   $('bl-leave').onclick = () => room.close(); room.addEventListener('close', card);
   // A wire can dial for her, one key at a time. It earns nobody a Raland, and it waits while you are on the phone.
   let auto = readCalls(store.get('burpauto')) % NUMBER.length;
-  const nudge = who => { if (room.open || call) return ''; auto++; if (auto < NUMBER.length) { store.set('burpauto', auto); burp(2); return `${who} has dialled ${NUMBER.slice(0, auto)}.`; } auto = 0; store.set('burpauto', 0); calls++; store.set('burpline', calls); burp(5); card(); office.post(`555-BURP → ${who}: 1 burp, dialled by wire. Signed, Bingo Soup-Wife, ext. 3814.`); return 'done'; };
-  const check = () => { $('bl-due').hidden = !due(new Date()); }; setInterval(check, 20000); check(); show(); return { nudge, dialled: () => NUMBER.slice(0, auto) };
+  const nudge = who => { if (room.open || call) return ''; auto++; if (auto < NUMBER.length) { store.set('burpauto', auto); burp(2); return `${who} has dialled ${NUMBER.slice(0, auto)}.`; } auto = 0; store.set('burpauto', 0); calls++; store.set('burpline', calls); dispatchEvent(new CustomEvent('burped')); burp(5); card(); office.post(`555-BURP → ${who}: 1 burp, dialled by wire. Signed, Bingo Soup-Wife, ext. 3814.`); return 'done'; };
+  const check = () => { $('bl-due').hidden = !due(new Date()); }; setInterval(check, 20000); check(); show(); return { calls: () => calls, nudge, dialled: () => NUMBER.slice(0, auto) };
 }

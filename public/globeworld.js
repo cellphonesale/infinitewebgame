@@ -13,7 +13,9 @@ export function question(i, n) { const k = nat(i) * 13 + n, a = Math.floor(rnd(k
 // Three mounds, one good. The locals always rule one out.
 export function mounds(i, n) { const k = nat(i) * 17 + n, it = Math.floor(rnd(k, 221) * 3); return { it, not: (it + 1 + Math.floor(rnd(k, 222) * 2)) % 3 }; }
 const MADE = ['Damp', 'Reversible', 'Ceremonial', 'Bottled', 'Anxious', 'Left-footed', 'Royal', 'Collapsible', 'Haunted', 'Edible', 'Wool', 'Second-hand', 'Loud'], THING = ['Spoon', 'Fog', 'Trouser', 'Anthem', 'Elbow', 'Goose', 'Ladder', 'Moustache', 'Doorbell', 'Cheese', 'Cloud', 'Whistle', 'Puddle', 'Hat', 'Gravel', 'Sneeze', 'Lid'];
-export const goodName = g => combine(g, [THING, MADE], ([t, m]) => `${m} ${t}`, lap => ` Mk ${lap + 1}`), goodBase = g => 40 + Math.floor(rnd(g, 231) * 220);
+// Burps are kept in the same pockets as everything else, a long way along the shelf.
+export const BURPS = 900000000, burpGood = k => BURPS + k;
+export const goodName = g => g > BURPS ? `Bottled Burp No. ${(g - BURPS).toLocaleString('en')}` : combine(g, [THING, MADE], ([t, m]) => `${m} ${t}`, lap => ` Mk ${lap + 1}`), goodBase = g => 40 + Math.floor(rnd(g, 231) * 220);
 export const newWorld = () => ({ lon: 0, at: null, met: {}, order: [], stamps: 0, friends: 0, pockets: [] });
 const met = (s, i) => s.met[i] ?? { n: 0, like: 0, asks: 0, digs: 0, wait: 0 }, put = (s, i, m) => { const order = [i, ...s.order.filter(x => x !== i)].slice(0, KEEP), all = { ...s.met, [i]: m }; return { ...s, order, met: Object.fromEntries(order.map(k => [k, all[k]])) }; };
 export const facing = s => Math.round(s.lon / SPAN), here = s => met(s, s.at);

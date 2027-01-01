@@ -19,9 +19,9 @@ export function setupGooseCopier({ store, say, burp, calm }) {
   const $ = id => document.getElementById(id), tray = $('copies');
   let s = readCopier(store.get('copier')), flying;
   const sheet = ([room, n], i) => {
-    const p = document.createElement('span'), art = document.querySelector(`.shelf [data-room="${room}"] > .portrait svg`)?.cloneNode(true);
+    const p = document.createElement('button'), art = document.querySelector(`.shelf [data-room="${room}"] > .portrait svg`)?.cloneNode(true);
     if (art) { [art, ...art.querySelectorAll('[id]')].forEach(x => x.removeAttribute('id')); art.removeAttribute('role'); art.setAttribute('aria-hidden', 'true'); p.append(art); }
-    p.append(Object.assign(document.createElement('b'), { textContent: label(room, n) })); p.style.rotate = `${[-5, 4, -2, 6, -4, 3][i % 6]}deg`; return p;
+    p.type = 'button'; p.dataset.copy = room; p.setAttribute('aria-label', `Follow the ${label(room, n)}`); p.append(Object.assign(document.createElement('b'), { textContent: label(room, n) })); p.style.rotate = `${[-5, 4, -2, 6, -4, 3][i % 6]}deg`; return p;
   };
   const show = () => { clearTimeout(flying); tray.classList.remove('flap'); tray.replaceChildren(...Object.entries(s.copies).slice(-SHOWN).map(sheet)); $('toner').textContent = `Toner: ${s.toner.toLocaleString('en')} sheets.`; };
   onVisit(room => {
