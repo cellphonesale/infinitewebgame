@@ -60,8 +60,44 @@
         <div class="ministry">
           <h2>THE ENTIRE MAP</h2>
           <p id="map-name" class="ledger"></p>
+          <p id="winks" class="winks"></p>
+          <div id="copies" class="copies"></div>
           <p>It changes after every visitor, when you pull the lever, or when you press M.</p>
           <button id="map-home" class="plain" type="button" hidden>Put the map back</button>
+        </div>
+      </div>
+      <div id="lunch-pair" class="pair lunch-pair" data-room="lunch">
+        <div class="portrait wait-clock"><svg viewBox="0 0 90 70" role="img" aria-label="A tin lunchbox"><g stroke="#2a1f3d" stroke-width="3" stroke-linejoin="round"><path fill="none" stroke-width="5" d="M32 18V8h26v10"/><path fill="#8fa3b5" d="M6 18h78v16H6z"/><path fill="#a9bccb" d="M6 34h78v30H6z"/><path fill="#f2c230" d="M38 28h14v13H38z"/></g></svg><span>Somebody’s lunch</span></div>
+        <div class="ministry">
+          <h2>THE LUNCHBOX</h2>
+          <p id="lunch-weight" class="ledger"></p>
+          <p id="lunch-list"></p>
+          <p id="lid" class="stamp" hidden>SNIFF ME!</p>
+        </div>
+      </div>
+      <div class="pair dome-pair" data-room="dome">
+        <button id="dome" class="portrait" type="button"><svg viewBox="0 0 90 70" aria-hidden="true"><g stroke="#2a1f3d" stroke-width="2.5"><path fill="#c9d6e2" d="M8 60a37 46 0 0 1 74 0z"/><path fill="none" stroke-width="1.8" d="M12 46h66M20 32h50M34 20h22M45 14v46M28 60q0-32 17-46M62 60q0-32-17-46"/><path fill="#d96a8a" d="M28 46h17V32H31zM45 32h13l-4-12h-9z"/><path fill="#f2c230" d="M62 60h16l-1-14H62z"/><path fill="#6b4a2b" d="M4 60h82v8H4z"/></g></svg><span>DO NOT PLEASE PRESS</span></button>
+        <div class="ministry">
+          <h2>THE DISCO DOME</h2>
+          <p id="dome-says" class="ledger"></p>
+          <p>By Act of 1936, the entire map must be able to dance.</p>
+          <p id="chair" class="stamp" hidden></p>
+        </div>
+      </div>
+      <div class="pair goose-pair" data-room="goose">
+        <div class="portrait wait-clock"><svg viewBox="0 0 90 90" role="img" aria-label="A huge goose sitting on a photocopier"><g stroke="#2a1f3d" stroke-width="3" stroke-linejoin="round"><path fill="#fffdf6" d="M14 54q-6-16 8-18 16-4 26 2 6-4 5-16-2-16 11-17 12 0 12 11-2 8-9 9 4 30-15 34H26q-8 0-12-5z"/><path fill="#ef8b2c" d="M75 12l13 5-13 4z"/><path fill="#dfe3da" d="M22 42q12-4 20 4-8 8-18 5z"/><path fill="#b9c3cc" d="M6 60h78v24H6z"/><path fill="#5d6c78" d="M6 60h78v7H6z"/><path fill="#fff" d="M48 76l34-4 4 12-36 3z"/></g><circle cx="66" cy="14" r="2.6" fill="#2a1f3d"/><circle cx="16" cy="75" r="4" fill="#5fc04f"/></svg><span>Do not feed the feeder</span></div>
+        <div class="ministry">
+          <h2>THE GOOSE COPIER</h2>
+          <p id="toner" class="ledger"></p>
+          <p id="goose-says" class="winks">Visit a room. The goose will handle the paperwork.</p>
+        </div>
+      </div>
+      <div class="pair toaster-pair" data-room="toaster">
+        <button id="pop" class="portrait" type="button"><svg viewBox="0 0 90 76" aria-hidden="true"><g stroke="#2a1f3d" stroke-width="3" stroke-linejoin="round"><path fill="#d9a35a" d="M20 34V14q-4-10 8-10h10q10 0 7 10v20zM48 34V18q-4-10 8-10h8q10 0 7 10v16z"/><path fill="#cfd8df" d="M10 68V40q0-12 12-12h46q12 0 12 12v28z"/><path fill="#fff" stroke="none" d="M18 38q2-6 8-6h8L24 60h-6z"/><path fill="#2a1f3d" d="M80 42h8v9h-8zM16 68h10v6H16zM64 68h10v6H64z"/></g></svg><span>POP</span></button>
+        <div class="ministry">
+          <h2>THE TOASTER</h2>
+          <p id="toast-says" class="ledger"></p>
+          <div id="slices" class="slices"></div>
         </div>
       </div>
       <div class="pair casino-pair" data-room="casino">
@@ -384,6 +420,8 @@
   <button id="left-hand" class="left-hand" type="button" hidden></button>
   <div id="street" aria-hidden="true"></div>
   <button id="witness" class="witness" type="button" hidden><svg viewBox="0 0 30 40" aria-hidden="true"><path fill="#fff" stroke="#2a1f3d" stroke-width="3" stroke-linejoin="round" d="M8 2h13v20l6 8q2 8-7 8-12-2-12-12z"/></svg><i id="moustache" class="moustache" aria-hidden="true" hidden></i><span id="alias">DEFINITELY A BUTTON</span></button>
+  <div id="tide" class="tide" aria-hidden="true" hidden><div id="tide-names"></div></div>
+  <div id="blanket" class="blanket" hidden><button id="kick" class="go" type="button">KICK IT OFF</button></div>
   <p id="map-says" class="map-says" aria-hidden="true" hidden></p>
   <p id="usher" class="bulletin" hidden>THE OFFICE HAS JUST BEEN RESET. PLEASE DO NOT SIT ON THE HORSE. EVERYBODY MOVE ONE SEAT.</p>
   <button id="cloud" class="cloud" type="button" aria-label="Appeal against the rain" hidden><svg viewBox="0 0 64 50" aria-hidden="true"><path d="M18 36l-4 11M32 36l-4 11M46 36l-4 11" stroke="#3b82b8" stroke-width="4" stroke-linecap="round"/><path fill="#9a9da8" stroke="#2a1f3d" stroke-width="3" d="M14 36q-12-2-10-12 3-8 12-6 4-14 17-13 12 1 14 12 13-1 13 10-1 9-12 9z"/></svg></button>
@@ -402,6 +440,13 @@
       <div id="lectern" class="slip lectern" hidden><b>FORM 1732</b><p>THE OFFICE HAS JUST BEEN RESET. PLEASE DO NOT</p><div class="wheels"><select id="order-verb" aria-label="Verb"></select><select id="order-noun" aria-label="Noun"></select></div><button id="order-sign" class="plain" type="button">Finish the sentence</button><p id="violation" class="violation" hidden></p><p id="orders-mood" class="mood" hidden>WE ARE NOT ANGRY. THE HORSE IS.</p><ul id="orders"></ul></div>
       <div id="hair-tally" class="slip" hidden><b id="hair-says" class="hair-says"></b><button id="hair-go" class="plain" type="button" hidden>Attend the hearing</button><p id="hair-frame" class="framed" hidden></p></div>
       <div id="update-chip" class="slip" hidden><div id="town-row" class="town-row"></div><p id="town-says"></p><button id="update-open" class="grey" type="button">Update 1859 is ready</button></div>
+      <div id="phone" class="slip phone" hidden><b id="caller" class="shout"></b><p id="caller-ext"></p><ul id="grievance"></ul><button id="answer" class="plain" type="button">ANSWER</button><button id="let-ring" class="plain" type="button">LET IT RING</button><button id="hang-up" class="plain" type="button" hidden>Hang up</button></div>
+      <div id="form355" class="slip" hidden><b class="shout">BREACH! FORM 355</b><p>The Do Not Please Press Office has stamped your lunch.</p><button id="repack" class="plain" type="button">PLEASE DO NOT REPACK</button></div>
+      <div id="wool" class="slip" hidden><b>Ministry of Lost Left Socks</b><p id="wool-says"></p><ul id="wool-list" class="wool-list"></ul><p id="wool-near"></p><p id="wool-burps"></p><button id="reunify" class="plain" type="button" hidden>REUNIFY (237 burps)</button></div>
+      <div id="crumb-radio" class="slip"><b>1158 AM CRUMB</b><p id="forecast" class="shout"></p><p id="tide-level"></p><button id="radio" class="plain" type="button"></button></div>
+      <div id="phonein" class="slip"><b>RADIO CRUMB PHONE-IN: IS THE MAP A MAP?</b><p id="pi-caller" class="shout"></p><p id="pi-lines"></p><button id="pi-answer" class="plain" type="button">ANSWER</button><button id="pi-hang" class="plain" type="button">HANG UP</button></div>
+      <div id="court-slip" class="slip" hidden><p>Snooze Court is in night session. All globes must attend.</p><button id="court-open" class="plain" type="button">Enter Snooze Court</button></div>
+      <div id="book-hidden" class="slip" hidden><b>555-BURP</b><p id="feelings"></p><p id="guardian" class="framed" hidden>THE STARING BOOTH IS NOW YOUR LEGAL GUARDIAN. IT SAW THIS COMING.</p></div>
       <p id="jar" class="slip" hidden><span id="jar-says"></span></p>
       <div id="hearing" class="slip" hidden><p id="hearing-says"></p><button id="rule" class="plain" type="button"></button></div>
       <p id="lodger" class="slip" hidden><span id="lodger-says"></span></p>
@@ -487,6 +532,15 @@
     <div id="update-ask" class="update-ask"><button id="install" class="grey" type="button">Install at 2:31 AM Friday</button><div id="laters" class="laters"></div></div>
     <div id="update-bar" hidden><div class="bar"><div id="bar-fill" class="bar-fill"></div></div><p id="bar-left"></p></div>
   </dialog>
+  <dialog id="snooze-court" aria-labelledby="snooze-title">
+    <div class="lobby-top"><h2 id="snooze-title">SNOOZE COURT: THE TOWN v. THE GLOBES</h2><button id="court-exit" class="plain" type="button">Leave</button></div>
+    <svg class="judge" viewBox="0 0 160 100" aria-hidden="true"><g stroke="#2a1f3d" stroke-width="3" stroke-linejoin="round"><path fill="#fffdf6" d="M14 24Q4 10 22 14q58-10 116 0 18-4 8 10-8 26 0 50 10 16-8 12-58 8-116 0-18 4-8-12 8-24 0-50z"/><path fill="#2a1f3d" d="M62 14L80 2l18 12z"/></g><g class="eyes-open"><circle cx="60" cy="46" r="10" fill="#fff" stroke="#2a1f3d" stroke-width="3"/><circle cx="100" cy="46" r="10" fill="#fff" stroke="#2a1f3d" stroke-width="3"/><circle cx="60" cy="47" r="4"/><circle cx="100" cy="47" r="4"/></g><g class="eyes-shut" fill="none" stroke="#2a1f3d" stroke-width="4" stroke-linecap="round"><path d="M49 47q11 9 22 0M89 47q11 9 22 0"/><path stroke-width="3" d="M126 20h10l-10 10h10"/></g><path fill="none" stroke="#2a1f3d" stroke-width="3" d="M70 68h20"/></svg>
+    <p id="judge-mood" class="shout"></p><p id="court-round"></p>
+    <p id="prosecution" class="plea"></p><p id="defence" class="plea"></p>
+    <p id="ruling" class="ruling"></p>
+    <div id="court-moves" class="court-row"><button id="object" class="go" type="button">OBJECT</button><button id="yawn" class="go" type="button">YAWN</button></div>
+    <button id="court-over" class="go" type="button" hidden>Court is asleep</button>
+  </dialog>
   <dialog id="quiet" aria-labelledby="quiet-title">
     <h2 id="quiet-title">The quiet room</h2>
     <p class="quiet-help">If you might hurt yourself, or you feel unsafe, please contact someone now. In the US, call or text <a href="tel:988">988</a>. Anywhere else, <a href="https://findahelpline.com" target="_blank" rel="noopener noreferrer">findahelpline.com</a> lists free lines by country. In an emergency, call your local emergency number.</p>
@@ -563,6 +617,16 @@
   <script type="module" src="customs.js"></script>
   <script type="module" src="update1859.js"></script>
   <script type="module" src="world.js"></script>
+  <script type="module" src="lunchbox.js"></script>
+  <script type="module" src="secession.js"></script>
+  <script type="module" src="tide.js"></script>
+  <script type="module" src="extensions.js"></script>
+  <script type="module" src="nightcourt.js"></script>
+  <script type="module" src="discodome.js"></script>
+  <script type="module" src="snooze.js"></script>
+  <script type="module" src="phonein.js"></script>
+  <script type="module" src="goosecopier.js"></script>
+  <script type="module" src="toaster.js"></script>
   <script type="module" src="main.js"></script>
 </body>
 </html>

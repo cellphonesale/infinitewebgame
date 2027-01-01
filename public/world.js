@@ -65,7 +65,7 @@ export const GROUND = {
 export function setupWorld({ store, say, paintAs, quiet }) {
   const $ = id => document.getElementById(id), root = document.documentElement, banner = $('map-says');
   let now = readWorld(store.get('world')), seen = [now], changes = 0, hush;
-  const fixtures = [...document.querySelectorAll('.shelf > .pair:not(.quiet-pair):not(.map-pair)')];
+  const fixtures = [...document.querySelectorAll('.shelf > .pair:not(.quiet-pair):not(.map-pair):not(.lunch-pair):not(.dome-pair):not(.goose-pair):not(.toaster-pair)')];
   const show = () => {
     const w = WORLDS.findIndex(x => x.id === now), world = WORLDS[w];
     root.dataset.world = now; paintAs(now);
