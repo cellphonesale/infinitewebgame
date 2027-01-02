@@ -1,0 +1,30 @@
+import { send } from './hooks.js';
+import { still } from './bigshow.js';
+import { BASE } from './lexicon.js';
+import { addGame, brew, cap, commit, concept, feel, hash, learn, mind } from './lore.js';
+import { H, W, input, paint, specOf, start, tick } from './gamegen.js';
+import { wordPic } from './craft.js';
+// The room every made-up game is played in. Winning gives you one of its characters to craft with, and every third level it has a baby.
+export const chipOf = (g, open) => { const c = concept(g.w), s = specOf(c), b = document.createElement('button'), t = document.createElement('span'), n = document.createElement('small'); b.type = 'button'; b.className = 'gm-chip'; b.dataset.word = c.w; b.style.setProperty('--h', s.hue); b.innerHTML = wordPic(c); t.textContent = s.title; n.textContent = g.lv ? `Level ${g.lv + 1}` : 'NEW'; b.append(t, n); b.onclick = () => open(g.w); return b; };
+export const playing = { state: () => null };
+export function setupGames({ say, beep, burp, company, craft, calm, save, page }) {
+  const mk = (t, c, x) => { const e = document.createElement(t); e.className = c; if (x) e.textContent = x; if (t === 'button') e.type = 'button'; return e; }, box = mk('dialog', 'gm-room'), title = mk('h2', ''), how = mk('p', ''), hud = mk('div', 'gm-hud'), score = mk('span', ''), lives = mk('span', ''), can = mk('canvas', ''), says = mk('p', ''), keys = mk('div', 'gm-keys'), go = mk('button', 'gm-start', 'Start'), other = mk('button', '', 'Make it into another game'), leave = mk('button', '', 'Leave it running'); box.id = 'gen-room'; title.id = 'gm-title'; says.id = 'gm-says'; can.id = 'gm-screen'; box.setAttribute('aria-labelledby', 'gm-title'); says.setAttribute('aria-live', 'polite'); can.setAttribute('role', 'img'); can.setAttribute('aria-label', 'The game. Space taps, arrow keys slide.'); can.tabIndex = 0;
+  hud.append(score, lives); keys.append(go, other, leave); box.append(title, how, hud, can, says, keys); document.body.append(box); const D = Math.min(2, globalThis.devicePixelRatio || 1); can.width = W * D; can.height = H * D; const c = can.getContext('2d'); c.scale(D, D);
+  let spec = null, rec = null, g = null, on = false, last = 0, pics = []; const pic = i => (pics[i]?.complete && pics[i].naturalWidth ? pics[i] : null);
+  // A picture in the page becomes a picture in the game, whatever it was: a goose, a word, or a button you picked up.
+  const shoot = x => { const i = new Image(), s = wordPic(x).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="160" height="184" '); i.onload = () => { if (!on && g) paint(c, g, pic, true); }; i.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(s)}`; return i; };
+  const bar = () => { score.textContent = `${g?.score ?? 0} of ${g?.goal ?? 0}`; lives.textContent = `${'♥'.repeat(Math.max(0, Math.min(12, g?.lives ?? 0)))} Level ${(rec?.lv ?? 0) + 1}`; }, tell = t => { says.textContent = t; say(t); }, fresh = () => { g = start(spec, rec.lv, Math.floor(Math.random() * 4e9), k => beep([[k ? 520 + g.score * 30 : 130, 0, 0.09]])); bar(); paint(c, g, pic, true); };
+  function loop(now) { if (!on) return; const dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now; if (!document.hidden) { for (let r = dt; r > 0; r -= 1 / 60) tick(g, Math.min(r, 1 / 60)); paint(c, g, pic, still() || calm()); bar(); } if (g.over) return finish(); requestAnimationFrame(loop); }
+  function finish() {
+    on = false; go.hidden = false; rec.best = Math.max(rec.best, g.score); if (!g.won) { go.textContent = 'Again'; save(); tell(`${cap(spec.cast[1].stem ?? spec.cast[1].w)} wins. It had been practising. Best so far: ${rec.best}.`); return burp(1); }
+    rec.lv++; const prize = spec.cast[1 + (rec.lv % (spec.cast.length - 1))], out = [`You won. You may keep the ${cap(prize.w)}. It is in your crafting bag.`]; learn(prize); craft.give(prize.w); company.gift(40 + rec.lv * 5); feel(spec.cast[0].t, 2); send('gamewon');
+    if (rec.lv % 3 === 0) { const baby = born(prize.w); if (baby) out.push(`It has had a baby game: ${baby}.`); } go.textContent = `Level ${rec.lv + 1}`; save(); dispatchEvent(new CustomEvent('gamewon', { detail: { title: spec.title, lv: rec.lv, prize: prize.w } })); tell(out.join(' ')); bar();
+  }
+  const born = w => { const r = brew([spec.w, w]); if (!r) return ''; commit(r); learn(r.c); addGame(r.c.w, page()); feel(r.c.t, 1); save(); dispatchEvent(new CustomEvent('lore')); return specOf(concept(r.c.w)).title; };
+  function open(w) { const x = concept(w); if (!x) return ''; on = false; learn(x); rec = addGame(w, page()); spec = specOf(x); pics = spec.cast.map(shoot); title.textContent = spec.title; how.textContent = spec.how; go.hidden = false; go.textContent = rec.lv ? `Level ${rec.lv + 1}` : 'Start'; fresh(); tell(''); save(); if (!box.open) box.showModal(); box.scrollTop = 0; dispatchEvent(new CustomEvent('lore')); return spec.title; }
+  go.onclick = () => { fresh(); go.hidden = true; tell('Go.'); on = true; last = performance.now(); can.focus({ preventScroll: true }); requestAnimationFrame(loop); };
+  other.onclick = () => { const all = [...BASE.keys()], w = all[Math.floor(Math.random() * all.length)], t = born(w); if (t) { const n = mind.games.at(-1)?.w; open(n); tell(`You dropped ${cap(w)} into it. Now it is this.`); } }; leave.onclick = () => box.close(); box.addEventListener('close', () => { on = false; });
+  const at = e => { const r = can.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; }; can.addEventListener('pointerdown', e => { if (!on) return; e.preventDefault(); input(g, 'tap', ...at(e)); }); can.addEventListener('pointermove', e => { if (on) input(g, 'move', ...at(e)); });
+  can.addEventListener('keydown', e => { if (!on) return; const k = { ArrowLeft: -46, ArrowRight: 46 }[e.key]; if (k) { e.preventDefault(); input(g, 'move', g.tx + k, g.py ?? 200); if (['sort', 'shoot'].includes(spec.kind)) input(g, 'tap', spec.kind === 'sort' ? (k < 0 ? 40 : 280) : g.tx, 200); } else if (e.key === ' ') { e.preventDefault(); input(g, 'tap', g.px ?? 160, g.py ?? 200); } });
+  playing.state = () => g; return { open };
+}

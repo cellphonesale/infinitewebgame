@@ -1,7 +1,7 @@
 // What a crafted thing can do to the website. To add a power: add a line. css() paints, run() does and may hand back how to undo it.
 // p is the item: a and b are the two things in it, n how many went in, r(i) a number from 0 to 1 that is always the same for that item, and t what it picks on.
 // Nothing in here may touch the quiet room. Every selector stays out of it, and everything stops when its door opens.
-const OUT = ':not(.to-quiet, .to-quiet *, .quiet-pair, .quiet-pair *, #quiet-door, .made-by *)', IN = ':is(#game, .tabview, .play)';
+const OUT = ':not(.to-quiet, .to-quiet *, .quiet-pair, .quiet-pair *, #quiet-door, .made-by *)', IN = ':is(#game, .tabview, .play, main > section, main > header)';
 export const TARGETS = [{ name: 'every button', sel: `${IN} button${OUT}` }, { name: 'every picture', sel: `${IN} svg${OUT}` }, { name: 'every word', sel: `${IN} :is(p, b, h2, span)${OUT}` }, { name: 'the bar at the bottom', sel: '.tabbar button' }];
 // Only videos that were checked: they exist, and their owners let them be shown elsewhere.
 export const TAPES = ['aqz-KE-bpKQ', 'SkVqJ1SGeL0', '_cMxraX_5RE', 'PVGeM40dABA', 'WhWc3b3KhnY', 'Y-rmzh0PI3c', 'lqiN98z6Dak', 'mN0zPOpADL4', 'UXqq0ZvbOnk', 'pKmSdY56VtY', 'TLkA0RELQ1g', 'eRsGyueVLvQ', 'R6MlUcmOul8', 'J---aiyznGQ', '0Bmhjf0rKe8', 'jNQXAC9IVRw', 'dQw4w9WgXcQ'];
@@ -58,6 +58,7 @@ export const POWERS = {
   pinned: { ms: 2000, say: (p, k) => (k.pins()?.list().length ? 'It went off in the pins. Every one of them fired at once.' : 'It went looking for your pins. You have none, so it pinned a note to itself.'), run: (p, k) => { k.pins()?.list().forEach((x, i) => setTimeout(() => k.pins().pulse(x.id), i * 500)); } },
   breed: { ms: 2000, say: (p, k) => `It multiplied. ${k.square?.make([p.a.id], [p.b.id]) ?? ''}`, run: () => {} },
   sue: { ms: 2000, say: p => `${p.cap} is suing ${p.b.the}. The court has been told.`, run: p => { dispatchEvent(new CustomEvent('docket', { detail: { case: { kind: 'horse', who: p.a.the.toUpperCase(), by: p.b.the.toUpperCase() }, taken: false } })); } },
+  arcade: { ms: 2000, say: p => `${p.cap} has been making a game in there. It would like you to play it.`, run: (p, k) => { setTimeout(() => k.play(p.word?.w ?? p.b.id), 900); } },
   nothing: { ms: 4000, say: p => `It does nothing. It is the strongest one. ${p.cap} is very proud of it.`, run: () => {} },
 };
 // The ones somebody wrote down. The order never matters. Everything else is worked out from what you put in.

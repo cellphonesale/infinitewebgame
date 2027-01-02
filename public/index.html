@@ -7,6 +7,7 @@
   <meta name="description" content="Something is coming. Please prepare the parlour.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 62'%3E%3Cpath fill='%237a4a26' stroke='%232a1f3d' stroke-width='3' d='M8 59C-2 57 2 42 12 43 7 34 14 28 21 29 17 20 27 17 33 12 36 9 35 5 33 2 42 5 46 13 42 19 50 20 51 27 47 30 56 31 57 39 52 43 63 43 65 57 55 59z'/%3E%3Ccircle cx='25' cy='39' r='6' fill='%23fff'/%3E%3Ccircle cx='40' cy='39' r='6' fill='%23fff'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="craft.css">
 </head>
 <body>
   <canvas id="wallpaper" aria-hidden="true"></canvas>
@@ -654,9 +655,6 @@
     <div id="wire-panel" class="wire-panel" hidden><p id="wire-empty">Pin anything that idles. Then run a wire from it to anything you can see.</p><ol id="wire-list"></ol><p><b>Pin something</b></p><div id="wire-more" class="wire-more"></div><button id="wire-pinany" class="wire-add" type="button">Or touch anything, anywhere</button></div></aside>
   <button id="tw-out" class="tw-out" type="button">Back to the town</button>
   <p id="wire-says" class="wire-says" hidden></p>
-  <aside id="craft" class="craft craft-keep" aria-label="Crafting"><button id="cr-tab" class="cr-tab" type="button" aria-expanded="false" aria-controls="cr-body"><svg viewBox="0 0 30 30" aria-hidden="true"><path fill="#ffd84d" stroke="#fff" stroke-width="2" stroke-linejoin="round" d="M4 8L12 3l8 4-3 5 9 11-4 4L12 16l-4 2z"/></svg>Craft <b id="cr-n"></b></button>
-    <div id="cr-body" class="cr-body" hidden><p id="cr-says" aria-live="polite"></p><div class="cr-bench"><div id="cr-grid" class="cr-grid" role="group" aria-label="The crafting grid. Order does not matter."></div><div id="cr-out" class="cr-out" aria-hidden="true">?</div></div>
-      <div class="cr-keys"><button id="cr-go" class="cr-go" type="button"></button><button id="cr-mode" class="cr-mode" type="button" aria-pressed="false"></button><button id="cr-bag" type="button" aria-expanded="false"></button><button id="cr-empty" type="button">Tip it out</button><button id="cr-stop" type="button" hidden>Undo all powers</button></div><div id="cr-items" class="cr-items" role="group" aria-label="What you have crafted" hidden></div></div></aside>
   <nav id="tabbar" class="tabbar" aria-label="Pages"></nav>
   <div class="nurse"><button id="episode" type="button">Have an episode</button><button id="sedate" type="button">Sedate the page</button><button id="flush" type="button">FLUSH <span id="gut-gauge"></span></button></div>
   <details id="friday" class="friday-corner" data-grow="3" data-name="a corner where it is always Friday" hidden>
@@ -828,7 +826,7 @@
     <div class="pl-exits"><button id="sq-leave" class="plain" type="button">Back out slowly</button></div></dialog>
   <dialog id="lore-room" class="onescreen play lore" aria-labelledby="lo-title"><h2 id="lo-title"></h2><div id="lo-view"></div><p id="lo-story"></p><p id="lo-tell" class="onescreen-says" aria-live="polite"></p>
     <div id="lo-things" class="lo-row" role="group" aria-label="Things you can pick up"></div><p><b>Ways on.</b> None of them have been anywhere before.</p><div id="lo-doors" class="lo-row" role="group" aria-label="Ways on"></div>
-    <p id="lo-far"></p><div class="pl-exits"><button id="lo-back" class="plain" type="button">Back one place</button><button id="lo-leave" class="plain" type="button">Go home</button></div></dialog>
+    <p id="lo-far"></p><button id="lo-play" class="go" type="button"></button><div class="pl-exits"><button id="lo-back" class="plain" type="button">Back one place</button><button id="lo-leave" class="plain" type="button">Go home</button></div></dialog>
   <dialog id="market-room" class="onescreen play" aria-labelledby="mk-title"><h2 id="mk-title">THE WOBBLING BAZAAR</h2><p id="mk-purse"></p><ol id="mk-stalls" class="mk-stalls"></ol>
     <p id="mk-hint"></p><div id="mk-pockets" class="mk-pockets" role="group" aria-label="Your pockets"></div><p id="mk-none">Your pockets are empty. Dig things up on the Globe, or buy one here.</p>
     <p id="mk-says" class="onescreen-says" aria-live="polite"></p><div class="pl-keys"><button id="mk-walk" class="go" type="button">Next row of stalls</button><button id="mk-cash" class="plain" type="button">500 wobbles → 5 Ralands</button></div><div class="pl-exits"><button id="mk-globe" class="plain" type="button">To the Globe</button><button id="mk-leave" class="plain" type="button">Leave</button></div></dialog>
